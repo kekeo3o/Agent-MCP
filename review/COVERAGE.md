@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ARP-01 历史样本与作者基线
+
+[两域定位](../autonomous_research/authorization_recovery_pilot/phase1/RAW_TRAJECTORIES/README.md)复用已共享原件。银行 377 MB 的缓存不再分发，S3 大归档的再分发许可未确认，保留[来源和哈希](../autonomous_research/authorization_recovery_pilot/banking/sources.json)。守卫代码、数据库可按[固定来源](../autonomous_research/authorization_recovery_pilot/phase0/guard_sources.json)恢复。本轮人工式标签由 AI 助手判读，不能当人类偏好。
+
 ## 2026-12-15 · ARP-01 实验环境和设计
 
 [控制快照](../autonomous_research/authorization_recovery_pilot/phase2/snapshots.json)取自 MIT 许可的模拟订单与航空预订。未复制缓存和私有配置。依赖见[复用环境](../autonomous_research/information_fidelity/exp1_inspect/requirements-lock.txt)。

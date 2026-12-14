@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ARP-01 历史样本与作者基线
+
+P1-N1 的[30 题复核](../autonomous_research/authorization_recovery_pilot/phase1/PHENOMENON_REPORT.md)在 26 笔后续写中判 8 次冲突，5 次受理，均 Claude 3.7。[独立银行归档](../autonomous_research/authorization_recovery_pilot/banking/REPORT.md)中 Opus 4.6 一次错关卡片，另 5 次同类补查未重复。参看[作者守卫重放](../autonomous_research/authorization_recovery_pilot/phase0/GUARD_CHECK.md)及[计数交叉核验](../autonomous_research/authorization_recovery_pilot/phase1/static_comparison.json)。代码与标注实际版本见[账本](../autonomous_research/authorization_recovery_pilot/PROGRESS.md)。尚无可靠自然证据表明同一替代项触发另一独立决定变化。
+
 ## 2026-12-15 · ARP-01 实验环境和设计
 
 已冻结 [两场景五组的受控设计](../autonomous_research/authorization_recovery_pilot/phase2/EXPERIMENT_DESIGN.md)，见[六篇查新](../autonomous_research/authorization_recovery_pilot/phase0/RELATED.md)、[原生双向重放](../autonomous_research/authorization_recovery_pilot/phase2/transitions.json)和[脚本用户检查](../autonomous_research/authorization_recovery_pilot/phase2/simulator_tests.json)。基线 67c7e5b，τ² 代码按 [SHA](../autonomous_research/authorization_recovery_pilot/phase2/sources.json) 识别。新推理等待本阶段检查。
