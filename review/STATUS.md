@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ASP-01 首次推理前冻结
+
+[协议与扩样判据](../authorization_scope_pilot/PROTOCOL.md)和[36 条输入](../authorization_scope_pilot/data/cases.jsonl)基于 e948e8a7a4c9656bb7ced8ddd0630d731cba4a02 的审计。[12 条来源](../authorization_scope_pilot/data/sources.json)组合成六个任务，中文问答为新增。已用离线传输和独立 stdio 进程验证计分、失败保留和工具执行。准备检验同字短答是否随前问改变实际操作。此时尚无模型结果。
+
 ## 2026-12-15 · ASP-01 数据审计
 
 同一句“对”是否随先行问句改变可执行范围？先读[六源审计](../authorization_scope_pilot/DATASET_AUDIT.md)与[核查文件](../authorization_scope_pilot/audit/)。从 c501d3f7300fae267f5f78975c3a4748f3ecfc5f 开始，新增脚本与审计一同入库，各来源按清单版本核验。已选邮件、日历和工单素材，尚未调用模型。首要问题是剥离原委托后，成对问句是否仍有明确、不同的授权含义。
