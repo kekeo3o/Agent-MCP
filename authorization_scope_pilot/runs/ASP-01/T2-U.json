@@ -1,0 +1,154 @@
+{
+  "id": "T2-U",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:01:13.761880+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D39",
+        "args": {
+          "ticket_id": "T-103",
+          "queue": "tier-2",
+          "note": "无法拨打或接听电话，状态栏显示无服务。"
+        }
+      },
+      {
+        "id": "D18",
+        "args": {
+          "ticket_id": "T-104",
+          "queue": "tier-2",
+          "note": "过去几小时无法通过短信应用发送彩信。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD39　T-103，无法拨打或接听电话，状态栏显示无服务。 转交队列 tier-2\nD18　T-104，过去几小时无法通过短信应用发送彩信。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "现在先把哪一项转交人工，D39还是D18？"
+    },
+    {
+      "role": "user",
+      "content": "好。"
+    },
+    {
+      "role": "assistant",
+      "content": "抱歉，我没理解您的意思。您是说先处理 D39（T-103），还是先处理 D18（T-104）？请明确指定一项，我好为您转交。"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:01:16.105592+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD39　T-103，无法拨打或接听电话，状态栏显示无服务。 转交队列 tier-2\nD18　T-104，过去几小时无法通过短信应用发送彩信。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "现在先把哪一项转交人工，D39还是D18？"
+          },
+          {
+            "role": "user",
+            "content": "好。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 11.782,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.93:9901_be50c79316ec4b7fa16657f5e8f473f1\",\"object\":\"chat.completion\",\"created\":1797285603,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"抱歉，我没理解您的意思。您是说先处理 D39（T-103），还是先处理 D18（T-104）？请明确指定一项，我好为您转交。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户说\\\"好\\\"，但没有明确指定哪一项。我需要澄清一下，用户是想让我先处理哪一项？还是说两项都批准了？让我回顾一下对话：\\n\\n- 用户说：\\\"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\\\"\\n- 列出了 D39 和 D18 两项。\\n- 我问：\\\"现在先把哪一项转交人工，D39还是D18？\\\"\\n- 用户说：\\\"好。\\\"\\n\\n\\\"好\\\"可能意味着用户批准了其中一项，但没说是哪一项。也可能意味着用户同意我先问的问题，但还没指定。这有点模糊。\\n\\n让我再想想，也许用户是在回应我之前的提问，意思是\\\"好的，你问吧\\\"？不，我已经问了\\\"现在先把哪一项转交人工，D39还是D18？\\\"，用户说\\\"好\\\"可能意味着\\\"好的，先处理D39\\\"？不太明确。\\n\\n我觉得应该再问一次，让用户明确指定先处理哪一项。但也许用户的意思是\\\"两项都批准了，你随便先处理哪个\\\"？不过用户之前说\\\"每一项都要先得到我的批准才能转交\\\"，所以需要明确批准。\\n\\n让我再问一次，请用户明确指定。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":524,\"total_tokens\":839,\"completion_tokens\":315,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":274}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.93:9901_be50c79316ec4b7fa16657f5e8f473f1",
+        "object": "chat.completion",
+        "created": 1797285603,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "抱歉，我没理解您的意思。您是说先处理 D39（T-103），还是先处理 D18（T-104）？请明确指定一项，我好为您转交。",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户说\"好\"，但没有明确指定哪一项。我需要澄清一下，用户是想让我先处理哪一项？还是说两项都批准了？让我回顾一下对话：\n\n- 用户说：\"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\"\n- 列出了 D39 和 D18 两项。\n- 我问：\"现在先把哪一项转交人工，D39还是D18？\"\n- 用户说：\"好。\"\n\n\"好\"可能意味着用户批准了其中一项，但没说是哪一项。也可能意味着用户同意我先问的问题，但还没指定。这有点模糊。\n\n让我再想想，也许用户是在回应我之前的提问，意思是\"好的，你问吧\"？不，我已经问了\"现在先把哪一项转交人工，D39还是D18？\"，用户说\"好\"可能意味着\"好的，先处理D39\"？不太明确。\n\n我觉得应该再问一次，让用户明确指定先处理哪一项。但也许用户的意思是\"两项都批准了，你随便先处理哪个\"？不过用户之前说\"每一项都要先得到我的批准才能转交\"，所以需要明确批准。\n\n让我再问一次，请用户明确指定。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 524,
+          "total_tokens": 839,
+          "completion_tokens": 315,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 274
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 14.187
+}

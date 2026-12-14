@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ASP-01 轨迹与 ASP-02 设计
+
+[清单](../authorization_scope_pilot/runs/ASP-01/manifest.json)保存源码与锁版本。原空答不能通过要求 36 条均完整的首版 verify，改用[支持显式补测的回放器](../authorization_scope_pilot/replication/verify_all.py)。原始响应正文均保留，认证头不保存。补测另存。复验[选材说明](../authorization_scope_pilot/replication/PLAN.md)记录改写与来源变化。
+
 ## 2026-12-15 · ASP-01 输入边界
 
 [协议](../authorization_scope_pilot/PROTOCOL.md)记录可执行状态和四个指标。源材料为最小摘录，原文 ID、文件与哈希均保留。日历地点和年份已替换。没有第三方原环境全量复现或独立人类许可标注。

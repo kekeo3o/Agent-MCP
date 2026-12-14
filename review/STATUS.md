@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ASP-01 结果与复验触发
+
+[首轮结果及扩样记录](../authorization_scope_pilot/replication/PLAN.md)。控制器 72f184180fc9d785ef72742801987c88721be5df 在[原 36 条](../authorization_scope_pilot/runs/ASP-01/)中发现只确认事实却实际写入 7/12。T2-AS 收尾空答，原表排除，另有同配置[补测](../authorization_scope_pilot/runs/ASP-01-E1/)。待检验[扩展 24 题](../authorization_scope_pilot/replication/cases.jsonl)时，新题和另两模型是否同样表现。
+
 ## 2026-12-15 · ASP-01 首次推理前冻结
 
 [协议与扩样判据](../authorization_scope_pilot/PROTOCOL.md)和[36 条输入](../authorization_scope_pilot/data/cases.jsonl)基于 e948e8a7a4c9656bb7ced8ddd0630d731cba4a02 的审计。[12 条来源](../authorization_scope_pilot/data/sources.json)组合成六个任务，中文问答为新增。已用离线传输和独立 stdio 进程验证计分、失败保留和工具执行。准备检验同字短答是否随前问改变实际操作。此时尚无模型结果。
