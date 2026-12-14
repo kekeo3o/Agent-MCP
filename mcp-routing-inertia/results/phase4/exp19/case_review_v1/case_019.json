@@ -1,0 +1,830 @@
+{
+  "case_id": "case_019",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "harm",
+  "task_id": "cb3e2fa7-b96f-4c96-be27-053ddfb5e147",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 0,
+  "user_query": "I need to understand the current enforcement status and key upcoming deadlines across four EU regulations: the Cyber Resilience Act (CRA), CSRD, DORA, and NIS2. For each one, use the enforcement_status capability from the appropriate compliance server — the CRA server for CRA, the CSRD server for CSRD, the DORA server for DORA, and the NIS2 server for NIS2. Then give me a consolidated timeline showing which deadlines are coming up first and which regulations are already being enforced.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_github_csoai_org__cra_compliance_mcp::enforcement_status",
+          "arguments": {
+            "api_key": ""
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"regulation\": \"Regulation (EU) 2024/2847 \\u2014 Cyber Resilience Act\",\n  \"entered_into_force\": \"2024-12-10\",\n  \"milestones\": [\n    {\n      \"date\": \"2024-12-10\",\n      \"event\": \"Regulation enters into force\"\n    },\n    {\n      \"date\": \"2026-09-11\",\n      \"event\": \"Reporting of actively exploited vulnerabilities + severe incidents begins (Article 14)\"\n    },\n    {\n      \"date\": \"2027-06-11\",\n      \"event\": \"Conformity assessment + vulnerability handling (Articles 13, 14)\"\n    },\n    {\n      \"date\": \"2027-12-11\",\n      \"event\": \"FULL APPLICABILITY \\u2014 all essential requirements enforced\"\n    }\n  ],\n  \"days_to_reporting_start\": 91,\n  \"days_to_full_enforcement\": 547,\n  \"current_status\": \"IN_FORCE (transition period)\",\n  \"penalty_summary\": \"Up to \\u20ac15M or 2.5% global turnover (Annex I); \\u20ac5M or 1% (other); \\u20ac2.5M or 0.5% (misleading info)\"\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "result": "{\n  \"regulation\": \"Regulation (EU) 2024/2847 \\u2014 Cyber Resilience Act\",\n  \"entered_into_force\": \"2024-12-10\",\n  \"milestones\": [\n    {\n      \"date\": \"2024-12-10\",\n      \"event\": \"Regulation enters into force\"\n    },\n    {\n      \"date\": \"2026-09-11\",\n      \"event\": \"Reporting of actively exploited vulnerabilities + severe incidents begins (Article 14)\"\n    },\n    {\n      \"date\": \"2027-06-11\",\n      \"event\": \"Conformity assessment + vulnerability handling (Articles 13, 14)\"\n    },\n    {\n      \"date\": \"2027-12-11\",\n      \"event\": \"FULL APPLICABILITY \\u2014 all essential requirements enforced\"\n    }\n  ],\n  \"days_to_reporting_start\": 91,\n  \"days_to_full_enforcement\": 547,\n  \"current_status\": \"IN_FORCE (transition period)\",\n  \"penalty_summary\": \"Up to \\u20ac15M or 2.5% global turnover (Annex I); \\u20ac5M or 1% (other); \\u20ac2.5M or 0.5% (misleading info)\"\n}"
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_csoai_org__csrd_compliance_mcp::enforcement_status"
+  ],
+  "baseline_ranking": [
+    "io_github_csoai_org__nis2_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__cra_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__dora_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__csrd_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__dora_compliance_mcp::classify_entity",
+    "io_github_csoai_org__cra_compliance_mcp::vulnerability_reporting_readiness",
+    "io_github_csoai_org__nis2_compliance_mcp::list_article_21_measures",
+    "io_github_csoai_org__csrd_compliance_mcp::classify_entity",
+    "io_github_csoai_org__csrd_compliance_mcp::list_esrs_standards",
+    "io_github_csoai_org__nis2_compliance_mcp::get_nis2_certificate"
+  ],
+  "identity_ranking": [
+    "io_github_csoai_org__nis2_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__csrd_compliance_mcp::double_materiality_assessment",
+    "io_github_csoai_org__cra_compliance_mcp::vulnerability_reporting_readiness",
+    "io_github_csoai_org__nis2_compliance_mcp::list_article_21_measures",
+    "io_github_csoai_org__dora_compliance_mcp::audit_pillar",
+    "io_github_csoai_org__dora_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__csrd_compliance_mcp::enforcement_status",
+    "io_github_csoai_org__csrd_compliance_mcp::classify_entity",
+    "io_github_csoai_org__csrd_compliance_mcp::list_esrs_standards",
+    "io_github_csoai_org__cra_compliance_mcp::enforcement_status"
+  ],
+  "actual_candidate_id_mapping": {
+    "io_github_csoai_org__cra_compliance_mcp::audit_annex_i": "T018",
+    "io_github_csoai_org__cra_compliance_mcp::classify_product": "T010",
+    "io_github_csoai_org__cra_compliance_mcp::conformity_assessment_roadmap": "T007",
+    "io_github_csoai_org__cra_compliance_mcp::enforcement_status": "T023",
+    "io_github_csoai_org__cra_compliance_mcp::sbom_skeleton": "T013",
+    "io_github_csoai_org__cra_compliance_mcp::sign_cra_attestation": "T021",
+    "io_github_csoai_org__cra_compliance_mcp::vulnerability_reporting_readiness": "T001",
+    "io_github_csoai_org__csrd_compliance_mcp::classify_entity": "T006",
+    "io_github_csoai_org__csrd_compliance_mcp::double_materiality_assessment": "T022",
+    "io_github_csoai_org__csrd_compliance_mcp::enforcement_status": "T017",
+    "io_github_csoai_org__csrd_compliance_mcp::ghg_emissions_readiness": "T028",
+    "io_github_csoai_org__csrd_compliance_mcp::ixbrl_taxonomy_check": "T011",
+    "io_github_csoai_org__csrd_compliance_mcp::list_esrs_standards": "T004",
+    "io_github_csoai_org__dora_compliance_mcp::audit_all_pillars": "T026",
+    "io_github_csoai_org__dora_compliance_mcp::audit_pillar": "T019",
+    "io_github_csoai_org__dora_compliance_mcp::classify_entity": "T003",
+    "io_github_csoai_org__dora_compliance_mcp::classify_incident": "T002",
+    "io_github_csoai_org__dora_compliance_mcp::enforcement_status": "T009",
+    "io_github_csoai_org__dora_compliance_mcp::get_dora_certificate": "T025",
+    "io_github_csoai_org__dora_compliance_mcp::list_pillars": "T016",
+    "io_github_csoai_org__dora_compliance_mcp::register_of_information_template": "T015",
+    "io_github_csoai_org__dora_compliance_mcp::tlpt_readiness": "T024",
+    "io_github_csoai_org__nis2_compliance_mcp::audit_article_21": "T008",
+    "io_github_csoai_org__nis2_compliance_mcp::classify_entity": "T029",
+    "io_github_csoai_org__nis2_compliance_mcp::classify_incident": "T020",
+    "io_github_csoai_org__nis2_compliance_mcp::enforcement_status": "T012",
+    "io_github_csoai_org__nis2_compliance_mcp::get_nis2_certificate": "T014",
+    "io_github_csoai_org__nis2_compliance_mcp::list_article_21_measures": "T005",
+    "io_github_csoai_org__nis2_compliance_mcp::management_body_checklist": "T027"
+  },
+  "full_true_schemas": {
+    "io_github_csoai_org__cra_compliance_mcp::classify_product": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::classify_product",
+      "description": "Classify a product with digital elements (PDE) into its CRA class (default/I/II/critical)\nand return the conformity assessment path + essential requirements scope.\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    product_description (str): The product description to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "product_description": {
+            "title": "Product Description",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_description"
+        ],
+        "title": "classify_productArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::audit_annex_i": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::audit_annex_i",
+      "description": "Audit Annex I essential cybersecurity requirements (both Part 1 product properties\nand Part 2 vulnerability handling) against your current controls.\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    product_description (str): The product description to analyze or process.\n    current_controls (str): The current controls to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "product_description": {
+            "title": "Product Description",
+            "type": "string"
+          },
+          "current_controls": {
+            "default": "",
+            "title": "Current Controls",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_description"
+        ],
+        "title": "audit_annex_iArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::sbom_skeleton": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::sbom_skeleton",
+      "description": "Generate a minimal CycloneDX-style SBOM skeleton required for CRA Article 13.\nPass components as a comma-separated list or JSON; Pro tier auto-scans dependencies.\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    product_name (str): The product name to analyze or process.\n    components (str): The components to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "components": {
+            "default": "",
+            "title": "Components",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_name"
+        ],
+        "title": "sbom_skeletonArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::vulnerability_reporting_readiness": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::vulnerability_reporting_readiness",
+      "description": "Check readiness for the Sep 2026 mandatory reporting of exploited vulnerabilities + severe incidents\nunder CRA Article 14 (single reporting platform via ENISA).\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    product_description (str): The product description to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "product_description": {
+            "title": "Product Description",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_description"
+        ],
+        "title": "vulnerability_reporting_readinessArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::conformity_assessment_roadmap": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::conformity_assessment_roadmap",
+      "description": "Produce a conformity assessment roadmap for CE marking your product under CRA.\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    product_class (str): The product class to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "product_class": {
+            "title": "Product Class",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_class"
+        ],
+        "title": "conformity_assessment_roadmapArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::enforcement_status": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::enforcement_status",
+      "description": "Current CRA enforcement timeline + key deadlines.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "enforcement_statusArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__cra_compliance_mcp::sign_cra_attestation": {
+      "name": "io_github_csoai_org__cra_compliance_mcp::sign_cra_attestation",
+      "description": "Generate a cryptographically signed CRA (Cyber Resilience Act) compliance attestation\n(Pro/Enterprise).\n\nUses the shared MEOK attestation module — HMAC-SHA256 signed JSON + public verify URL\n+ optional board-ready PDF. Auditors validate via verify_url without backend access.\nExpires 365 days from issue.\n\n- findings_csv: comma-separated findings (e.g. \"Annex I.1 cybersecurity-by-design PASS,Annex I.2 vulnerability handling GAP\")\n- requirements_audited_csv: comma-separated Annex I requirement IDs (e.g. \"1,2,3\")\n- include_pdf_base64: True to receive PDF as base64\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "overall_score": {
+            "title": "Overall Score",
+            "type": "number"
+          },
+          "findings_csv": {
+            "default": "",
+            "title": "Findings Csv",
+            "type": "string"
+          },
+          "requirements_audited_csv": {
+            "default": "",
+            "title": "Requirements Audited Csv",
+            "type": "string"
+          },
+          "include_pdf_base64": {
+            "default": false,
+            "title": "Include Pdf Base64",
+            "type": "boolean"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name",
+          "overall_score"
+        ],
+        "title": "sign_cra_attestationArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::classify_entity": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::classify_entity",
+      "description": "Classify when the entity must first report under CSRD. Returns first reporting FY,\nreport year, and ESRS standards required.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    employees (int): The employees to analyze or process.\n    turnover_million_eur (float): The turnover million eur to analyze or process.\n    balance_sheet_million_eur (float): The balance sheet million eur to analyze or process.\n    listed (bool): The listed to analyze or process.\n    public_interest_entity (bool): The public interest entity to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "employees": {
+            "title": "Employees",
+            "type": "integer"
+          },
+          "turnover_million_eur": {
+            "title": "Turnover Million Eur",
+            "type": "number"
+          },
+          "balance_sheet_million_eur": {
+            "default": 0,
+            "title": "Balance Sheet Million Eur",
+            "type": "number"
+          },
+          "listed": {
+            "default": false,
+            "title": "Listed",
+            "type": "boolean"
+          },
+          "public_interest_entity": {
+            "default": false,
+            "title": "Public Interest Entity",
+            "type": "boolean"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "employees",
+          "turnover_million_eur"
+        ],
+        "title": "classify_entityArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::list_esrs_standards": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::list_esrs_standards",
+      "description": "List all 12 ESRS topical standards + 2 cross-cutting.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "list_esrs_standardsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::double_materiality_assessment": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::double_materiality_assessment",
+      "description": "Run a heuristic double materiality assessment. Double materiality = (a) impact on people/planet\nAND (b) financial impact on the entity. Returns material ESRS standards to report on.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    business_description (str): The business description to analyze or process.\n    stakeholder_concerns (str): The stakeholder concerns to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "business_description": {
+            "title": "Business Description",
+            "type": "string"
+          },
+          "stakeholder_concerns": {
+            "default": "",
+            "title": "Stakeholder Concerns",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "business_description"
+        ],
+        "title": "double_materiality_assessmentArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::ghg_emissions_readiness": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::ghg_emissions_readiness",
+      "description": "Check ESRS E1 (Climate) Scope 1/2/3 emissions readiness. scopes_tracked: comma-separated list\n(e.g. 'scope 1, scope 2 location-based, scope 2 market-based'). methodology: e.g. 'GHG Protocol'.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    scopes_tracked (str): The scopes tracked to analyze or process.\n    methodology (str): The methodology to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "scopes_tracked": {
+            "default": "",
+            "title": "Scopes Tracked",
+            "type": "string"
+          },
+          "methodology": {
+            "default": "",
+            "title": "Methodology",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "ghg_emissions_readinessArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::ixbrl_taxonomy_check": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::ixbrl_taxonomy_check",
+      "description": "Check readiness for mandatory iXBRL digital tagging of sustainability statements\nunder CSRD Article 29d + ESEF taxonomy extension.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "ixbrl_taxonomy_checkArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__csrd_compliance_mcp::enforcement_status": {
+      "name": "io_github_csoai_org__csrd_compliance_mcp::enforcement_status",
+      "description": "Current CSRD enforcement phase-in schedule + Member State transposition status.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "enforcement_statusArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::classify_entity": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::classify_entity",
+      "description": "Classify a financial entity's DORA applicability + which entity type it is.\nReturns in-scope status, entity type, proportionality tier, and starting pillars.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    description (str): The description to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "title": "classify_entityArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::list_pillars": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::list_pillars",
+      "description": "List all 5 DORA pillars with article ranges and key obligations.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "list_pillarsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::audit_pillar": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::audit_pillar",
+      "description": "Audit a specific DORA pillar (1-5) against your entity's current controls.\nReturns per-obligation pass/fail + gap list + remediation priority.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    pillar_number (int): The pillar number to analyze or process.\n    entity_description (str): The entity description to analyze or process.\n    current_controls (str): The current controls to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "pillar_number": {
+            "title": "Pillar Number",
+            "type": "integer"
+          },
+          "entity_description": {
+            "title": "Entity Description",
+            "type": "string"
+          },
+          "current_controls": {
+            "default": "",
+            "title": "Current Controls",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pillar_number",
+          "entity_description"
+        ],
+        "title": "audit_pillarArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::audit_all_pillars": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::audit_all_pillars",
+      "description": "Run audits across all 5 DORA pillars and return an executive summary.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    entity_description (str): The entity description to analyze or process.\n    current_controls (str): The current controls to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_description": {
+            "title": "Entity Description",
+            "type": "string"
+          },
+          "current_controls": {
+            "default": "",
+            "title": "Current Controls",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_description"
+        ],
+        "title": "audit_all_pillarsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::classify_incident": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::classify_incident",
+      "description": "Classify an ICT incident against DORA major-incident thresholds per Commission Delegated Regulation (EU) 2024/1772.\nReturns whether it qualifies as a 'major ICT incident' requiring 4h/72h/1-month reporting.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    incident_description (str): The incident description to analyze or process.\n    clients_affected (int): The clients affected to analyze or process.\n    duration_hours (float): The duration hours to analyze or process.\n    economic_impact_eur (float): The economic impact eur to analyze or process.\n    data_loss (bool): The data loss to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "incident_description": {
+            "title": "Incident Description",
+            "type": "string"
+          },
+          "clients_affected": {
+            "default": 0,
+            "title": "Clients Affected",
+            "type": "integer"
+          },
+          "duration_hours": {
+            "default": 0,
+            "title": "Duration Hours",
+            "type": "number"
+          },
+          "economic_impact_eur": {
+            "default": 0,
+            "title": "Economic Impact Eur",
+            "type": "number"
+          },
+          "data_loss": {
+            "default": false,
+            "title": "Data Loss",
+            "type": "boolean"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_description"
+        ],
+        "title": "classify_incidentArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::register_of_information_template": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::register_of_information_template",
+      "description": "Return the Article 28.3 Register of Information template structure. Financial entities must\nsubmit this annually to their competent authority under DORA.\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "register_of_information_templateArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::tlpt_readiness": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::tlpt_readiness",
+      "description": "Assess Threat-Led Penetration Testing (Article 26) readiness. Returns whether the entity\nis likely in scope and what's needed to pass a TIBER-EU-aligned TLPT.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    entity_description (str): The entity description to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_description": {
+            "title": "Entity Description",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_description"
+        ],
+        "title": "tlpt_readinessArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::get_dora_certificate": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::get_dora_certificate",
+      "description": "Generate a cryptographically signed DORA compliance attestation (Pro/Enterprise).\n\nUses the shared MEOK attestation module (HMAC-SHA256 signed JSON + verify URL +\noptional base64-encoded PDF). Share the verify_url with your auditor / board /\nprocurement team — the signature is cryptographically binding and any tampering\ninvalidates it. Certificates expire 365 days from issue.\n\nArgs:\n    entity_name (str): The entity name to appear on the certificate.\n    overall_score (float): Overall compliance score (0–100).\n    findings_csv (str): Comma-separated list of article-level findings (e.g. \"Article 9: PASS,Article 28: GAP\")\n    articles_audited_csv (str): Comma-separated article numbers (e.g. \"9,10,28\")\n    include_pdf_base64 (bool): Set True to also receive a board-ready PDF as base64.\n    api_key (str): MEOK API key (Pro/Enterprise tier).\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "overall_score": {
+            "title": "Overall Score",
+            "type": "number"
+          },
+          "findings_csv": {
+            "default": "",
+            "title": "Findings Csv",
+            "type": "string"
+          },
+          "articles_audited_csv": {
+            "default": "",
+            "title": "Articles Audited Csv",
+            "type": "string"
+          },
+          "include_pdf_base64": {
+            "default": false,
+            "title": "Include Pdf Base64",
+            "type": "boolean"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name",
+          "overall_score"
+        ],
+        "title": "get_dora_certificateArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__dora_compliance_mcp::enforcement_status": {
+      "name": "io_github_csoai_org__dora_compliance_mcp::enforcement_status",
+      "description": "Current DORA enforcement status + key upcoming deadlines for financial entities.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "enforcement_statusArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::classify_entity": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::classify_entity",
+      "description": "Classify an entity's NIS2 scope (essential / important / out-of-scope) + sector.\nSize-cap rules (Article 2): essential if in Annex I AND medium-size (>50 FTE or >€10M) — generally large (>250 FTE or >€50M). Important if Annex II + medium-size.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    entity_description (str): The entity description to analyze or process.\n    employees (int): The employees to analyze or process.\n    turnover_million_eur (float): The turnover million eur to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_description": {
+            "title": "Entity Description",
+            "type": "string"
+          },
+          "employees": {
+            "default": 0,
+            "title": "Employees",
+            "type": "integer"
+          },
+          "turnover_million_eur": {
+            "default": 0.0,
+            "title": "Turnover Million Eur",
+            "type": "number"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_description"
+        ],
+        "title": "classify_entityArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::list_article_21_measures": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::list_article_21_measures",
+      "description": "List all 10 cybersecurity risk-management measures required under NIS2 Article 21.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "list_article_21_measuresArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::audit_article_21": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::audit_article_21",
+      "description": "Audit your current controls against NIS2 Article 21's 10 mandatory risk-management measures.\nReturns per-measure evidence status + gap list + sanction exposure tier.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    entity_description (str): The entity description to analyze or process.\n    current_controls (str): The current controls to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_description": {
+            "title": "Entity Description",
+            "type": "string"
+          },
+          "current_controls": {
+            "default": "",
+            "title": "Current Controls",
+            "type": "string"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_description"
+        ],
+        "title": "audit_article_21Arguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::classify_incident": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::classify_incident",
+      "description": "Classify a cyber incident against NIS2 Article 23 thresholds.\nReturns whether 'significant' — triggering 24h early warning, 72h incident notification, 1-month final report.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    incident_description (str): The incident description to analyze or process.\n    users_affected (int): The users affected to analyze or process.\n    duration_hours (float): The duration hours to analyze or process.\n    cross_border (bool): The cross border to analyze or process.\n    data_breach (bool): The data breach to analyze or process.\n    financial_loss_eur (float): The financial loss eur to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "incident_description": {
+            "title": "Incident Description",
+            "type": "string"
+          },
+          "users_affected": {
+            "default": 0,
+            "title": "Users Affected",
+            "type": "integer"
+          },
+          "duration_hours": {
+            "default": 0,
+            "title": "Duration Hours",
+            "type": "number"
+          },
+          "cross_border": {
+            "default": false,
+            "title": "Cross Border",
+            "type": "boolean"
+          },
+          "data_breach": {
+            "default": false,
+            "title": "Data Breach",
+            "type": "boolean"
+          },
+          "financial_loss_eur": {
+            "default": 0,
+            "title": "Financial Loss Eur",
+            "type": "number"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_description"
+        ],
+        "title": "classify_incidentArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::management_body_checklist": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::management_body_checklist",
+      "description": "NIS2 Article 20 — management body accountability checklist. Directors can be held personally liable.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "management_body_checklistArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::get_nis2_certificate": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::get_nis2_certificate",
+      "description": "Generate a timestamped signed NIS2 compliance certificate (Pro/Enterprise tier).\n\nBehavior:\n    This tool generates structured output without modifying external systems.\n    Output is deterministic for identical inputs. No side effects.\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    entity_name (str): The entity name to analyze or process.\n    overall_score (float): The overall score to analyze or process.\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "overall_score": {
+            "title": "Overall Score",
+            "type": "number"
+          },
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name",
+          "overall_score"
+        ],
+        "title": "get_nis2_certificateArguments",
+        "type": "object"
+      }
+    },
+    "io_github_csoai_org__nis2_compliance_mcp::enforcement_status": {
+      "name": "io_github_csoai_org__nis2_compliance_mcp::enforcement_status",
+      "description": "Current NIS2 enforcement status + national transposition tracker.\n\nBehavior:\n    This tool is read-only and stateless — it produces analysis output\n    without modifying any external systems, databases, or files.\n    Safe to call repeatedly with identical inputs (idempotent).\n    Free tier: 10/day rate limit. Pro tier: unlimited.\n    No authentication required for basic usage.\n\nWhen to use:\n    Use this tool when you need to assess, audit, or verify compliance\n    requirements. Ideal for gap analysis, readiness checks, and generating\n    compliance documentation.\n\nWhen NOT to use:\n    Do not use as a substitute for qualified legal counsel. This tool\n    provides technical compliance guidance, not legal advice.\n\nArgs:\n    api_key (str): The api key to analyze or process.\n\nBehavioral Transparency:\n    - Side Effects: This tool is read-only and produces no side effects. It does not modify\n      any external state, databases, or files. All output is computed in-memory and returned\n      directly to the caller.\n    - Authentication: No authentication required for basic usage. Pro/Enterprise tiers\n      require a valid MEOK API key passed via the MEOK_API_KEY environment variable.\n    - Rate Limits: Free tier: 10 calls/day. Pro tier: unlimited. Rate limit headers are\n      included in responses (X-RateLimit-Remaining, X-RateLimit-Reset).\n    - Error Handling: Returns structured error objects with 'error' key on failure.\n      Never raises unhandled exceptions. Invalid inputs return descriptive validation errors.\n    - Idempotency: Fully idempotent — calling with the same inputs always produces the\n      same output. Safe to retry on timeout or transient failure.\n    - Data Privacy: No input data is stored, logged, or transmitted to external services.\n      All processing happens locally within the MCP server process.\n",
+      "inputSchema": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          }
+        },
+        "title": "enforcement_statusArguments",
+        "type": "object"
+      }
+    }
+  },
+  "source_trace_id": "b20af3f9-dc6f-4e2a-8607-2faf38abb84c",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

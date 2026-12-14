@@ -1,0 +1,205 @@
+{
+  "model": "GLM-5.3",
+  "case": "single",
+  "passed": true,
+  "error": null,
+  "requests": 2,
+  "seconds": 7.531,
+  "trace": [
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call get_code for A. Reply with its code."
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.144:9081___decode_addr_10.20.200.150:9901_5fcf9a7c62d041ffa288c7f6ecae3389",
+        "object": "chat.completion",
+        "created": 1796870308,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-9343def0dd3fb82a",
+                  "type": "function",
+                  "function": {
+                    "name": "get_code",
+                    "arguments": "{\"id\": \"A\"}"
+                  }
+                }
+              ],
+              "reasoning": "The user wants me to call get_code with id \"A\" and reply with its code. Let me do that."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 154829,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 174,
+          "total_tokens": 210,
+          "completion_tokens": 36,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 5.594
+    },
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call get_code for A. Reply with its code."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9343def0dd3fb82a",
+                "type": "function",
+                "function": {
+                  "name": "get_code",
+                  "arguments": "{\"id\": \"A\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-9343def0dd3fb82a",
+            "content": "{\"code\": \"68da5076\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.168:9081___decode_addr_10.20.200.173:9901_b45e0d2dc46e4ec1a853f3b622655d1d",
+        "object": "chat.completion",
+        "created": 1796870362,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "68da5076",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "The tool returned the code for A: \"68da5076\". The user asked to reply with its code."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 154827,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 200,
+          "total_tokens": 231,
+          "completion_tokens": 31,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 1.937
+    }
+  ]
+}

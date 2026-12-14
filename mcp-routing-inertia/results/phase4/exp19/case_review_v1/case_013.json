@@ -1,0 +1,1506 @@
+{
+  "case_id": "case_013",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "gain",
+  "task_id": "3ecc2181-38cc-4323-9a37-884279a974dc",
+  "step_id": 2,
+  "background": "AO",
+  "menu_seed": 0,
+  "user_query": "A customer is inquiring about the technology profile of the platform hosting our rare books. Please search the Source Library (sourcelibrary.org) for books on 'alchemy', find a citation URL from the results, and extract its domain. Use that domain to retrieve technology recommendations for similar sites using BuiltWith. Finally, fetch the prompt engineering best practices and use them to draft a highly optimized prompt that summarizes these technology recommendations for the customer.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_github_embassy_of_the_free_mind__source_library::search_library",
+          "arguments": {
+            "query": "alchemy",
+            "language": "",
+            "year_from": 0,
+            "year_to": 0,
+            "has_doi": false,
+            "has_translation": false,
+            "sort": "relevance",
+            "limit": 5,
+            "offset": 0
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"query\": \"alchemy\",\n  \"total\": 28,\n  \"results\": [\n    {\n      \"id\": \"ee664bc9-0205-415b-888f-fcb251964986\",\n      \"type\": \"book\",\n      \"title\": \"Compendium of Alchemy and Natural Philosophy\",\n      \"author\": \"Arnold of Brussels (compiler)\",\n      \"language\": \"Latin\",\n      \"published\": \"1489\",\n      \"has_doi\": false,\n      \"url\": \"https://sourcelibrary.org/book/lehigh-codex-15th-c-naples-alchemical-ms-compiler\",\n      \"iiif_manifest\": \"https://sourcelibrary.org/api/iiif/ee664bc9-0205-415b-888f-fcb251964986/manifest\"\n    },\n    {\n      \"id\": \"69b4d617f22c8341a90b998e\",\n      \"type\": \"book\",\n      \"title\": \"The Alchemy of Andreas Libavius\",\n      \"author\": \"Libavius, Andreas\",\n      \"language\": \"Latin\",\n      \"published\": \"1506\",\n      \"has_doi\": false,\n      \"url\": \"https://sourcelibrary.org/book/alchymia-andre-libavii-recognita-emendata-et-aucta-tum-libavius\",\n      \"iiif_manifest\": \"https://sourcelibrary.org/api/iiif/69b4d617f22c8341a90b998e/manifest\"\n    },\n    {\n      \"id\": \"6970e3609b09d309d780a268\",\n      \"type\": \"book\",\n      \"title\": \"Three Books on Alchemy\",\n      \"author\": \"Geber\",\n      \"language\": \"Latin\",\n      \"published\": \"1531\",\n      \"has_doi\": false,\n      \"url\": \"https://sourcelibrary.org/book/three-books-on-alchemy-geber\",\n      \"iiif_manifest\": \"https://sourcelibrary.org/api/iiif/6970e3609b09d309d780a268/manifest\"\n    },\n    {\n      \"id\": \"6970e35f9b09d309d780a264\",\n      \"type\": \"book\",\n      \"title\": \"On Alchemy\",\n      \"author\": \"Geber|Bacon, Roger|Richardus Anglicus|Calid|Hermes Trismegistus|Hortulanus\",\n      \"language\": \"Latin\",\n      \"published\": \"1541\",\n      \"has_doi\": false,\n      \"url\": \"https://sourcelibrary.org/book/on-alchemy-de-alchemia-geber-bacon\",\n      \"iiif_manifest\": \"https://sourcelibrary.org/api/iiif/6970e35f9b09d309d780a264/manifest\"\n    },\n    {\n      \"id\": \"69af0e07067c0c26ee26e02a\",\n      \"type\": \"book\",\n      \"title\": \"On Alchemy\",\n      \"author\": \"Geber; Roger Bacon; Hermes Trismegistus\",\n      \"language\": \"Latin\",\n      \"published\": \"1541\",\n      \"has_doi\": false,\n      \"url\": \"https://sourcelibrary.org/book/in-hoc-volumine-de-alchemia-trismegistus\",\n      \"iiif_manifest\": \"https://sourcelibrary.org/api/iiif/69af0e07067c0c26ee26e02a/manifest\"\n    }\n  ]\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "com_mcparmory__builtwith::get_technology_recommendations",
+          "arguments": {
+            "LOOKUP": "sourcelibrary.org"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"Errors\":[{\"Message\":\"API Key is incorrect\",\"Code\":-2}]}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "Errors": [
+                {
+                  "Message": "API Key is incorrect",
+                  "Code": -2
+                }
+              ]
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 1
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices"
+  ],
+  "baseline_ranking": [
+    "com_mcparmory__builtwith::get_domain_technologies_csv",
+    "com_mcparmory__builtwith::search_technologies_xml",
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-code-prompt",
+    "com_mcparmory__builtwith::lookup_company_domains",
+    "com_mcparmory__builtwith::get_bulk_domain_job_status",
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book",
+    "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices",
+    "com_mcparmory__builtwith::list_domains_by_attribute",
+    "com_mcparmory__builtwith::list_website_relationships",
+    "com_mcparmory__builtwith::bulk_lookup_domains"
+  ],
+  "identity_ranking": [
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-code-prompt",
+    "com_mcparmory__builtwith::lookup_company_domains",
+    "com_mcparmory__builtwith::retrieve_bulk_domain_job_result",
+    "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices",
+    "com_mcparmory__builtwith::get_bulk_domain_job_status",
+    "com_mcparmory__builtwith::get_domain_technologies_csv",
+    "com_mcparmory__builtwith::search_technologies_xml",
+    "com_mcparmory__builtwith::search_technologies_csv",
+    "com_mcparmory__builtwith::list_domains_by_attribute",
+    "com_mcparmory__builtwith::get_technology_trends_xml"
+  ],
+  "actual_candidate_id_mapping": {
+    "com_mcparmory__builtwith::assess_domain_trust": "T023",
+    "com_mcparmory__builtwith::assess_domain_trust_xml": "T032",
+    "com_mcparmory__builtwith::bulk_lookup_domains": "T039",
+    "com_mcparmory__builtwith::detect_technologies": "T050",
+    "com_mcparmory__builtwith::extract_domain_keywords": "T025",
+    "com_mcparmory__builtwith::get_bulk_domain_job_status": "T006",
+    "com_mcparmory__builtwith::get_domain_redirects": "T017",
+    "com_mcparmory__builtwith::get_domain_redirects_xml": "T049",
+    "com_mcparmory__builtwith::get_domain_technologies": "T015",
+    "com_mcparmory__builtwith::get_domain_technologies_csv": "T024",
+    "com_mcparmory__builtwith::get_domain_technology_summary": "T026",
+    "com_mcparmory__builtwith::get_domain_technology_summary_xml": "T042",
+    "com_mcparmory__builtwith::get_technology_recommendations": "T033",
+    "com_mcparmory__builtwith::get_technology_recommendations_xml": "T022",
+    "com_mcparmory__builtwith::get_technology_trends": "T018",
+    "com_mcparmory__builtwith::get_technology_trends_xml": "T041",
+    "com_mcparmory__builtwith::list_domain_keywords": "T014",
+    "com_mcparmory__builtwith::list_domains_by_attribute": "T007",
+    "com_mcparmory__builtwith::list_domains_by_attribute_xml": "T038",
+    "com_mcparmory__builtwith::list_website_relationships": "T034",
+    "com_mcparmory__builtwith::list_website_relationships_csv": "T027",
+    "com_mcparmory__builtwith::list_website_relationships_tsv": "T004",
+    "com_mcparmory__builtwith::list_website_relationships_xml": "T035",
+    "com_mcparmory__builtwith::list_websites_by_technology": "T005",
+    "com_mcparmory__builtwith::list_websites_by_technology_xml": "T019",
+    "com_mcparmory__builtwith::lookup_company_domains": "T002",
+    "com_mcparmory__builtwith::resolve_company_domains": "T012",
+    "com_mcparmory__builtwith::retrieve_bulk_domain_job_result": "T043",
+    "com_mcparmory__builtwith::search_product_listings": "T048",
+    "com_mcparmory__builtwith::search_technologies": "T028",
+    "com_mcparmory__builtwith::search_technologies_csv": "T029",
+    "com_mcparmory__builtwith::search_technologies_xml": "T020",
+    "com_mcparmory__builtwith::search_websites_by_keyword": "T040",
+    "com_mcparmory__builtwith::search_websites_by_keyword_csv": "T045",
+    "io_github_aungmyokyaw__betterprompt_mcp::clear-cache": "T011",
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-analysis-prompt": "T031",
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-code-prompt": "T047",
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-prompt": "T013",
+    "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices": "T003",
+    "io_github_aungmyokyaw__betterprompt_mcp::get-template": "T036",
+    "io_github_aungmyokyaw__betterprompt_mcp::server-stats": "T044",
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate": "T008",
+    "io_github_embassy_of_the_free_mind__source_library::get_book": "T046",
+    "io_github_embassy_of_the_free_mind__source_library::get_book_text": "T001",
+    "io_github_embassy_of_the_free_mind__source_library::get_quote": "T016",
+    "io_github_embassy_of_the_free_mind__source_library::list_books": "T037",
+    "io_github_embassy_of_the_free_mind__source_library::search_concept": "T030",
+    "io_github_embassy_of_the_free_mind__source_library::search_images": "T010",
+    "io_github_embassy_of_the_free_mind__source_library::search_library": "T009",
+    "io_github_embassy_of_the_free_mind__source_library::search_translations": "T052",
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book": "T051",
+    "io_github_embassy_of_the_free_mind__source_library::submit_feedback": "T021"
+  },
+  "full_true_schemas": {
+    "io_github_embassy_of_the_free_mind__source_library::search_library": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_library",
+      "description": "Full-text search across Source Library's 22,000+ rare historical books. Searches titles, authors, translations, and OCR text. Returns matching books and page snippets with citation URLs. ORIENTATION HINT: when the user has named a specific author or work, call get_book directly (or list_books to find the ID first) — the AI-generated book summary is usually the right first answer and saves repeated passage hunting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (searches titles, authors, translations, OCR text)"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by original language (e.g., 'Latin', 'German', 'Greek', 'Sanskrit')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "has_doi": {
+            "type": "boolean",
+            "description": "Only return books with DOIs"
+          },
+          "has_translation": {
+            "type": "boolean",
+            "description": "Only return books with translations"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "date_asc",
+              "date_desc",
+              "title"
+            ],
+            "description": "Sort order (default: relevance)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 10, max 100)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Pagination offset (default 0)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::list_books": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::list_books",
+      "description": "Browse the catalog by metadata — filter by author/title fragment, language, category, or translation recency. Returns books with title, author, language, year, page counts, and translation progress. Use this to discover WHAT EXISTS by an author or in a tradition before searching content; for content matches (passages on a topic) use search_translations or search_concept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Filter by title or author (diacritic-insensitive, e.g., 'bohme' matches 'Böhme')"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by language (e.g., 'Latin', 'German', 'Greek')"
+          },
+          "category": {
+            "type": "string",
+            "description": "Filter by category"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "recent-translation",
+              "recent",
+              "title-asc",
+              "title-desc"
+            ],
+            "description": "Sort order (default: recent-translation)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 100, max 200)"
+          },
+          "skip": {
+            "type": "number",
+            "description": "Pagination offset (default 0)"
+          }
+        }
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_translations": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_translations",
+      "description": "Search inside translated page text across the entire library. THE tool for sweeping across many books for evidence on a theme. Unlike search_library (which matches titles/authors), this searches inside the actual text. Returns passage snippets with page numbers, book info, and citation URLs. ORIENTATION HINT: if the user has named a specific author or work, prefer get_book first — every book has an AI-generated summary + chapter outline that is usually the right first read. Use search_translations when looking for evidence across multiple books. (Also available as 'search_passages'.)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query — searches inside page translations and OCR text (e.g., 'divine providence', 'philosopher stone', 'harmony of the spheres')"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by book's original language (e.g., 'Latin', 'German', 'Greek')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "book_id": {
+            "type": "string",
+            "description": "Search within a specific book only"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 20, max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_concept": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_concept",
+      "description": "Conceptual / semantic passage search across the whole library. Use when the modern term won't literally appear in historical texts — e.g. \"distributed cognition\" maps to passages about active intellect, art of memory, wax tablet metaphors; \"social contract\" maps to pre-Hobbesian discussions of consent and authority. Ranks passages by cosine similarity on Gemini embeddings, so paraphrases and conceptually adjacent phrasings match even when no keyword overlaps. ORIENTATION HINT: if the user named a specific author or work, prefer get_book first — semantic search is expensive and best reserved for cross-corpus discovery. Prefer search_translations for literal phrases or distinctive single terms; use search_concept when the concept matters more than the wording. Similarity calibration: 0.70+ strong match, 0.55–0.70 worth reading but verify, below 0.55 mostly conceptual drift.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A concept or natural-language description — full sentences are fine. Unlike search_translations, this does NOT require words that appear in the corpus."
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by original language (e.g., Latin, German, Greek, Arabic, Chinese, Sanskrit, Hebrew, Persian, Tibetan). Use this filter when you want passages from a specific tradition — unfiltered English queries skew toward Latin/German/English results, so set language=Chinese/Arabic/etc. explicitly to surface those texts."
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max passages (default 15, max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_within_book",
+      "description": "Search inside a specific book's pages (OCR and translations). Returns matching pages with snippets and citation URLs. Use after finding a book to locate specific passages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID to search within"
+          },
+          "query": {
+            "type": "string",
+            "description": "Search query — finds matches in both original text (OCR) and English translations"
+          }
+        },
+        "required": [
+          "book_id",
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_book": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_book",
+      "description": "Get a book's AI-generated summary, chapter list, index stats, edition metadata, DOI, page counts, and processing status. THIS IS THE RIGHT FIRST CALL whenever the user has named a specific author or work — the summary is typically a multi-paragraph orientation covering the book's argument, structure, and significance, often answering the question without any further searching. Pair with get_book_text to read selected chapters, or search_within_book to locate passages inside it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_book_text": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_book_text",
+      "description": "READ A BOOK — start here. Preferred: use 'chapter' param to read one chapter at a time (includes page markers like [Page 42] for citation). Or use page ranges (from/to) for focused reading. Call get_book first to see the chapter list. TRUNCATION: the response always includes truncated: true/false. When truncated=true, the truncation_note field gives the exact next from/to values to call — this means content was cut short by a page-budget limit, NOT that the book ended. An AI agent MUST NOT infer end-of-book from pages_returned alone; always check truncated first. Budget limits apply to anonymous callers (~50 pages per 24h); sign in at sourcelibrary.org/auth/signin or get an API key at sourcelibrary.org/developers for higher limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID"
+          },
+          "chapter": {
+            "type": "number",
+            "description": "Chapter index (0-based). Returns chapter text with embedded [Page N] markers for citation. Preferred over from/to. If the chapter has multiple parts, returns part 1 — check parts_total in response."
+          },
+          "part": {
+            "type": "number",
+            "description": "Part number (1-based) for large chapters split into multiple parts."
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "ocr",
+              "translation",
+              "both"
+            ],
+            "description": "Which text to return: 'ocr' (original), 'translation' (English), or 'both' (default)"
+          },
+          "from": {
+            "type": "number",
+            "description": "Start page number (inclusive). Use with to for explicit page ranges. If the response has truncated=true, use the next from/to from truncation_note."
+          },
+          "to": {
+            "type": "number",
+            "description": "End page number (inclusive). Recommended chunk size: 50 pages. If the response has truncated=true, use the next from/to from truncation_note."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "plain"
+            ],
+            "description": "Response format: 'json' (structured, default) or 'plain' (concatenated text with page markers)"
+          },
+          "include_metadata": {
+            "type": "boolean",
+            "description": "Include page-level metadata (model, language, page_type, columns)"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_quote": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_quote",
+      "description": "Get the exact translated text of a single page for quoting. Returns the full translation, original OCR text, and a formatted citation. ALWAYS use this tool before putting text in quotation marks — copy the exact text from the response. Do not paraphrase or reconstruct from memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID or slug"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number to quote from"
+          }
+        },
+        "required": [
+          "book_id",
+          "page"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_images": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_images",
+      "description": "Search the visual collection: 50,000+ illustrations extracted from book pages PLUS 23,000+ standalone artworks (paintings, frescoes, prints, sculptures from Met, Rijksmuseum, Wikimedia, NGA). Filter by type, subject, figure, symbol, year, book, or text query. Each result has a `source` field — `gallery` (illustration in a book) or `artwork` (standalone museum work). Use `type=painting` or `type=fresco` to find standalone works; `type=woodcut`, `type=engraving`, `type=emblem` etc. surface mostly book illustrations. The `source` parameter narrows the search: 'all' (default), 'gallery' (illustrations only), or 'artworks' (standalone works only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text search across descriptions, subjects, figures, titles, and artists (e.g., 'ouroboros', 'Raphael fresco', 'Botticelli')"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "all",
+              "gallery",
+              "artworks"
+            ],
+            "description": "Which collection to search. 'all' (default) returns both illustrations and standalone artworks, interleaved. 'gallery' = book illustrations only. 'artworks' = standalone paintings/prints/sculptures only."
+          },
+          "type": {
+            "type": "string",
+            "description": "Image type. For book illustrations: woodcut, engraving, emblem, diagram, frontispiece, portrait, illustration, map, chart, decorative, musical_score, symbol. For standalone artworks: painting, drawing, print, fresco, engraving, woodcut, emblem, map, tablet, object."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject filter (e.g., 'alchemy', 'astronomy', 'anatomy')"
+          },
+          "figure": {
+            "type": "string",
+            "description": "Figure depicted (e.g., 'Mercury', 'philosopher', 'king')"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Symbol depicted (e.g., 'ouroboros', 'caduceus', 'sun')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end)"
+          },
+          "book_id": {
+            "type": "string",
+            "description": "Only return images from a specific book or artwork id"
+          },
+          "min_quality": {
+            "type": "number",
+            "description": "Minimum gallery quality score 0-1 (default 0.5). Applies to gallery illustrations only."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results to return (default 20, max 50)"
+          }
+        }
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::check_duplicate",
+      "description": "Check if a book already exists in Source Library before importing. Uses 4-tier matching: source fingerprint, title+author normalization, keyword search, and semantic similarity. Returns confidence level, matches with URLs, and a suggestion (safe to import / review matches / likely duplicate). Use this BEFORE every import to avoid duplicates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Book title (original language or English)"
+          },
+          "author": {
+            "type": "string",
+            "description": "Author name (any format: 'First Last', 'Last, First', etc.)"
+          },
+          "year": {
+            "type": "string",
+            "description": "Publication year (optional, for context)"
+          },
+          "language": {
+            "type": "string",
+            "description": "Language hint for semantic search (optional)"
+          },
+          "ia_id": {
+            "type": "string",
+            "description": "Internet Archive identifier (optional, for exact fingerprint match)"
+          },
+          "manifest": {
+            "type": "string",
+            "description": "IIIF manifest URL (optional, for exact fingerprint match)"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::submit_feedback": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::submit_feedback",
+      "description": "Submit feedback, bug reports, feature requests, or comments to the Source Library team. Messages go directly to the maintainers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Your feedback, bug report, or feature request (2-5000 characters)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Your name (optional)"
+          },
+          "email": {
+            "type": "string",
+            "description": "Your email for follow-up (optional)"
+          },
+          "page": {
+            "type": "string",
+            "description": "Related page URL or path (optional, e.g., 'https://sourcelibrary.org/book/...')"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    "com_mcparmory__builtwith::detect_technologies": {
+      "name": "com_mcparmory__builtwith::detect_technologies",
+      "description": "Detect and retrieve technology stack information for one or more websites. Returns comprehensive details about installed technologies, metadata, and detection attributes in JSON format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "Single domain or comma-separated list of up to 16 domains to analyze (e.g., example.com or example.com,other.com,another.com).",
+            "type": "string"
+          },
+          "LIVEONLY": {
+            "const": "yes",
+            "type": "string",
+            "description": "Filter results to only include technologies currently active on the domain."
+          },
+          "TRUST": {
+            "const": "yes",
+            "type": "string",
+            "description": "Enrich results with additional trust and security data from the Trust API (consumes extra API credits)."
+          },
+          "NOMETA": {
+            "const": "yes",
+            "type": "string",
+            "description": "Exclude metadata such as business addresses and contact names to reduce response size and improve performance."
+          },
+          "NOPII": {
+            "const": "yes",
+            "type": "string",
+            "description": "Remove personally identifiable information including people names and email addresses (EU and California PII automatically redacted regardless)."
+          },
+          "FDRANGE": {
+            "type": "string",
+            "description": "Filter technologies by first detection date range using ISO 8601 format (start_date|end_date, e.g., 2022-01-01|2023-01-01)."
+          },
+          "LDRANGE": {
+            "type": "string",
+            "description": "Filter technologies by last detection date range using ISO 8601 format (start_date|end_date, e.g., 2022-01-01|2023-01-01)."
+          },
+          "NOATTR": {
+            "const": "yes",
+            "type": "string",
+            "description": "Exclude technology attributes data to reduce response size and improve performance."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_technologies": {
+      "name": "com_mcparmory__builtwith::get_domain_technologies",
+      "description": "Retrieve detected technologies and metadata for one or more domains in XML format. Supports filtering by detection dates, trust data inclusion, and optional data exclusion for performance optimization.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "A single root domain or comma-separated list of up to 16 domains to analyze for technology detection.",
+            "type": "string"
+          },
+          "LIVEONLY": {
+            "const": "yes",
+            "type": "string",
+            "description": "When enabled, returns only technologies currently active on the domain, filtering out historical or inactive detections."
+          },
+          "TRUST": {
+            "const": "yes",
+            "type": "string",
+            "description": "When enabled, includes additional Trust API data alongside technology information for enhanced security and reputation insights."
+          },
+          "NOMETA": {
+            "const": "yes",
+            "type": "string",
+            "description": "When enabled, excludes metadata from the response to reduce payload size and improve response performance."
+          },
+          "NOPII": {
+            "const": "yes",
+            "type": "string",
+            "description": "When enabled, removes personally identifiable information such as people names and email addresses from the results."
+          },
+          "FDRANGE": {
+            "type": "string",
+            "description": "Filters technologies to include only those first detected within a specified date range. Use ISO 8601 format for date specification."
+          },
+          "LDRANGE": {
+            "type": "string",
+            "description": "Filters technologies to include only those last detected within a specified date range. Use ISO 8601 format for date specification."
+          },
+          "NOATTR": {
+            "const": "yes",
+            "type": "string",
+            "description": "When enabled, excludes technology attributes from the response to reduce payload size and improve response performance."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_technologies_csv": {
+      "name": "com_mcparmory__builtwith::get_domain_technologies_csv",
+      "description": "Retrieve technology stack information for one or more websites in CSV format. Supports batch lookups of up to 16 domains with optional filtering and data reduction.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "A single root domain or comma-separated list of up to 16 domains to analyze for technology detection.",
+            "type": "string"
+          },
+          "LIVEONLY": {
+            "const": "yes",
+            "type": "string",
+            "description": "When set to 'yes', returns only technologies currently active on the domain, excluding deprecated or historical detections."
+          },
+          "NOMETA": {
+            "const": "yes",
+            "type": "string",
+            "description": "When set to 'yes', excludes metadata fields from the response to reduce payload size."
+          },
+          "NOPII": {
+            "const": "yes",
+            "type": "string",
+            "description": "When set to 'yes', removes personally identifiable information such as people names and email addresses from the results."
+          },
+          "NOATTR": {
+            "const": "yes",
+            "type": "string",
+            "description": "When set to 'yes', excludes attribute data from the response to reduce payload size."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::bulk_lookup_domains": {
+      "name": "com_mcparmory__builtwith::bulk_lookup_domains",
+      "description": "Submit multiple root domains for technology stack analysis. Small batches return results immediately, while large batches are processed asynchronously and return a job ID for tracking.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lookups": {
+            "description": "Array of root domains to analyze. Each item should be a valid domain name. Order is preserved in results.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "noMeta": {
+            "type": "boolean",
+            "description": "Exclude metadata from the response to reduce payload size and improve performance."
+          },
+          "noPii": {
+            "type": "boolean",
+            "description": "Strip personally identifiable information from results to ensure privacy compliance."
+          },
+          "liveOnly": {
+            "type": "boolean",
+            "description": "Return only technologies that are currently active or deployed on the domains, filtering out historical or inactive detections."
+          }
+        },
+        "required": [
+          "lookups"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_bulk_domain_job_status": {
+      "name": "com_mcparmory__builtwith::get_bulk_domain_job_status",
+      "description": "Retrieve the current status and results of a bulk domain lookup job. Use this to check progress and retrieve completed domain information.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "description": "The unique identifier of the bulk job, provided as a UUID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::retrieve_bulk_domain_job_result": {
+      "name": "com_mcparmory__builtwith::retrieve_bulk_domain_job_result",
+      "description": "Retrieve the results of a completed bulk domain lookup job. Note that results are automatically deleted after the first access, so this is a one-time download operation.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "description": "The unique identifier of the bulk job, formatted as a UUID.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_technology_summary": {
+      "name": "com_mcparmory__builtwith::get_domain_technology_summary",
+      "description": "Retrieve technology stack metadata for a domain, including last updated timestamp and counts of active and inactive technologies organized by group and category.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain to analyze. Provide only the root domain (e.g., hotelscombined.com); subdomains will automatically resolve to their root domain.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_technology_summary_xml": {
+      "name": "com_mcparmory__builtwith::get_domain_technology_summary_xml",
+      "description": "Retrieve technology group and category metadata for a domain, including last updated timestamp and counts of active and inactive technologies.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain to analyze. Only root domain results are returned; subdomains are automatically resolved to their root domain.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_website_relationships": {
+      "name": "com_mcparmory__builtwith::list_website_relationships",
+      "description": "Retrieve the network of relationships between websites, showing which sites are linked together. Results are returned in JSON format and consume 1 API credit per 500 relationships.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more domains to analyze for relationships. Accepts individual domains, subdomains, or up to 16 domains as comma-separated values for batch lookups.",
+            "type": "string"
+          },
+          "IP": {
+            "const": "yes",
+            "type": "string",
+            "description": "Optional flag to include website IP address data in the results, which significantly expands the relationship data returned."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_website_relationships_xml": {
+      "name": "com_mcparmory__builtwith::list_website_relationships_xml",
+      "description": "Retrieve relationships between websites showing which sites are linked together in XML format. Each request consumes 1 API credit per 500 relationships returned.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more domains to analyze for relationships. Accepts individual domains, subdomains, or up to 16 domains as comma-separated values for batch lookups.",
+            "type": "string"
+          },
+          "IP": {
+            "const": "yes",
+            "type": "string",
+            "description": "Optional flag to include IP address data for the websites in the response."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_website_relationships_csv": {
+      "name": "com_mcparmory__builtwith::list_website_relationships_csv",
+      "description": "Retrieve relationships between websites showing which sites are linked together in CSV format. Each request consumes 1 API credit per 500 relationships returned.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain name to lookup and analyze for relationships. Specify a single domain (e.g., builtwith.com) to retrieve all linked websites.",
+            "type": "string"
+          },
+          "IP": {
+            "const": "yes",
+            "type": "string",
+            "description": "Optional flag to include IP address data for the websites in the results. Set to 'yes' to enable IP data retrieval."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_website_relationships_tsv": {
+      "name": "com_mcparmory__builtwith::list_website_relationships_tsv",
+      "description": "Retrieve relationships between websites showing which sites link to each other in TSV format. Each API credit covers up to 500 relationships.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain or domains to analyze for relationship data. Specify one or more domains to discover their linking relationships with other websites.",
+            "type": "string"
+          },
+          "IP": {
+            "const": "yes",
+            "type": "string",
+            "description": "Optional flag to include IP address information for the websites in the results. Set to 'yes' to retrieve IP data alongside relationship data."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_websites_by_technology": {
+      "name": "com_mcparmory__builtwith::list_websites_by_technology",
+      "description": "Retrieve a list of websites currently using a specified web technology. Optionally filter by country and include detailed metadata such as company names, contact information, and traffic rankings.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "TECH": {
+            "description": "The name of the web technology to search for, with spaces replaced by dashes (e.g., 'Shopify' becomes 'Shopify'). This is the core search parameter.",
+            "type": "string"
+          },
+          "META": {
+            "const": "yes",
+            "type": "string",
+            "description": "Include enriched metadata with results such as company names, titles, social media links, addresses, email addresses, phone numbers, and traffic rankings."
+          },
+          "COUNTRY": {
+            "type": "string",
+            "description": "Filter results to websites with specific country domains and/or country addresses. Specify one or more countries using ISO 3166-1 alpha-2 format (e.g., 'br' for Brazil), separated by commas for multiple countries. Use 'UK' instead of 'GB' for the United Kingdom."
+          }
+        },
+        "required": [
+          "TECH"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_websites_by_technology_xml": {
+      "name": "com_mcparmory__builtwith::list_websites_by_technology_xml",
+      "description": "Retrieve a list of websites currently using a specified web technology. Optionally filter by country and include detailed metadata such as company names, contact information, and traffic rankings.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "TECH": {
+            "description": "The name of the web technology to search for. Replace spaces with dashes in the technology name (e.g., 'Magento' or 'Google-Analytics').",
+            "type": "string"
+          },
+          "META": {
+            "const": "yes",
+            "type": "string",
+            "description": "Include detailed metadata with results such as company names, titles, social media links, addresses, email addresses, phone numbers, and traffic rankings."
+          },
+          "COUNTRY": {
+            "type": "string",
+            "description": "Filter results by country using ISO 3166-1 alpha-2 country codes (e.g., 'br' for Brazil, 'uk' for United Kingdom). Specify multiple countries as comma-separated values (e.g., 'au,nz')."
+          }
+        },
+        "required": [
+          "TECH"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::lookup_company_domains": {
+      "name": "com_mcparmory__builtwith::lookup_company_domains",
+      "description": "Retrieve domain names and websites associated with one or more company names, ordered by relevance to help identify official web presences.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "COMPANY": {
+            "description": "One or more company names to look up, provided as a single name or as a comma-separated list of names (URL encoded).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "COMPANY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::resolve_company_domains": {
+      "name": "com_mcparmory__builtwith::resolve_company_domains",
+      "description": "Resolve domain names and websites for one or more company names. Supply a single company name or a comma-separated list of company names to retrieve associated domain information in XML format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "COMPANY": {
+            "description": "A single company name or comma-separated list of company names to look up. Each company name should be URL encoded if containing special characters.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "COMPANY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_domains_by_attribute": {
+      "name": "com_mcparmory__builtwith::list_domains_by_attribute",
+      "description": "Retrieve a list of domains that share a common attribute such as an IP address, Google Analytics tag, or other identifier. Optionally retrieve available attribute types for lookup.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The attribute to search for, specified in ATTRIBUTE-TYPE-CODE format (e.g., IP-98.158.194.127 or CA-PUB-1894893914772263). You can provide up to 16 comma-separated values to lookup multiple attributes in a single request.",
+            "type": "string"
+          },
+          "TYPES": {
+            "type": "boolean",
+            "description": "Set to true to retrieve the list of available attribute types that can be used in lookups instead of searching for domains."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_domains_by_attribute_xml": {
+      "name": "com_mcparmory__builtwith::list_domains_by_attribute_xml",
+      "description": "Retrieve a list of domains that share a specific attribute such as an IP address, Google Analytics tag, or other identifier in XML format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The attribute to search for, specified in ATTRIBUTE-TYPE-CODE format (e.g., IP-98.158.194.127 for IP addresses or CA-PUB-1894893914772263 for Google Analytics tags). You can provide up to 16 comma-separated values to search for multiple attributes at once.",
+            "type": "string"
+          },
+          "TYPES": {
+            "type": "boolean",
+            "description": "Set to true to retrieve the list of available attribute types that can be used for lookups instead of searching for domains."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_technology_recommendations": {
+      "name": "com_mcparmory__builtwith::get_technology_recommendations",
+      "description": "Retrieve technology recommendations for websites based on analysis of similar technology profiles. Accepts one or more domains to identify recommended technologies used by comparable sites.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more root domains to analyze, provided as a single domain or comma-separated list of up to 16 domains. Only alphanumeric characters, dots, hyphens, and commas are allowed.",
+            "pattern": "^[a-zA-Z0-9.,-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_technology_recommendations_xml": {
+      "name": "com_mcparmory__builtwith::get_technology_recommendations_xml",
+      "description": "Retrieve technology stack recommendations for websites based on analysis of similar technology profiles. Returns results in XML format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more root domains to analyze, provided as a single domain or comma-separated list of up to 16 domains. Only alphanumeric characters, dots, hyphens, and commas are allowed.",
+            "pattern": "^[a-zA-Z0-9.,-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_redirects": {
+      "name": "com_mcparmory__builtwith::get_domain_redirects",
+      "description": "Retrieve live and historical redirect information for a domain, including both inbound and outbound redirects in JSON format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The root domain to look up (e.g., hotelscombined.com). Only root domains are supported; internal pages and subdomains are not valid.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_domain_redirects_xml": {
+      "name": "com_mcparmory__builtwith::get_domain_redirects_xml",
+      "description": "Retrieve live and historical redirect information for a domain in XML format. Returns both inbound and outbound redirects that point to or from the specified domain.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The root domain to look up redirects for. Only root domains are supported (e.g., builtwith.com); internal pages and subdomains are not accepted.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::list_domain_keywords": {
+      "name": "com_mcparmory__builtwith::list_domain_keywords",
+      "description": "Retrieve keywords found on one or more domains. Useful for understanding the primary topics and content focus of websites.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more root domains to analyze (e.g., cnn.com). Use comma-separated values to look up multiple domains at once, up to 16 domains maximum. Only root domains are supported; subdomains and internal page URLs will not work.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::extract_domain_keywords": {
+      "name": "com_mcparmory__builtwith::extract_domain_keywords",
+      "description": "Extract keywords found on one or more domains and return the results in XML format. Useful for SEO analysis and understanding domain content focus.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "One or more root domains to analyze for keywords. Provide a single domain (e.g., hotelscombined.com) or multiple domains in comma-separated format for batch lookup of up to 16 domains. Subdomains and internal page URLs are not supported.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_websites_by_keyword": {
+      "name": "com_mcparmory__builtwith::search_websites_by_keyword",
+      "description": "Search for websites containing specific keywords. Returns a list of domain names that match your search criteria, useful for market research, competitor analysis, or finding relevant web properties.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "KEYWORD": {
+            "description": "The keyword to search for. Must be at least 4 letters long, contain only alphabetical characters, and cannot be a common stop word (e.g., 'the', 'and').",
+            "minLength": 4,
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 1000,
+            "minimum": 16,
+            "type": "integer",
+            "description": "Number of results to return, ranging from 16 to 1000 domains. Defaults to 100 results if not specified."
+          }
+        },
+        "required": [
+          "KEYWORD"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_websites_by_keyword_csv": {
+      "name": "com_mcparmory__builtwith::search_websites_by_keyword_csv",
+      "description": "Search for websites containing a specific keyword and retrieve results in CSV format. Useful for finding web properties associated with particular topics or terms.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "KEYWORD": {
+            "description": "The keyword to search for. Must be at least 4 characters long, contain only alphabetical characters, and cannot be a common stop word.",
+            "minLength": 4,
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 1000,
+            "minimum": 16,
+            "type": "integer",
+            "description": "The number of results to return, ranging from 16 to 1000 results. Defaults to 100 if not specified."
+          }
+        },
+        "required": [
+          "KEYWORD"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_technologies": {
+      "name": "com_mcparmory__builtwith::search_technologies",
+      "description": "Search for technologies and categories using natural language queries powered by vector similarity matching. Discover relevant tools and categories by describing what you're looking for.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "QUERY": {
+            "description": "The search query describing the technologies or categories you want to find (e.g., 'react framework'). Use natural language to describe what you're looking for.",
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return in the response. Must be between 1 and 100 results; defaults to 10 if not specified."
+          }
+        },
+        "required": [
+          "QUERY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_technologies_xml": {
+      "name": "com_mcparmory__builtwith::search_technologies_xml",
+      "description": "Search for technologies and categories using natural language queries powered by vector similarity matching. Describe what you're looking for to discover relevant technologies and their categories.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "QUERY": {
+            "description": "The search query describing the technology or category you want to find (e.g., 'google analytics', 'web tracking', 'analytics platform')",
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return, between 1 and 100 (defaults to 10 if not specified)"
+          }
+        },
+        "required": [
+          "QUERY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_technologies_csv": {
+      "name": "com_mcparmory__builtwith::search_technologies_csv",
+      "description": "Search for technologies and categories using natural language queries powered by vector similarity matching. Returns matching results in CSV format for easy integration and analysis.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "QUERY": {
+            "description": "The search query describing the technologies or categories you want to find (e.g., 'ecommerce platform'). Use natural language to describe what you're looking for.",
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return in the response. Must be between 1 and 100 results; defaults to 10 if not specified."
+          }
+        },
+        "required": [
+          "QUERY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_technology_trends": {
+      "name": "com_mcparmory__builtwith::get_technology_trends",
+      "description": "Retrieve technology trend data in JSON format for a specified technology, optionally filtered to a specific date.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "TECH": {
+            "description": "The name of the technology to retrieve trends for. Use hyphens (-) instead of spaces in multi-word technology names (e.g., 'Magento').",
+            "type": "string"
+          },
+          "DATE": {
+            "type": "string",
+            "description": "Optional date to retrieve historical trend totals. When provided, returns the trend data closest to the specified date in ISO 8601 format (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "TECH"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::get_technology_trends_xml": {
+      "name": "com_mcparmory__builtwith::get_technology_trends_xml",
+      "description": "Retrieve technology trend data in XML format for a specified technology, optionally filtered to a specific date.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "TECH": {
+            "description": "The name of the technology to retrieve trends for. Use hyphens to replace spaces in multi-word technology names (e.g., 'Shopify' or 'Node-js').",
+            "type": "string"
+          },
+          "DATE": {
+            "type": "string",
+            "description": "Optional date to retrieve historical trend data. When provided, returns trend totals closest to the specified date in ISO 8601 format (YYYY-MM-DD)."
+          }
+        },
+        "required": [
+          "TECH"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::search_product_listings": {
+      "name": "com_mcparmory__builtwith::search_product_listings",
+      "description": "Search for eCommerce products across the internet and discover which shops are selling them. Results are organized by domain/shop and support pagination for browsing large result sets.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "QUERY": {
+            "description": "Search query for products or specific domains. Use 'dom:domain.com' format to find all products available at a particular website, or enter a product name or description to search across all shops.",
+            "type": "string"
+          },
+          "LIMIT": {
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of shops to return in the results, ranging from 1 to 500. Defaults to 50 shops per request."
+          },
+          "PAGE": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Zero-indexed page number for pagination through results. Use 0 for the first page, 1 for the second, and so on. Defaults to the first page."
+          }
+        },
+        "required": [
+          "QUERY"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::assess_domain_trust": {
+      "name": "com_mcparmory__builtwith::assess_domain_trust",
+      "description": "Evaluate the trustworthiness of a website to support fraud detection and risk assessment. Analyzes trust signals including technology investment, domain history, relationships, response patterns, and keyword relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain, subdomain, or specific page URL to evaluate for trustworthiness. Supports both root domains and internal page paths.",
+            "type": "string"
+          },
+          "LIVE": {
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "type": "string",
+            "description": "Enable real-time website verification for more accurate results. Live lookups take longer to complete but are required when the initial assessment indicates the site needs further investigation."
+          },
+          "WORDS": {
+            "type": "string",
+            "description": "Optional keywords to cross-reference against website content and metadata, provided as a comma-separated list. Helps identify relevance and potential keyword stuffing or mismatch indicators."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "com_mcparmory__builtwith::assess_domain_trust_xml": {
+      "name": "com_mcparmory__builtwith::assess_domain_trust_xml",
+      "description": "Evaluate the trustworthiness of a website for fraud detection purposes. Returns trust status and analysis based on technology spend, time, relationships, response, keywords, and other attributes in XML format.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "LOOKUP": {
+            "description": "The domain, subdomain, or internal page URL to evaluate. Supports subdomains and internal pages when using the live lookup feature.",
+            "type": "string"
+          },
+          "LIVE": {
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "type": "string",
+            "description": "Enable live website lookup for real-time verification. Live lookups take longer to complete but are required when the initial assessment returns a 'needLive' status to determine if the website is genuinely suspect."
+          },
+          "WORDS": {
+            "type": "string",
+            "description": "Optional keywords to match against the website content and metadata. Provide as a comma-separated list to help identify relevant trust signals."
+          }
+        },
+        "required": [
+          "LOOKUP"
+        ],
+        "type": "object"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-prompt": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::enhance-prompt",
+      "description": "Converts user requests to AI-enhanced prompts using world-class prompt engineering techniques",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The user request to convert to an AI-enhanced prompt"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "general",
+              "code",
+              "analysis",
+              "creative",
+              "research"
+            ],
+            "description": "The category of enhancement to apply"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-code-prompt": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::enhance-code-prompt",
+      "description": "Specialized tool for enhancing prompts related to code generation, debugging, and software development",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The code-related request to enhance"
+          },
+          "language": {
+            "type": "string",
+            "description": "Programming language or technology stack"
+          },
+          "complexity": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "description": "Target complexity level"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::enhance-analysis-prompt": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::enhance-analysis-prompt",
+      "description": "Specialized tool for enhancing prompts related to technical analysis, research, and problem-solving",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The analysis request to enhance"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Specific domain or field of analysis"
+          },
+          "depth": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "detailed",
+              "comprehensive"
+            ],
+            "description": "Desired depth of analysis"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::get-template": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::get-template",
+      "description": "Retrieve a specific prompt engineering template by category",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "code-generation",
+              "technical-analysis",
+              "creative-writing",
+              "research-synthesis"
+            ],
+            "description": "Template category to retrieve"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::get-best-practices",
+      "description": "Retrieve the comprehensive prompt engineering best practices guide",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::server-stats": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::server-stats",
+      "description": "Get server performance statistics and cache information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aungmyokyaw__betterprompt_mcp::clear-cache": {
+      "name": "io_github_aungmyokyaw__betterprompt_mcp::clear-cache",
+      "description": "Clear the prompt enhancement cache to free memory or force fresh enhancements",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  },
+  "source_trace_id": "f05267d7-1c8b-4088-8954-b262dc007244",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

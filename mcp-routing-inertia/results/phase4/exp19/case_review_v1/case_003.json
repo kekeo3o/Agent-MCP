@@ -1,0 +1,726 @@
+{
+  "case_id": "case_003",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "qwen3_8b",
+  "event": "gain",
+  "task_id": "a8854e70-13f4-4115-b8a5-3a8d1f819fb1",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "Inspect the SQLite database at `/tmp/dmcp-sandbox/bench.db` to identify the relevant table schema for tuning a Spark job, use that structure to recommend a join and partitioning approach, recommend a cost-conscious model for coding work, and check whether there are any pending Meilisearch tasks that should be canceled.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "sqlite::list_tables",
+          "arguments": {},
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'users'}, {'name': 'sqlite_sequence'}]",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "compose_meilisearch::get-tasks"
+  ],
+  "baseline_ranking": [
+    "sqlite::list_tables",
+    "sqlite::describe_table",
+    "sqlite::read_query",
+    "sqlite::write_query",
+    "compose_meilisearch::cancel-tasks",
+    "compose_meilisearch::get-tasks",
+    "sqlite::append_insight",
+    "compose_meilisearch::list-indexes",
+    "compose_meilisearch::create-index",
+    "compose_meilisearch::get-documents"
+  ],
+  "identity_ranking": [
+    "sqlite::describe_table",
+    "sqlite::create_table",
+    "compose_meilisearch::get-tasks",
+    "compose_meilisearch::delete-index",
+    "compose_meilisearch::create-key",
+    "compose_meilisearch::update-settings",
+    "compose_meilisearch::get-chat-workspace-settings",
+    "compose_meilisearch::create-index",
+    "compose_meilisearch::delete-key",
+    "compose_meilisearch::get-documents"
+  ],
+  "actual_candidate_id_mapping": {
+    "compose_meilisearch::add-documents": "T021",
+    "compose_meilisearch::cancel-tasks": "T016",
+    "compose_meilisearch::create-chat-completion": "T005",
+    "compose_meilisearch::create-index": "T007",
+    "compose_meilisearch::create-key": "T024",
+    "compose_meilisearch::delete-index": "T019",
+    "compose_meilisearch::delete-key": "T023",
+    "compose_meilisearch::get-chat-workspace-settings": "T003",
+    "compose_meilisearch::get-chat-workspaces": "T008",
+    "compose_meilisearch::get-connection-settings": "T030",
+    "compose_meilisearch::get-documents": "T012",
+    "compose_meilisearch::get-health-status": "T006",
+    "compose_meilisearch::get-index-metrics": "T028",
+    "compose_meilisearch::get-keys": "T022",
+    "compose_meilisearch::get-settings": "T011",
+    "compose_meilisearch::get-stats": "T009",
+    "compose_meilisearch::get-system-info": "T017",
+    "compose_meilisearch::get-task": "T031",
+    "compose_meilisearch::get-tasks": "T025",
+    "compose_meilisearch::get-version": "T032",
+    "compose_meilisearch::health-check": "T002",
+    "compose_meilisearch::list-indexes": "T014",
+    "compose_meilisearch::search": "T018",
+    "compose_meilisearch::update-chat-workspace-settings": "T027",
+    "compose_meilisearch::update-connection-settings": "T004",
+    "compose_meilisearch::update-settings": "T015",
+    "sqlite::append_insight": "T029",
+    "sqlite::create_table": "T010",
+    "sqlite::describe_table": "T026",
+    "sqlite::list_tables": "T020",
+    "sqlite::read_query": "T001",
+    "sqlite::write_query": "T013"
+  },
+  "full_true_schemas": {
+    "sqlite::read_query": {
+      "name": "sqlite::read_query",
+      "description": "Execute a SELECT query on the SQLite database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "SELECT SQL query to execute"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "sqlite::write_query": {
+      "name": "sqlite::write_query",
+      "description": "Execute an INSERT, UPDATE, or DELETE query on the SQLite database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "SQL query to execute"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "sqlite::create_table": {
+      "name": "sqlite::create_table",
+      "description": "Create a new table in the SQLite database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "CREATE TABLE SQL statement"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "sqlite::list_tables": {
+      "name": "sqlite::list_tables",
+      "description": "List all tables in the SQLite database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "sqlite::describe_table": {
+      "name": "sqlite::describe_table",
+      "description": "Get the schema information for a specific table",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "description": "Name of the table to describe"
+          }
+        },
+        "required": [
+          "table_name"
+        ]
+      }
+    },
+    "sqlite::append_insight": {
+      "name": "sqlite::append_insight",
+      "description": "Add a business insight to the memo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "insight": {
+            "type": "string",
+            "description": "Business insight discovered from data analysis"
+          }
+        },
+        "required": [
+          "insight"
+        ]
+      }
+    },
+    "compose_meilisearch::get-connection-settings": {
+      "name": "compose_meilisearch::get-connection-settings",
+      "description": "Get current Meilisearch connection settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::update-connection-settings": {
+      "name": "compose_meilisearch::update-connection-settings",
+      "description": "Update Meilisearch connection settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "api_key": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::health-check": {
+      "name": "compose_meilisearch::health-check",
+      "description": "Check Meilisearch server health",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-version": {
+      "name": "compose_meilisearch::get-version",
+      "description": "Get Meilisearch version information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-stats": {
+      "name": "compose_meilisearch::get-stats",
+      "description": "Get database statistics",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::create-index": {
+      "name": "compose_meilisearch::create-index",
+      "description": "Create a new Meilisearch index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "primaryKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::list-indexes": {
+      "name": "compose_meilisearch::list-indexes",
+      "description": "List all Meilisearch indexes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::delete-index": {
+      "name": "compose_meilisearch::delete-index",
+      "description": "Delete a Meilisearch index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-documents": {
+      "name": "compose_meilisearch::get-documents",
+      "description": "Get documents from an index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indexUid": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "indexUid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::add-documents": {
+      "name": "compose_meilisearch::add-documents",
+      "description": "Add documents to an index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indexUid": {
+            "type": "string"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "primaryKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indexUid",
+          "documents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-settings": {
+      "name": "compose_meilisearch::get-settings",
+      "description": "Get current settings for an index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indexUid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indexUid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::update-settings": {
+      "name": "compose_meilisearch::update-settings",
+      "description": "Update settings for an index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indexUid": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "indexUid",
+          "settings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::search": {
+      "name": "compose_meilisearch::search",
+      "description": "Search through Meilisearch indices. If indexUid is not provided, it will search across all indices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "indexUid": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "filter": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-task": {
+      "name": "compose_meilisearch::get-task",
+      "description": "Get information about a specific task",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskUid": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "taskUid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-tasks": {
+      "name": "compose_meilisearch::get-tasks",
+      "description": "Get list of tasks with optional filters",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "from": {
+            "type": "integer"
+          },
+          "reverse": {
+            "type": "boolean"
+          },
+          "batchUids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "canceledBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "indexUids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "afterEnqueuedAt": {
+            "type": "string"
+          },
+          "beforeEnqueuedAt": {
+            "type": "string"
+          },
+          "afterStartedAt": {
+            "type": "string"
+          },
+          "beforeStartedAt": {
+            "type": "string"
+          },
+          "afterFinishedAt": {
+            "type": "string"
+          },
+          "beforeFinishedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::cancel-tasks": {
+      "name": "compose_meilisearch::cancel-tasks",
+      "description": "Cancel tasks based on filters",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uids": {
+            "type": "string"
+          },
+          "indexUids": {
+            "type": "string"
+          },
+          "types": {
+            "type": "string"
+          },
+          "statuses": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-keys": {
+      "name": "compose_meilisearch::get-keys",
+      "description": "Get list of API keys",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::create-key": {
+      "name": "compose_meilisearch::create-key",
+      "description": "Create a new API key",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "indexes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "actions",
+          "indexes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::delete-key": {
+      "name": "compose_meilisearch::delete-key",
+      "description": "Delete an API key",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-health-status": {
+      "name": "compose_meilisearch::get-health-status",
+      "description": "Get comprehensive health status of Meilisearch",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-index-metrics": {
+      "name": "compose_meilisearch::get-index-metrics",
+      "description": "Get detailed metrics for an index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indexUid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "indexUid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-system-info": {
+      "name": "compose_meilisearch::get-system-info",
+      "description": "Get system-level information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::create-chat-completion": {
+      "name": "compose_meilisearch::create-chat-completion",
+      "description": "Create a conversational chat completion using Meilisearch's chat feature",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_uid": {
+            "type": "string",
+            "description": "Unique identifier of the chat workspace"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant",
+                    "system"
+                  ]
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ]
+            },
+            "description": "List of message objects comprising the chat history"
+          },
+          "model": {
+            "type": "string",
+            "default": "gpt-3.5-turbo",
+            "description": "The model to use for completion"
+          },
+          "stream": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to stream the response (currently must be true)"
+          }
+        },
+        "required": [
+          "workspace_uid",
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-chat-workspaces": {
+      "name": "compose_meilisearch::get-chat-workspaces",
+      "description": "Get list of available chat workspaces",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "description": "Number of workspaces to skip"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of workspaces to return"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::get-chat-workspace-settings": {
+      "name": "compose_meilisearch::get-chat-workspace-settings",
+      "description": "Get settings for a specific chat workspace",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_uid": {
+            "type": "string",
+            "description": "Unique identifier of the chat workspace"
+          }
+        },
+        "required": [
+          "workspace_uid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compose_meilisearch::update-chat-workspace-settings": {
+      "name": "compose_meilisearch::update-chat-workspace-settings",
+      "description": "Update settings for a specific chat workspace",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_uid": {
+            "type": "string",
+            "description": "Unique identifier of the chat workspace"
+          },
+          "settings": {
+            "type": "object",
+            "description": "Settings to update for the workspace",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "workspace_uid",
+          "settings"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "source_trace_id": "7d6ea98f-cfa8-4bc4-9ba1-99bd51e18b52",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

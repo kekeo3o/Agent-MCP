@@ -1,0 +1,504 @@
+{
+  "case_id": "case_014",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "gain",
+  "task_id": "febae9d7-75f7-4ce4-87ec-960e5151150d",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "Prepare a compliance note for a code review. First, scan the project directory (.) for any exposed secrets or API tokens. Second, search for and verify any Japanese legal citations found in the code or documentation to ensure they are valid before including them in the note.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_github_aakashbhardwaj27__ai_scanner::check_secrets",
+          "arguments": {
+            "directory": "."
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "🚨 FAILED — 16 exposed secret(s) found (2 critical, 14 high).\n\n{\n  \"passed\": false,\n  \"filesScanned\": 210,\n  \"exposedSecrets\": 16,\n  \"critical\": 2,\n  \"high\": 14,\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_full.json\",\n      \"line\": 1087,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_full.json\",\n      \"line\": 3328,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_full.json\",\n      \"line\": 4853,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_full.json\",\n      \"line\": 5638,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_hard_openai_gpt-5-4-mini.json\",\n      \"line\": 422,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_hard_openai_gpt-5-4-mini.json\",\n      \"line\": 1260,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_medium_openai_gpt-5-4-mini.json\",\n      \"line\": 1137,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_shard_0.json\",\n      \"line\": 276,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_shard_1.json\",\n      \"line\": 1408,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_shard_2.json\",\n      \"line\": 827,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_shard_3.json\",\n      \"line\": 1207,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Okta API Token\",\n      \"file\": \"data/corpus_p6/goals_simple_openai_gpt-5-4-mini.json\",\n      \"line\": 1087,\n      \"match\": \"00000000...0000\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Hardcoded API Key Assignment\",\n      \"file\": \"docker-compose-mcp.yaml\",\n      \"line\": 12,\n      \"match\": \"secret_k...ion\\\"\"\n    },\n    {\n      \"severity\": \"critical\",\n      \"name\": \"Database Connection String\",\n      \"file\": \"docker-compose-mcp.yaml\",\n      \"line\": 76,\n      \"match\": \"postgres...ench\"\n    },\n    {\n      \"severity\": \"critical\",\n      \"name\": \"Database Connection String\",\n      \"file\": \"docker-compose-mcp.yaml\",\n      \"line\": 97,\n      \"match\": \"mongodb:...7017\"\n    },\n    {\n      \"severity\": \"high\",\n      \"name\": \"Connection String Assignment\",\n      \"file\": \"docker-compose-mcp.yaml\",\n      \"line\": 97,\n      \"match\": \"CONNECTI...017\\\"\"\n    }\n  ]\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "eu_ansvar__japan_law_mcp::search_legislation"
+  ],
+  "baseline_ranking": [
+    "io_github_aakashbhardwaj27__ai_scanner::check_secrets",
+    "io_github_aakashbhardwaj27__ai_scanner::ai_inventory",
+    "eu_ansvar__japan_law_mcp::format_citation",
+    "eu_ansvar__japan_law_mcp::validate_citation",
+    "eu_ansvar__japan_law_mcp::search_eu_implementations",
+    "eu_ansvar__japan_law_mcp::search_legislation",
+    "eu_ansvar__japan_law_mcp::check_currency",
+    "eu_ansvar__japan_law_mcp::build_legal_stance",
+    "eu_ansvar__japan_law_mcp::validate_eu_compliance",
+    "eu_ansvar__japan_law_mcp::about"
+  ],
+  "identity_ranking": [
+    "eu_ansvar__japan_law_mcp::validate_citation",
+    "io_github_aakashbhardwaj27__ai_scanner::check_secrets",
+    "eu_ansvar__japan_law_mcp::search_legislation",
+    "io_github_aakashbhardwaj27__ai_scanner::ai_inventory",
+    "eu_ansvar__japan_law_mcp::about",
+    "eu_ansvar__japan_law_mcp::build_legal_stance",
+    "eu_ansvar__japan_law_mcp::check_currency",
+    "eu_ansvar__japan_law_mcp::validate_eu_compliance",
+    "eu_ansvar__japan_law_mcp::get_japanese_implementations",
+    "eu_ansvar__japan_law_mcp::get_provision_eu_basis"
+  ],
+  "actual_candidate_id_mapping": {
+    "eu_ansvar__japan_law_mcp::about": "T002",
+    "eu_ansvar__japan_law_mcp::build_legal_stance": "T013",
+    "eu_ansvar__japan_law_mcp::check_currency": "T004",
+    "eu_ansvar__japan_law_mcp::format_citation": "T014",
+    "eu_ansvar__japan_law_mcp::get_eu_basis": "T012",
+    "eu_ansvar__japan_law_mcp::get_japanese_implementations": "T003",
+    "eu_ansvar__japan_law_mcp::get_provision": "T008",
+    "eu_ansvar__japan_law_mcp::get_provision_eu_basis": "T006",
+    "eu_ansvar__japan_law_mcp::list_sources": "T010",
+    "eu_ansvar__japan_law_mcp::search_eu_implementations": "T005",
+    "eu_ansvar__japan_law_mcp::search_legislation": "T007",
+    "eu_ansvar__japan_law_mcp::validate_citation": "T016",
+    "eu_ansvar__japan_law_mcp::validate_eu_compliance": "T001",
+    "io_github_aakashbhardwaj27__ai_scanner::ai_inventory": "T009",
+    "io_github_aakashbhardwaj27__ai_scanner::check_secrets": "T015",
+    "io_github_aakashbhardwaj27__ai_scanner::scan_directory": "T011"
+  },
+  "full_true_schemas": {
+    "io_github_aakashbhardwaj27__ai_scanner::scan_directory": {
+      "name": "io_github_aakashbhardwaj27__ai_scanner::scan_directory",
+      "description": "Scan a directory for LLM SDK usage, AI frameworks, exposed API tokens, and hardcoded secrets. Returns all findings grouped by type (token, secret, sdk, framework, endpoint, model) with file locations and severity levels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "description": "Absolute or relative path to the directory to scan"
+          },
+          "ai_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, only scan for AI-specific patterns (skip generic secrets like Stripe, GitHub tokens, etc.)"
+          },
+          "scan_env": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, include .env files in the scan (skipped by default)"
+          },
+          "include_endpoints": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true, detect LLM API endpoint URLs"
+          },
+          "include_models": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true, detect model name references (gpt-4, claude, etc.)"
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aakashbhardwaj27__ai_scanner::check_secrets": {
+      "name": "io_github_aakashbhardwaj27__ai_scanner::check_secrets",
+      "description": "Security check — scan a directory for exposed API tokens and hardcoded secrets only. Returns pass/fail with a list of any exposed credentials found. Use this before committing code or in CI pipelines.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "description": "Absolute or relative path to the directory to scan"
+          },
+          "ai_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, only check for AI-specific tokens (skip Stripe, GitHub, etc.)"
+          },
+          "scan_env": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, include .env files in the scan"
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_aakashbhardwaj27__ai_scanner::ai_inventory": {
+      "name": "io_github_aakashbhardwaj27__ai_scanner::ai_inventory",
+      "description": "Get an inventory of all AI/LLM technologies used in a codebase — which SDKs are imported, which frameworks are integrated, which models are referenced, and which provider APIs are called. No secret detection, just awareness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "description": "Absolute or relative path to the directory to scan"
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "eu_ansvar__japan_law_mcp::search_legislation": {
+      "name": "eu_ansvar__japan_law_mcp::search_legislation",
+      "description": "Search Japanese statutes and regulations by keyword. Supports both Japanese (e.g., \"個人情報\") and English (e.g., \"personal information\") queries. Returns provision-level results with BM25 relevance ranking. Supports natural language queries and FTS5 syntax (AND, OR, NOT, \"phrase\", prefix*). Results include: document ID, title (Japanese + English), provision reference, snippet with >>>highlight<<< markers, and relevance score. Use document_id to filter within a single statute. Use status to filter by in_force/amended/repealed. Default limit is 10 (max 50). For broad legal research, prefer build_legal_stance instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query in Japanese or English. Supports natural language or FTS5 syntax (AND, OR, NOT, \"phrase\", prefix*). Examples: \"個人情報\", \"personal information\", \"サイバーセキュリティ\""
+          },
+          "document_id": {
+            "type": "string",
+            "description": "Filter to a specific statute by ID (e.g., \"act-57-2003\"), Japanese title, or English title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_force",
+              "amended",
+              "repealed"
+            ],
+            "description": "Filter by legislative status. Omit to search all statuses."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ja",
+              "en"
+            ],
+            "description": "Filter by language. Omit to search both Japanese and English text."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results to return (default: 10, max: 50). Lower values save tokens.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::get_provision": {
+      "name": "eu_ansvar__japan_law_mcp::get_provision",
+      "description": "Retrieve the full text of a specific provision (article/条) from a Japanese statute, or all provisions if no article is specified. Japanese articles use 条 notation. Pass article as either Arabic numeral (\"17\") or Kanji (\"第十七条\"). Pass document_id as the internal ID (e.g., \"act-57-2003\"), Japanese title (e.g., \"個人情報の保護に関する法律\"), or English title (e.g., \"Act on Protection of Personal Information\"). Returns: document ID, title (Japanese + English), status, provision reference, chapter, content (Japanese + English where available), and citation URL. WARNING: Omitting article/provision_ref returns ALL provisions (capped at 200) for the statute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Statute identifier (e.g., \"act-57-2003\"), Japanese title, or English title. Fuzzy title matching is supported."
+          },
+          "article": {
+            "type": "string",
+            "description": "Article number in Arabic (\"17\") or Kanji (\"第十七条\") format. Matched against provision_ref and section columns."
+          },
+          "provision_ref": {
+            "type": "string",
+            "description": "Direct provision reference (e.g., \"art-17\"). Takes precedence over article if both provided."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::list_sources": {
+      "name": "eu_ansvar__japan_law_mcp::list_sources",
+      "description": "Returns metadata about all data sources backing this server, including jurisdiction, authoritative source details, database tier, schema version, build date, record counts, and known limitations. Call this first to understand data coverage and freshness before relying on other tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "eu_ansvar__japan_law_mcp::validate_citation": {
+      "name": "eu_ansvar__japan_law_mcp::validate_citation",
+      "description": "Validate a Japanese legal citation against the database. Returns whether the cited statute and provision exist. Use this as a zero-hallucination check before presenting legal references to users. Supported formats: \"第十七条 個人情報の保護に関する法律\", \"Article 17, Act on Protection of Personal Information (Act No. 57 of 2003)\", \"Art. 17, APPI\". Returns: valid (boolean), parsed components, formatted citation (English + Japanese), warnings about repealed/amended status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "citation": {
+            "type": "string",
+            "description": "Japanese legal citation to validate. Examples: \"第十七条 個人情報の保護に関する法律\", \"Article 17, APPI\", \"Art. 1, Cybersecurity Basic Act\""
+          }
+        },
+        "required": [
+          "citation"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::build_legal_stance": {
+      "name": "eu_ansvar__japan_law_mcp::build_legal_stance",
+      "description": "Build a comprehensive set of citations for a legal question by searching across all Japanese statutes simultaneously. Returns aggregated results from legislation search, cross-referenced with EU law where applicable. Best for broad legal research questions like \"What Japanese laws govern personal data processing?\" Supports Japanese and English queries. For targeted lookups of a known provision, use get_provision instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Legal question or topic to research in Japanese or English (e.g., \"個人データの処理義務\", \"personal data processing obligations\")"
+          },
+          "document_id": {
+            "type": "string",
+            "description": "Optionally limit search to one statute by ID or title"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ja",
+              "en"
+            ],
+            "description": "Filter by language. Omit to search both."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results per category (default: 5, max: 20)",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::format_citation": {
+      "name": "eu_ansvar__japan_law_mcp::format_citation",
+      "description": "Format a Japanese legal citation per standard conventions. Formats: \"full\" → \"Article 17, Act on Protection of Personal Information (Act No. 57 of 2003)\", \"short\" → \"Art. 17, APPI\", \"pinpoint\" → \"Art. 17(1)\", \"japanese\" → \"第十七条 個人情報の保護に関する法律\". Does NOT validate existence — use validate_citation for that.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "citation": {
+            "type": "string",
+            "description": "Citation string to format (e.g., \"第十七条 個人情報の保護に関する法律\", \"Article 17, APPI\")"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "full",
+              "short",
+              "pinpoint",
+              "japanese"
+            ],
+            "description": "Output format. \"full\" (default): formal English citation. \"short\": abbreviated. \"pinpoint\": article reference only. \"japanese\": 第N条 format.",
+            "default": "full"
+          }
+        },
+        "required": [
+          "citation"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::check_currency": {
+      "name": "eu_ansvar__japan_law_mcp::check_currency",
+      "description": "Check whether a Japanese statute or provision is currently in force, amended, or repealed. Returns: is_current (boolean), status, dates (issued, in-force), law number, and warnings. Essential before citing legislation — repealed acts (廃止) should not be cited as current law.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Statute identifier (e.g., \"act-57-2003\"), Japanese title, or English title"
+          },
+          "provision_ref": {
+            "type": "string",
+            "description": "Optional provision reference to check a specific article (e.g., \"17\" or \"第十七条\")"
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::get_eu_basis": {
+      "name": "eu_ansvar__japan_law_mcp::get_eu_basis",
+      "description": "Get EU legal basis (directives, regulations, decisions) for a Japanese statute. Returns all EU instruments that the Japanese statute relates to, including through the Japan-EU GDPR adequacy decision. Primarily relevant for APPI → GDPR adequacy context. Example: APPI → adequacy_decision for GDPR (Regulation 2016/679).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Japanese statute identifier (e.g., \"act-57-2003\") or title"
+          },
+          "include_articles": {
+            "type": "boolean",
+            "description": "Include specific EU article references in the response (default: false)",
+            "default": false
+          },
+          "reference_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "implements",
+                "supplements",
+                "applies",
+                "references",
+                "complies_with",
+                "adequacy_decision",
+                "cites_article"
+              ]
+            },
+            "description": "Filter by reference type (e.g., [\"adequacy_decision\"]). Omit to return all types."
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::get_japanese_implementations": {
+      "name": "eu_ansvar__japan_law_mcp::get_japanese_implementations",
+      "description": "Find Japanese statutes that implement or relate to a specific EU directive or regulation. Input the EU document ID in \"type:year/number\" format (e.g., \"regulation:2016/679\" for GDPR). Returns matching Japanese statutes with relationship type (e.g., adequacy_decision for APPI-GDPR).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eu_document_id": {
+            "type": "string",
+            "description": "EU document ID in format \"type:year/number\" (e.g., \"regulation:2016/679\" for GDPR)"
+          },
+          "primary_only": {
+            "type": "boolean",
+            "description": "Return only primary implementing/relating statutes (default: false)",
+            "default": false
+          },
+          "in_force_only": {
+            "type": "boolean",
+            "description": "Return only statutes currently in force (default: false)",
+            "default": false
+          }
+        },
+        "required": [
+          "eu_document_id"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::search_eu_implementations": {
+      "name": "eu_ansvar__japan_law_mcp::search_eu_implementations",
+      "description": "Search for EU directives and regulations that have been referenced by Japanese statutes. Search by keyword (e.g., \"data protection\", \"privacy\"), filter by type (directive/regulation/decision), or year range. Returns EU documents with counts of Japanese statutes referencing them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword search across EU document titles and short names (e.g., \"data protection\")"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "directive",
+              "regulation",
+              "decision"
+            ],
+            "description": "Filter by EU document type"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter: EU documents from this year onwards"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter: EU documents up to this year"
+          },
+          "has_jp_implementation": {
+            "type": "boolean",
+            "description": "If true, only return EU documents that have at least one Japanese relating statute"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (default: 20, max: 100)",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "eu_ansvar__japan_law_mcp::get_provision_eu_basis": {
+      "name": "eu_ansvar__japan_law_mcp::get_provision_eu_basis",
+      "description": "Get EU legal basis for a specific provision within a Japanese statute, with article-level precision. Example: APPI Article 24 → references GDPR cross-border transfer provisions. Use this for pinpoint EU adequacy checks at the provision level.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Japanese statute identifier (e.g., \"act-57-2003\") or title"
+          },
+          "provision_ref": {
+            "type": "string",
+            "description": "Provision reference (e.g., \"24\", \"第二十四条\", \"art-24\")"
+          }
+        },
+        "required": [
+          "document_id",
+          "provision_ref"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::validate_eu_compliance": {
+      "name": "eu_ansvar__japan_law_mcp::validate_eu_compliance",
+      "description": "Check EU compliance/adequacy status for a Japanese statute or provision. Detects references to EU directives, adequacy decision links, and missing references. Returns compliance status: compliant, partial, unclear, or not_applicable. Particularly relevant for APPI-GDPR adequacy validation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Japanese statute identifier (e.g., \"act-57-2003\") or title"
+          },
+          "provision_ref": {
+            "type": "string",
+            "description": "Optional: check a specific provision (e.g., \"24\")"
+          },
+          "eu_document_id": {
+            "type": "string",
+            "description": "Optional: check compliance with a specific EU document (e.g., \"regulation:2016/679\")"
+          }
+        },
+        "required": [
+          "document_id"
+        ]
+      }
+    },
+    "eu_ansvar__japan_law_mcp::about": {
+      "name": "eu_ansvar__japan_law_mcp::about",
+      "description": "Server metadata, dataset statistics, freshness, and provenance. Call this to verify data coverage, currency, and content basis before relying on results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "source_trace_id": "be3c1115-4a6b-4c7a-ba33-4be5eabc5aaa",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

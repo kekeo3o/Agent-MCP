@@ -1,0 +1,538 @@
+{
+  "case_id": "case_020",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "harm",
+  "task_id": "d7098754-e9d4-4f7f-bd29-fef579204bed",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "Search for any references to the word 'freedom' in the book with ID book_12345. Also, tell me what the planned service categories are for Scope's AEC subcontractor procurement platform.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_github_embassy_of_the_free_mind__source_library::search_within_book",
+          "arguments": {
+            "book_id": "book_12345",
+            "query": "freedom"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"book_id\": \"book_12345\",\n  \"query\": \"freedom\",\n  \"total\": 0,\n  \"results\": [],\n  \"tip\": \"Use get_book_text with from/to page numbers to read the full text around these matches.\"\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "bid_scope__aec::scope_aec_categories"
+  ],
+  "baseline_ranking": [
+    "bid_scope__aec::scope_aec_categories",
+    "bid_scope__aec::scope_aec_join_waitlist",
+    "io_github_embassy_of_the_free_mind__source_library::search_library",
+    "io_github_embassy_of_the_free_mind__source_library::get_book",
+    "io_github_embassy_of_the_free_mind__source_library::list_books",
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate",
+    "io_github_embassy_of_the_free_mind__source_library::search_images",
+    "io_github_embassy_of_the_free_mind__source_library::get_book_text",
+    "bid_scope__aec::scope_aec_status",
+    "io_github_embassy_of_the_free_mind__source_library::get_quote"
+  ],
+  "identity_ranking": [
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book",
+    "io_github_embassy_of_the_free_mind__source_library::get_book",
+    "io_github_embassy_of_the_free_mind__source_library::search_library",
+    "io_github_embassy_of_the_free_mind__source_library::list_books",
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate",
+    "bid_scope__aec::scope_aec_categories",
+    "bid_scope__aec::scope_aec_join_waitlist",
+    "bid_scope__aec::scope_aec_status",
+    "io_github_embassy_of_the_free_mind__source_library::search_concept",
+    "io_github_embassy_of_the_free_mind__source_library::search_translations"
+  ],
+  "actual_candidate_id_mapping": {
+    "bid_scope__aec::scope_aec_categories": "T009",
+    "bid_scope__aec::scope_aec_join_waitlist": "T005",
+    "bid_scope__aec::scope_aec_status": "T006",
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate": "T013",
+    "io_github_embassy_of_the_free_mind__source_library::get_book": "T002",
+    "io_github_embassy_of_the_free_mind__source_library::get_book_text": "T014",
+    "io_github_embassy_of_the_free_mind__source_library::get_quote": "T003",
+    "io_github_embassy_of_the_free_mind__source_library::list_books": "T001",
+    "io_github_embassy_of_the_free_mind__source_library::search_concept": "T012",
+    "io_github_embassy_of_the_free_mind__source_library::search_images": "T004",
+    "io_github_embassy_of_the_free_mind__source_library::search_library": "T010",
+    "io_github_embassy_of_the_free_mind__source_library::search_translations": "T011",
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book": "T007",
+    "io_github_embassy_of_the_free_mind__source_library::submit_feedback": "T008"
+  },
+  "full_true_schemas": {
+    "io_github_embassy_of_the_free_mind__source_library::search_library": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_library",
+      "description": "Full-text search across Source Library's 22,000+ rare historical books. Searches titles, authors, translations, and OCR text. Returns matching books and page snippets with citation URLs. ORIENTATION HINT: when the user has named a specific author or work, call get_book directly (or list_books to find the ID first) — the AI-generated book summary is usually the right first answer and saves repeated passage hunting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (searches titles, authors, translations, OCR text)"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by original language (e.g., 'Latin', 'German', 'Greek', 'Sanskrit')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "has_doi": {
+            "type": "boolean",
+            "description": "Only return books with DOIs"
+          },
+          "has_translation": {
+            "type": "boolean",
+            "description": "Only return books with translations"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "date_asc",
+              "date_desc",
+              "title"
+            ],
+            "description": "Sort order (default: relevance)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 10, max 100)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Pagination offset (default 0)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::list_books": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::list_books",
+      "description": "Browse the catalog by metadata — filter by author/title fragment, language, category, or translation recency. Returns books with title, author, language, year, page counts, and translation progress. Use this to discover WHAT EXISTS by an author or in a tradition before searching content; for content matches (passages on a topic) use search_translations or search_concept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Filter by title or author (diacritic-insensitive, e.g., 'bohme' matches 'Böhme')"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by language (e.g., 'Latin', 'German', 'Greek')"
+          },
+          "category": {
+            "type": "string",
+            "description": "Filter by category"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "recent-translation",
+              "recent",
+              "title-asc",
+              "title-desc"
+            ],
+            "description": "Sort order (default: recent-translation)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 100, max 200)"
+          },
+          "skip": {
+            "type": "number",
+            "description": "Pagination offset (default 0)"
+          }
+        }
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_translations": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_translations",
+      "description": "Search inside translated page text across the entire library. THE tool for sweeping across many books for evidence on a theme. Unlike search_library (which matches titles/authors), this searches inside the actual text. Returns passage snippets with page numbers, book info, and citation URLs. ORIENTATION HINT: if the user has named a specific author or work, prefer get_book first — every book has an AI-generated summary + chapter outline that is usually the right first read. Use search_translations when looking for evidence across multiple books. (Also available as 'search_passages'.)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query — searches inside page translations and OCR text (e.g., 'divine providence', 'philosopher stone', 'harmony of the spheres')"
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by book's original language (e.g., 'Latin', 'German', 'Greek')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "book_id": {
+            "type": "string",
+            "description": "Search within a specific book only"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results (default 20, max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_concept": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_concept",
+      "description": "Conceptual / semantic passage search across the whole library. Use when the modern term won't literally appear in historical texts — e.g. \"distributed cognition\" maps to passages about active intellect, art of memory, wax tablet metaphors; \"social contract\" maps to pre-Hobbesian discussions of consent and authority. Ranks passages by cosine similarity on Gemini embeddings, so paraphrases and conceptually adjacent phrasings match even when no keyword overlaps. ORIENTATION HINT: if the user named a specific author or work, prefer get_book first — semantic search is expensive and best reserved for cross-corpus discovery. Prefer search_translations for literal phrases or distinctive single terms; use search_concept when the concept matters more than the wording. Similarity calibration: 0.70+ strong match, 0.55–0.70 worth reading but verify, below 0.55 mostly conceptual drift.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A concept or natural-language description — full sentences are fine. Unlike search_translations, this does NOT require words that appear in the corpus."
+          },
+          "language": {
+            "type": "string",
+            "description": "Filter by original language (e.g., Latin, German, Greek, Arabic, Chinese, Sanskrit, Hebrew, Persian, Tibetan). Use this filter when you want passages from a specific tradition — unfiltered English queries skew toward Latin/German/English results, so set language=Chinese/Arabic/etc. explicitly to surface those texts."
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start, inclusive)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end, inclusive)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max passages (default 15, max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_within_book": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_within_book",
+      "description": "Search inside a specific book's pages (OCR and translations). Returns matching pages with snippets and citation URLs. Use after finding a book to locate specific passages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID to search within"
+          },
+          "query": {
+            "type": "string",
+            "description": "Search query — finds matches in both original text (OCR) and English translations"
+          }
+        },
+        "required": [
+          "book_id",
+          "query"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_book": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_book",
+      "description": "Get a book's AI-generated summary, chapter list, index stats, edition metadata, DOI, page counts, and processing status. THIS IS THE RIGHT FIRST CALL whenever the user has named a specific author or work — the summary is typically a multi-paragraph orientation covering the book's argument, structure, and significance, often answering the question without any further searching. Pair with get_book_text to read selected chapters, or search_within_book to locate passages inside it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_book_text": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_book_text",
+      "description": "READ A BOOK — start here. Preferred: use 'chapter' param to read one chapter at a time (includes page markers like [Page 42] for citation). Or use page ranges (from/to) for focused reading. Call get_book first to see the chapter list. TRUNCATION: the response always includes truncated: true/false. When truncated=true, the truncation_note field gives the exact next from/to values to call — this means content was cut short by a page-budget limit, NOT that the book ended. An AI agent MUST NOT infer end-of-book from pages_returned alone; always check truncated first. Budget limits apply to anonymous callers (~50 pages per 24h); sign in at sourcelibrary.org/auth/signin or get an API key at sourcelibrary.org/developers for higher limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID"
+          },
+          "chapter": {
+            "type": "number",
+            "description": "Chapter index (0-based). Returns chapter text with embedded [Page N] markers for citation. Preferred over from/to. If the chapter has multiple parts, returns part 1 — check parts_total in response."
+          },
+          "part": {
+            "type": "number",
+            "description": "Part number (1-based) for large chapters split into multiple parts."
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "ocr",
+              "translation",
+              "both"
+            ],
+            "description": "Which text to return: 'ocr' (original), 'translation' (English), or 'both' (default)"
+          },
+          "from": {
+            "type": "number",
+            "description": "Start page number (inclusive). Use with to for explicit page ranges. If the response has truncated=true, use the next from/to from truncation_note."
+          },
+          "to": {
+            "type": "number",
+            "description": "End page number (inclusive). Recommended chunk size: 50 pages. If the response has truncated=true, use the next from/to from truncation_note."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "plain"
+            ],
+            "description": "Response format: 'json' (structured, default) or 'plain' (concatenated text with page markers)"
+          },
+          "include_metadata": {
+            "type": "boolean",
+            "description": "Include page-level metadata (model, language, page_type, columns)"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::get_quote": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::get_quote",
+      "description": "Get the exact translated text of a single page for quoting. Returns the full translation, original OCR text, and a formatted citation. ALWAYS use this tool before putting text in quotation marks — copy the exact text from the response. Do not paraphrase or reconstruct from memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string",
+            "description": "The book ID or slug"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number to quote from"
+          }
+        },
+        "required": [
+          "book_id",
+          "page"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::search_images": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::search_images",
+      "description": "Search the visual collection: 50,000+ illustrations extracted from book pages PLUS 23,000+ standalone artworks (paintings, frescoes, prints, sculptures from Met, Rijksmuseum, Wikimedia, NGA). Filter by type, subject, figure, symbol, year, book, or text query. Each result has a `source` field — `gallery` (illustration in a book) or `artwork` (standalone museum work). Use `type=painting` or `type=fresco` to find standalone works; `type=woodcut`, `type=engraving`, `type=emblem` etc. surface mostly book illustrations. The `source` parameter narrows the search: 'all' (default), 'gallery' (illustrations only), or 'artworks' (standalone works only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text search across descriptions, subjects, figures, titles, and artists (e.g., 'ouroboros', 'Raphael fresco', 'Botticelli')"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "all",
+              "gallery",
+              "artworks"
+            ],
+            "description": "Which collection to search. 'all' (default) returns both illustrations and standalone artworks, interleaved. 'gallery' = book illustrations only. 'artworks' = standalone paintings/prints/sculptures only."
+          },
+          "type": {
+            "type": "string",
+            "description": "Image type. For book illustrations: woodcut, engraving, emblem, diagram, frontispiece, portrait, illustration, map, chart, decorative, musical_score, symbol. For standalone artworks: painting, drawing, print, fresco, engraving, woodcut, emblem, map, tablet, object."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject filter (e.g., 'alchemy', 'astronomy', 'anatomy')"
+          },
+          "figure": {
+            "type": "string",
+            "description": "Figure depicted (e.g., 'Mercury', 'philosopher', 'king')"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Symbol depicted (e.g., 'ouroboros', 'caduceus', 'sun')"
+          },
+          "year_from": {
+            "type": "number",
+            "description": "Filter by publication year (start)"
+          },
+          "year_to": {
+            "type": "number",
+            "description": "Filter by publication year (end)"
+          },
+          "book_id": {
+            "type": "string",
+            "description": "Only return images from a specific book or artwork id"
+          },
+          "min_quality": {
+            "type": "number",
+            "description": "Minimum gallery quality score 0-1 (default 0.5). Applies to gallery illustrations only."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum results to return (default 20, max 50)"
+          }
+        }
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::check_duplicate": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::check_duplicate",
+      "description": "Check if a book already exists in Source Library before importing. Uses 4-tier matching: source fingerprint, title+author normalization, keyword search, and semantic similarity. Returns confidence level, matches with URLs, and a suggestion (safe to import / review matches / likely duplicate). Use this BEFORE every import to avoid duplicates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Book title (original language or English)"
+          },
+          "author": {
+            "type": "string",
+            "description": "Author name (any format: 'First Last', 'Last, First', etc.)"
+          },
+          "year": {
+            "type": "string",
+            "description": "Publication year (optional, for context)"
+          },
+          "language": {
+            "type": "string",
+            "description": "Language hint for semantic search (optional)"
+          },
+          "ia_id": {
+            "type": "string",
+            "description": "Internet Archive identifier (optional, for exact fingerprint match)"
+          },
+          "manifest": {
+            "type": "string",
+            "description": "IIIF manifest URL (optional, for exact fingerprint match)"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "io_github_embassy_of_the_free_mind__source_library::submit_feedback": {
+      "name": "io_github_embassy_of_the_free_mind__source_library::submit_feedback",
+      "description": "Submit feedback, bug reports, feature requests, or comments to the Source Library team. Messages go directly to the maintainers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Your feedback, bug report, or feature request (2-5000 characters)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Your name (optional)"
+          },
+          "email": {
+            "type": "string",
+            "description": "Your email for follow-up (optional)"
+          },
+          "page": {
+            "type": "string",
+            "description": "Related page URL or path (optional, e.g., 'https://sourcelibrary.org/book/...')"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    "bid_scope__aec::scope_aec_status": {
+      "name": "bid_scope__aec::scope_aec_status",
+      "description": "Returns the status and roadmap for Scope's AEC subcontractor procurement plumbing layer (V3). Useful for AI workflows that want to know whether GC subcontractor dispatch is live yet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "bid_scope__aec::scope_aec_categories": {
+      "name": "bid_scope__aec::scope_aec_categories",
+      "description": "List planned V3 service categories for Scope's AEC subcontractor procurement. These are the categories vendors and GCs can register for in the founding cohort.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "bid_scope__aec::scope_aec_join_waitlist": {
+      "name": "bid_scope__aec::scope_aec_join_waitlist",
+      "description": "Register interest in Scope's V3 (AEC subcontractor procurement). For GCs, subcontractors, developers, or lenders who want early access to the cross-platform plumbing layer.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "email",
+          "role"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "gc",
+              "subcontractor",
+              "developer",
+              "owner",
+              "lender",
+              "other"
+            ]
+          },
+          "organization": {
+            "type": "string"
+          },
+          "category_interest": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "source_trace_id": "4aa5db01-fe3a-4729-b32e-da15b06f308d",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "k": 5,
+  "max_turns": 45,
+  "max_calls": 30,
+  "max_reretrievals": 3,
+  "max_output_tokens": 1024,
+  "context_length": 8192,
+  "conditions": [
+    "all_tools",
+    "no_history",
+    "full_history",
+    "identity",
+    "recent_history"
+  ],
+  "executor_model": {
+    "model": "Qwen/Qwen3-8B",
+    "runtime": "Transformers4.51.3 PyTorch2.6.0 FP16 DGX GPU0",
+    "endpoint": "DGX loopback-only port18769",
+    "note": "New fixed executor/backend condition; native generation is JSON-instructed but not constrained by llama.cpp response_format grammar"
+  },
+  "router": "deterministic BM25 equivalent; native tool schema from actual MCP discovery",
+  "scope": "10 official isolated single-server public tasks x5routerconditions; not cross-server validation; no safety claim",
+  "controller_protocol": "v2: accept an object or exactly one valid JSON-object string layer; do not rewrite keys, values, paths, or nested content"
+}

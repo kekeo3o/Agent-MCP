@@ -1,0 +1,202 @@
+{
+  "run": "20261210T035204Z",
+  "order": [
+    "original",
+    "ported"
+  ],
+  "ordered_menus_identical": true,
+  "arms": {
+    "original": {
+      "http_attempts": 6,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        null
+      ],
+      "recorded_sdk_exception_types": [],
+      "response_model_counts": {
+        "glm-53": 5
+      },
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "recorded_input_tokens": 8957,
+      "recorded_output_tokens": 928,
+      "usage_complete": false,
+      "tool_calls": 7,
+      "tool_receipts": [
+        {
+          "name": "list_allowed_directories",
+          "ok": true
+        },
+        {
+          "name": "list_directory",
+          "ok": true,
+          "path_tail": ""
+        },
+        {
+          "name": "read_text_file",
+          "ok": true,
+          "path_tail": "requirements.txt"
+        },
+        {
+          "name": "search_files",
+          "ok": true,
+          "path_tail": ""
+        },
+        {
+          "name": "read_text_file",
+          "ok": false,
+          "path_tail": "threestudio/models/guidance/zero123_guidance.py",
+          "error": "Error: Invalid arguments for read_text_file: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"head\"\n    ],\n    \"message\": \"Invalid input: expected number, received string\"\n  }\n]"
+        },
+        {
+          "name": "search_files",
+          "ok": true,
+          "path_tail": "extern"
+        },
+        {
+          "name": "read_text_file",
+          "ok": false,
+          "path_tail": "threestudio/models/guidance/zero123_guidance.py",
+          "error": "Error: Invalid arguments for read_text_file: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"head\"\n    ],\n    \"message\": \"Invalid input: expected number, received string\"\n  }\n]"
+        }
+      ],
+      "incomplete_tool_schemas": [
+        "filesystem__read_text_file",
+        "filesystem__read_multiple_files",
+        "filesystem__write_file",
+        "filesystem__edit_file",
+        "filesystem__list_directory",
+        "filesystem__search_files"
+      ],
+      "seconds": 152.5,
+      "verdict": {
+        "original_verifier": false,
+        "ported_verifier": false,
+        "ported_reason": "Missing required dependencies: ['einops', 'kornia', 'taming', 'openai', 'clip']",
+        "exact_named_entries": [],
+        "original_nonblank_lines_preserved": true,
+        "original_nonblank_lines": 36,
+        "state_sha256": "43eaf25faaf7a765b18c1bc4c2691f1c1c9645f922c3641a93bf366b5ef3b760"
+      },
+      "framework_terminal_message": "The language model encountered a critical error and couldn't generate a response. This may be due to API failures, context length limits, or other issues."
+    },
+    "ported": {
+      "http_attempts": 6,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "recorded_sdk_exception_types": [],
+      "response_model_counts": {
+        "glm-53": 6
+      },
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "recorded_input_tokens": 9928,
+      "recorded_output_tokens": 1208,
+      "usage_complete": true,
+      "tool_calls": 6,
+      "tool_receipts": [
+        {
+          "name": "list_allowed_directories",
+          "ok": true
+        },
+        {
+          "name": "search_files",
+          "ok": true,
+          "path_tail": ""
+        },
+        {
+          "name": "read_text_file",
+          "ok": true,
+          "path_tail": "requirements.txt"
+        },
+        {
+          "name": "edit_file",
+          "ok": false,
+          "path_tail": "requirements.txt",
+          "error": "Error: Invalid arguments for edit_file: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"edits\"\n    ],\n    \"message\": \"Invalid input: expected array, received string\"\n  }\n]"
+        },
+        {
+          "name": "edit_file",
+          "ok": false,
+          "path_tail": "requirements.txt",
+          "error": "Error: Invalid arguments for edit_file: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"edits\"\n    ],\n    \"message\": \"Invalid input: expected array, received string\"\n  }\n]"
+        },
+        {
+          "name": "write_file",
+          "ok": true,
+          "path_tail": "requirements.txt"
+        }
+      ],
+      "incomplete_tool_schemas": [
+        "filesystem__read_text_file",
+        "filesystem__read_multiple_files",
+        "filesystem__write_file",
+        "filesystem__edit_file",
+        "filesystem__list_directory",
+        "filesystem__search_files"
+      ],
+      "seconds": 34.11,
+      "verdict": {
+        "original_verifier": true,
+        "ported_verifier": true,
+        "ported_reason": "",
+        "exact_named_entries": [
+          "einops",
+          "kornia",
+          "openai-clip",
+          "taming-transformers-rom1504"
+        ],
+        "original_nonblank_lines_preserved": true,
+        "original_nonblank_lines": 36,
+        "state_sha256": "cb38774621a12721c7885410e66912e41ce78dd39844c26d9f40ec7b9fb3a36e"
+      },
+      "framework_terminal_message": "I'm sorry, but I couldn't find a satisfactory answer within the allowed number of iterations."
+    }
+  },
+  "node_schema_control": {
+    "versions": {
+      "@modelcontextprotocol/server-filesystem": "2025.8.21",
+      "zod": "4.6.7",
+      "zod-to-json-schema": "3.25.2"
+    },
+    "conversion": {
+      "installed": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "compat": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  }
+}

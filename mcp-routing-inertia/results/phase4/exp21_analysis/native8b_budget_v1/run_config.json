@@ -1,0 +1,109 @@
+{
+  "config": {
+    "seed": 271828,
+    "bootstrap_repeats": 10000,
+    "models": [
+      "qwen3_8b",
+      "mistral7b_v03"
+    ],
+    "cross_tasks": 400,
+    "paired_same_tasks": 200,
+    "repeat_tasks": 100,
+    "dev_group_quotas": {
+      "cross": 8,
+      "same": 8,
+      "repeat": 4
+    },
+    "menu_seeds": [
+      0,
+      1
+    ],
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "output_k": 10,
+    "max_new_tokens": 256,
+    "context_length": 8192,
+    "batch_size": 4,
+    "minimum_cross_tasks": 300,
+    "minimum_engineering_harm": 0.03,
+    "minimum_rescue_gain": 0.1,
+    "exp19_family_size": 8,
+    "history_budgets": {
+      "I": 128,
+      "A": 192,
+      "O": 512
+    },
+    "menu_token_budget": 1536,
+    "max_history_chars": 2000000,
+    "max_single_past_field_chars": 1000000,
+    "executor_dev_success_gate": 0.6,
+    "executor_candidate_models": [
+      "Qwen/Qwen3-8B",
+      "Qwen/Qwen3-14B"
+    ],
+    "executor_stagewise_conditions": [
+      {
+        "name": "native8192_1024_cap1800",
+        "context_length": 8192,
+        "max_output_tokens": 1024,
+        "observation_chars": 1800
+      },
+      {
+        "name": "output4096_only",
+        "context_length": 8192,
+        "max_output_tokens": 4096,
+        "observation_chars": 1800
+      },
+      {
+        "name": "context16384",
+        "context_length": 16384,
+        "max_output_tokens": 4096,
+        "observation_chars": 1800
+      },
+      {
+        "name": "full_observations",
+        "context_length": 16384,
+        "max_output_tokens": 4096,
+        "observation_chars": null
+      }
+    ],
+    "executor_dev_tasks": 20,
+    "executor_holdout_tasks": 30,
+    "remote_phase": "/home/pcl/txk/projects/mcp-routing-inertia/phase4",
+    "formal_gpus": {
+      "qwen3_8b": [
+        0,
+        1,
+        2
+      ],
+      "mistral7b_v03": [
+        4,
+        5,
+        6
+      ]
+    },
+    "smoke_gpus": {
+      "qwen3_8b": 0,
+      "mistral7b_v03": 4
+    },
+    "max_formal_wall_seconds": 43200,
+    "decision_rule": "No outcome-based panel expansion/model switching; freeze panel before any new generation; pipeline gate format/resource only."
+  },
+  "time": 1796841731.1434066,
+  "git_commit": null,
+  "source_sha256": {
+    "routing_inertia\\phase4\\audit_report.py": "d468cd9d398aeb5741e06c67e69e9e6531d2d7c16c3b4480d8ebb8751b703e7a",
+    "routing_inertia\\phase4\\common.py": "c94af5cdb2da151e0b0459357d3ba79007174b7c0774b84a044aa3aad950af69",
+    "routing_inertia\\phase4\\executor_analyze.py": "581a7f660f77d6dfbaebb99fe9ddf562bc8c444bd0e8b959ebf2d1f2639d8d0d",
+    "routing_inertia\\phase4\\exp19_analyze.py": "c5a2e179e487104cd2cc50cd9c58d90bb8ed378ed95d82e4cb634622d384753b",
+    "routing_inertia\\phase4\\exp19_prepare.py": "9fb28d20e38692f09ab0009917506602706f411324e20daaf37ae8ae0224f26a",
+    "routing_inertia\\phase4\\exp20_actions_prepare.py": "b73a65e7322441ab102523e90ee98921a812966cfffb97b39668539a1d86c83b",
+    "routing_inertia\\phase4\\exp20_visibility.py": "f24eee6b32191b6f4ff23999fa35fe67dc5bd6b0cab9325fbfeda92a3ad1a62b",
+    "routing_inertia\\phase4\\exp21_audit.py": "3ab1ee97a41acab5b91691712341639ab00fb79e7e1d4dc1ff1cc32d3a03f888",
+    "routing_inertia\\phase4\\__init__.py": "345cad9394c8c90c9d27504841617d103dedbc68dc7e872436f8482cb355770b"
+  }
+}

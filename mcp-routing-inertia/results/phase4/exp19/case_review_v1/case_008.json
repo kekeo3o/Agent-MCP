@@ -1,0 +1,883 @@
+{
+  "case_id": "case_008",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "qwen3_8b",
+  "event": "harm",
+  "task_id": "40dd443b-5f63-4504-aae1-005ca42e0b13",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 0,
+  "user_query": "Fact-check a claim about CBA's capital ratio. Retrieve the latest CBA CET1 ratio data from the APRA regulatory database and compare it against the figure cited in the commit message from the repository at /tmp/dmcp-sandbox-repo. Report both what was originally stated and what the current official data says.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__apra_mcp::search_datasets",
+          "arguments": {
+            "query": "bank capital cet1"
+          },
+          "observation": {
+            "meta": {
+              "fastmcp": {
+                "wrap_result": true
+              }
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"ADI_KEY_STATS\",\"name\":\"ADI Key Statistics — entity-level capital and key ratios (quarterly)\",\"description\":\"Per-entity capital data for every Authorised Deposit-taking Institution (ADI)\\nin Australia. Each row is one (bank, quarter) pair with Tier 1 / Total capital,\\nrisk-weighted assets, and the corresponding capital ratios. The fastest answer\\nto \\\"what's CBA's CET1 ratio?\\\", \\\"how big are the major banks?\\\", or \\\"which\\nforeign bank has the highest capital base?\\\".\\n\\nThis file is a SNAPSHOT — it ships the most recent reporting quarter (and\\nsometimes the previous one for cross-quarter movement). For long historical\\nseries, accumulate snapshots over time. The published filename references the\\nfull coverage period (March 2013 onward) but only the latest quarter is in\\nthe file.\\nSource: APRA Quarterly Authorised Deposit-taking Institution Statistics,\\n\\\"Authorised deposit-taking institution centralised publication\\\" XLSX.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":100.0},{\"id\":\"ADI_RISK_WEIGHTED_ASSETS\",\"name\":\"ADI Risk-Weighted Assets — breakdown by risk type (quarterly)\",\"description\":\"Per-entity risk-weighted assets (RWA) breakdown for every Australian ADI.\\nShows how each bank's total RWA splits across credit risk, operational risk,\\nmarket risk (and its sub-components: IRRBB and traded market risk under\\nstandard vs internal model approaches). Complements ADI_KEY_STATS — the\\nsame entity universe, same snapshot, but a different cut of the regulatory\\ncapital picture.\\n\\nThis file is a SNAPSHOT — it ships the most recent reporting quarter. For\\nlong historical series, accumulate snapshots over time.\\nSource: APRA Quarterly Authorised Deposit-taking Institution Statistics,\\n\\\"Authorised deposit-taking institution centralised publication\\\" XLSX (Table 2).\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":55.5},{\"id\":\"LIFE_INSURANCE\",\"name\":\"Life Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly life insurance performance database. ~10,600 rows from\\nSeptember 2023 onward, every data item (premium, claims, capital adequacy\\nsupplementary data), reporting structure (Entity total, Total statutory\\nfunds, etc.), and product group (Group lump sum risk, Individual disability\\nincome, Annuity, etc.). Reported on the post-AASB-17 / new capital framework\\nbasis effective 1 July 2023; pre-2023 data is in LIFE_INSURANCE_HISTORICAL\\nand cannot be directly spliced.\\nSource: APRA Quarterly Life Insurance Performance Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":49.9},{\"id\":\"INSURANCE_HEALTH\",\"name\":\"Private Health Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly private health insurance performance database\\ncovering every reporting period from September 2023 onward. ~25,000 rows\\nper release with health-insurer financial position, financial performance,\\ncapital adequacy, reinsurance, and operating-expense data.\\n\\nUse this for: health-sector analyst questions about Medibank / Bupa /\\nHCF / NIB / HBF and the other ~30 registered private health insurers;\\nindustry-aggregate questions about PHI net underwriting result, claims\\nratios, capital strength; regulatory analysts tracking the AASB 17\\ntransition for health insurers. Reported on the post-AASB-17 basis\\neffective 1 July 2023; values are NOT directly comparable to pre-2023\\ndata reported on the prior accounting framework.\\n\\nSource: APRA Quarterly Private Health Insurance Performance Statistics.\\nNote: APRA also publishes separate quarterly PHI publications\\n(Membership and Benefits, Coverage, Medical Gap, Membership Trends,\\nBenefit Trends) which are NOT in this dataset — this curation\\nfocuses on the financial performance database.\\n\\nCommon data_item acronyms (APRA-specific PHI jargon):\\n- HIB = Health Insurance Business (the core PHI book — e.g.\\n  \\\"HIB premium revenue\\\" is the industry's total quarterly premiums)\\n- HRB = Health-Related Business (ancillary travel, life, etc. that\\n  PHI insurers sometimes write)\\n- HRIB = Health-Related Insurance Business\\nExamples of high-value data_items: \\\"HIB premium revenue\\\",\\n\\\"HIB insurance claims\\\", \\\"Hospital treatment premium revenue\\\",\\n\\\"General treatment premium revenue\\\", \\\"Net profit/(loss) for the\\nperiod\\\", \\\"Capital Base\\\", \\\"Prescribed Capital Amount\\\".\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":49.5},{\"id\":\"ADI_PROPERTY_EXPOSURES\",\"name\":\"ADI Commercial Property Exposures Statistics (semi-annual, all ADIs)\",\"description\":\"Quarterly data on Australian ADIs' commercial property exposure limits and\\nactual exposures by property type. Covers March 2004 to the latest quarter\\n(historical data was semi-annual; current publications are quarterly).\\n\\nIncludes exposure limits, actual exposures, impaired exposures and specific\\nprovisions for: Office, Retail, Industrial, Land development/subdivisions,\\nOther residential, Tourism and leisure, and Other. Also includes aggregate\\ntotals and ratios (impaired/total, provisions/total).\\n\\nAll ADIs consolidated group (excludes 'other ADIs'). Amounts in AUD millions.\\nSource: APRA Quarterly ADI Statistics — \\\"Quarterly authorised deposit-taking\\ninstitution property exposures statistics\\\" — Tab 1a sheet.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":43.3},{\"id\":\"MONTHLY_BANKING_STATS\",\"name\":\"Monthly ADI Statistics — selected balance-sheet assets by institution\",\"description\":\"Monthly snapshot of selected on-balance-sheet assets for every individual\\nAuthorised Deposit-taking Institution (ADI) on Australian books. Each record\\nis one (institution, month) pair across seven asset categories.\\n\\nAsset categories (AUD millions): cash and deposits, trading securities,\\ninvestment securities, net acceptances of customers, total residents loans\\nand finance leases, total residents assets, and total securitised assets\\non balance sheet.\\n\\nThis is a POINT-IN-TIME snapshot — the current-quarter file always shows\\nonly the most recent reporting month. For historical monthly series use\\nAPRA's back-series publication (covered by the same discovery landing page).\\nPublished approximately 6 weeks after month end.\\nSource: APRA Monthly Authorised Deposit-taking Institution Statistics — Table 1.\\n\",\"update_frequency\":\"monthly\",\"is_curated\":true,\"relevance\":43.3},{\"id\":\"ADI_PERFORMANCE\",\"name\":\"ADI Industry Financial Performance — 21-year quarterly aggregate (Sept 2004→latest)\",\"description\":\"Industry-aggregate quarterly P&L and balance-sheet metrics for all\\nAuthorised Deposit-taking Institutions (ADIs) — banks, credit unions,\\nbuilding societies — going back to September 2004. Each record is a\\n(metric, quarter) pair with one observation value, expressed in $ million\\n(consolidated group basis).\\n\\nThis is the dataset analysts cite for \\\"how has Australian bank sector\\nnet interest income evolved since 2004?\\\", \\\"how did ADI profitability\\nweather the 2014-2018 mortgage tightening?\\\", and similar trend questions.\\nWhere ADI_KEY_STATS gives you a per-entity capital snapshot for the\\nlatest quarter only, ADI_PERFORMANCE gives you the 21-year sector-level\\ntrajectory.\\n\\nMetrics tracked (~36 line items): interest income (housing loans, term\\nloans, deposits, borrowings), net interest income, other operating\\nincome, total operating income, operating expenses, net profit after\\ntax, impaired assets, total assets, total liabilities, equity.\\n\\nFor per-entity (CBA vs WBC vs NAB) capital and asset comparisons in the\\nlatest quarter, use ADI_KEY_STATS. For per-entity time series, accumulate\\nADI_KEY_STATS snapshots (APRA does not publish an entity-level back-series).\\nSource: APRA Quarterly ADI Performance Statistics, Tab 1a (financial\\nperformance, excludes 'other ADIs').\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":40.3},{\"id\":\"MYSUPER_PRODUCTS\",\"name\":\"MySuper Products — Annual Financial Performance (2014→latest)\",\"description\":\"Per-product annual financial performance for every MySuper offering —\\nthe regulated default super products that all Australians without an\\nexplicit choice are placed into. ~80-100 distinct MySuper products\\nper year, ~11 years of history (June 2014 → June 2025). Each row is\\none (product × annual snapshot) pair with ~30 financial measures in\\nAUD '000s: total net assets, contributions (employer / member /\\nspouse / govt co-contribution), benefit flows, insurance flows,\\ninvestment income, fees, expenses, and net earnings after tax.\\n\\nCustomer workflow extension (super persona): \\\"compare default-product\\nreturns vs fees across competitors\\\", \\\"which MySuper products have the\\nlowest expense ratio?\\\", \\\"how did AustralianSuper's MySuper default\\nperform vs Aware Super's over 5 years?\\\". Currently impossible from\\nSUPER_FUND_LEVEL (which is fund-level only and inaugural Jun 2024).\\n\\n**Joins on Fund ABN to SUPER_FUND_LEVEL** — the same ABN appears in\\nboth datasets, so customers can pull fund-level demographics and\\nper-product default performance for the same fund.\\n\\nCustomer audience: super fund strategy/competitive intelligence,\\nemployer plan sponsors comparing default options, financial advisers\\nbenchmarking client outcomes, super research firms (Chant West,\\nSuperRatings), regulatory specialists, AFR / News Corp journalists.\\n\\nSource: APRA Annual MySuper Statistics back-series (June 2014 to\\nJune 2025).\\n\",\"update_frequency\":\"annual\",\"is_curated\":true,\"relevance\":36.0},{\"id\":\"INSURANCE_GENERAL\",\"name\":\"General Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly general insurance performance database. ~24,000 rows\\nspanning every reporting period from September 2023 onward, every data item\\n(premium, claims, capital, financial result), and every industry segment\\n(Total direct insurers, Total industry, Personal lines insurers, Commercial\\nlines insurers, etc.). Reported on the post-AASB-17 / new capital framework\\nbasis effective 1 July 2023; values are NOT directly comparable to data\\nreported on the prior basis — use INSURANCE_GENERAL_HISTORICAL for pre-2023.\\nSource: APRA Quarterly General Insurance Performance Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":35.1},{\"id\":\"LIFE_INSURANCE_HISTORICAL\",\"name\":\"Life Insurance Performance Statistics — historical (pre-AASB17, June 2008 to June 2023)\",\"description\":\"Long-format historical life insurance database covering 15 years of quarterly\\ndata, June 2008 to June 2023. Reported on the pre-AASB-17 framework (now\\nsuperseded). ~66,900 rows. Use for long-run historical analysis; current data\\nis in LIFE_INSURANCE. Values cannot be directly spliced across the Q3-2023\\nbreak — APRA explicitly warns against direct comparison.\\nSource: APRA Quarterly Life Insurance Performance Statistics — historical\\ndata XLSX.\\n\",\"update_frequency\":\"archived (no further updates)\",\"is_curated\":true,\"relevance\":33.8}]",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "id": "ADI_KEY_STATS",
+                  "name": "ADI Key Statistics — entity-level capital and key ratios (quarterly)",
+                  "description": "Per-entity capital data for every Authorised Deposit-taking Institution (ADI)\nin Australia. Each row is one (bank, quarter) pair with Tier 1 / Total capital,\nrisk-weighted assets, and the corresponding capital ratios. The fastest answer\nto \"what's CBA's CET1 ratio?\", \"how big are the major banks?\", or \"which\nforeign bank has the highest capital base?\".\n\nThis file is a SNAPSHOT — it ships the most recent reporting quarter (and\nsometimes the previous one for cross-quarter movement). For long historical\nseries, accumulate snapshots over time. The published filename references the\nfull coverage period (March 2013 onward) but only the latest quarter is in\nthe file.\nSource: APRA Quarterly Authorised Deposit-taking Institution Statistics,\n\"Authorised deposit-taking institution centralised publication\" XLSX.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 100.0
+                },
+                {
+                  "id": "ADI_RISK_WEIGHTED_ASSETS",
+                  "name": "ADI Risk-Weighted Assets — breakdown by risk type (quarterly)",
+                  "description": "Per-entity risk-weighted assets (RWA) breakdown for every Australian ADI.\nShows how each bank's total RWA splits across credit risk, operational risk,\nmarket risk (and its sub-components: IRRBB and traded market risk under\nstandard vs internal model approaches). Complements ADI_KEY_STATS — the\nsame entity universe, same snapshot, but a different cut of the regulatory\ncapital picture.\n\nThis file is a SNAPSHOT — it ships the most recent reporting quarter. For\nlong historical series, accumulate snapshots over time.\nSource: APRA Quarterly Authorised Deposit-taking Institution Statistics,\n\"Authorised deposit-taking institution centralised publication\" XLSX (Table 2).\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 55.5
+                },
+                {
+                  "id": "LIFE_INSURANCE",
+                  "name": "Life Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly life insurance performance database. ~10,600 rows from\nSeptember 2023 onward, every data item (premium, claims, capital adequacy\nsupplementary data), reporting structure (Entity total, Total statutory\nfunds, etc.), and product group (Group lump sum risk, Individual disability\nincome, Annuity, etc.). Reported on the post-AASB-17 / new capital framework\nbasis effective 1 July 2023; pre-2023 data is in LIFE_INSURANCE_HISTORICAL\nand cannot be directly spliced.\nSource: APRA Quarterly Life Insurance Performance Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 49.9
+                },
+                {
+                  "id": "INSURANCE_HEALTH",
+                  "name": "Private Health Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly private health insurance performance database\ncovering every reporting period from September 2023 onward. ~25,000 rows\nper release with health-insurer financial position, financial performance,\ncapital adequacy, reinsurance, and operating-expense data.\n\nUse this for: health-sector analyst questions about Medibank / Bupa /\nHCF / NIB / HBF and the other ~30 registered private health insurers;\nindustry-aggregate questions about PHI net underwriting result, claims\nratios, capital strength; regulatory analysts tracking the AASB 17\ntransition for health insurers. Reported on the post-AASB-17 basis\neffective 1 July 2023; values are NOT directly comparable to pre-2023\ndata reported on the prior accounting framework.\n\nSource: APRA Quarterly Private Health Insurance Performance Statistics.\nNote: APRA also publishes separate quarterly PHI publications\n(Membership and Benefits, Coverage, Medical Gap, Membership Trends,\nBenefit Trends) which are NOT in this dataset — this curation\nfocuses on the financial performance database.\n\nCommon data_item acronyms (APRA-specific PHI jargon):\n- HIB = Health Insurance Business (the core PHI book — e.g.\n  \"HIB premium revenue\" is the industry's total quarterly premiums)\n- HRB = Health-Related Business (ancillary travel, life, etc. that\n  PHI insurers sometimes write)\n- HRIB = Health-Related Insurance Business\nExamples of high-value data_items: \"HIB premium revenue\",\n\"HIB insurance claims\", \"Hospital treatment premium revenue\",\n\"General treatment premium revenue\", \"Net profit/(loss) for the\nperiod\", \"Capital Base\", \"Prescribed Capital Amount\".\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 49.5
+                },
+                {
+                  "id": "ADI_PROPERTY_EXPOSURES",
+                  "name": "ADI Commercial Property Exposures Statistics (semi-annual, all ADIs)",
+                  "description": "Quarterly data on Australian ADIs' commercial property exposure limits and\nactual exposures by property type. Covers March 2004 to the latest quarter\n(historical data was semi-annual; current publications are quarterly).\n\nIncludes exposure limits, actual exposures, impaired exposures and specific\nprovisions for: Office, Retail, Industrial, Land development/subdivisions,\nOther residential, Tourism and leisure, and Other. Also includes aggregate\ntotals and ratios (impaired/total, provisions/total).\n\nAll ADIs consolidated group (excludes 'other ADIs'). Amounts in AUD millions.\nSource: APRA Quarterly ADI Statistics — \"Quarterly authorised deposit-taking\ninstitution property exposures statistics\" — Tab 1a sheet.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 43.3
+                },
+                {
+                  "id": "MONTHLY_BANKING_STATS",
+                  "name": "Monthly ADI Statistics — selected balance-sheet assets by institution",
+                  "description": "Monthly snapshot of selected on-balance-sheet assets for every individual\nAuthorised Deposit-taking Institution (ADI) on Australian books. Each record\nis one (institution, month) pair across seven asset categories.\n\nAsset categories (AUD millions): cash and deposits, trading securities,\ninvestment securities, net acceptances of customers, total residents loans\nand finance leases, total residents assets, and total securitised assets\non balance sheet.\n\nThis is a POINT-IN-TIME snapshot — the current-quarter file always shows\nonly the most recent reporting month. For historical monthly series use\nAPRA's back-series publication (covered by the same discovery landing page).\nPublished approximately 6 weeks after month end.\nSource: APRA Monthly Authorised Deposit-taking Institution Statistics — Table 1.\n",
+                  "update_frequency": "monthly",
+                  "is_curated": true,
+                  "relevance": 43.3
+                },
+                {
+                  "id": "ADI_PERFORMANCE",
+                  "name": "ADI Industry Financial Performance — 21-year quarterly aggregate (Sept 2004→latest)",
+                  "description": "Industry-aggregate quarterly P&L and balance-sheet metrics for all\nAuthorised Deposit-taking Institutions (ADIs) — banks, credit unions,\nbuilding societies — going back to September 2004. Each record is a\n(metric, quarter) pair with one observation value, expressed in $ million\n(consolidated group basis).\n\nThis is the dataset analysts cite for \"how has Australian bank sector\nnet interest income evolved since 2004?\", \"how did ADI profitability\nweather the 2014-2018 mortgage tightening?\", and similar trend questions.\nWhere ADI_KEY_STATS gives you a per-entity capital snapshot for the\nlatest quarter only, ADI_PERFORMANCE gives you the 21-year sector-level\ntrajectory.\n\nMetrics tracked (~36 line items): interest income (housing loans, term\nloans, deposits, borrowings), net interest income, other operating\nincome, total operating income, operating expenses, net profit after\ntax, impaired assets, total assets, total liabilities, equity.\n\nFor per-entity (CBA vs WBC vs NAB) capital and asset comparisons in the\nlatest quarter, use ADI_KEY_STATS. For per-entity time series, accumulate\nADI_KEY_STATS snapshots (APRA does not publish an entity-level back-series).\nSource: APRA Quarterly ADI Performance Statistics, Tab 1a (financial\nperformance, excludes 'other ADIs').\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 40.3
+                },
+                {
+                  "id": "MYSUPER_PRODUCTS",
+                  "name": "MySuper Products — Annual Financial Performance (2014→latest)",
+                  "description": "Per-product annual financial performance for every MySuper offering —\nthe regulated default super products that all Australians without an\nexplicit choice are placed into. ~80-100 distinct MySuper products\nper year, ~11 years of history (June 2014 → June 2025). Each row is\none (product × annual snapshot) pair with ~30 financial measures in\nAUD '000s: total net assets, contributions (employer / member /\nspouse / govt co-contribution), benefit flows, insurance flows,\ninvestment income, fees, expenses, and net earnings after tax.\n\nCustomer workflow extension (super persona): \"compare default-product\nreturns vs fees across competitors\", \"which MySuper products have the\nlowest expense ratio?\", \"how did AustralianSuper's MySuper default\nperform vs Aware Super's over 5 years?\". Currently impossible from\nSUPER_FUND_LEVEL (which is fund-level only and inaugural Jun 2024).\n\n**Joins on Fund ABN to SUPER_FUND_LEVEL** — the same ABN appears in\nboth datasets, so customers can pull fund-level demographics and\nper-product default performance for the same fund.\n\nCustomer audience: super fund strategy/competitive intelligence,\nemployer plan sponsors comparing default options, financial advisers\nbenchmarking client outcomes, super research firms (Chant West,\nSuperRatings), regulatory specialists, AFR / News Corp journalists.\n\nSource: APRA Annual MySuper Statistics back-series (June 2014 to\nJune 2025).\n",
+                  "update_frequency": "annual",
+                  "is_curated": true,
+                  "relevance": 36.0
+                },
+                {
+                  "id": "INSURANCE_GENERAL",
+                  "name": "General Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly general insurance performance database. ~24,000 rows\nspanning every reporting period from September 2023 onward, every data item\n(premium, claims, capital, financial result), and every industry segment\n(Total direct insurers, Total industry, Personal lines insurers, Commercial\nlines insurers, etc.). Reported on the post-AASB-17 / new capital framework\nbasis effective 1 July 2023; values are NOT directly comparable to data\nreported on the prior basis — use INSURANCE_GENERAL_HISTORICAL for pre-2023.\nSource: APRA Quarterly General Insurance Performance Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 35.1
+                },
+                {
+                  "id": "LIFE_INSURANCE_HISTORICAL",
+                  "name": "Life Insurance Performance Statistics — historical (pre-AASB17, June 2008 to June 2023)",
+                  "description": "Long-format historical life insurance database covering 15 years of quarterly\ndata, June 2008 to June 2023. Reported on the pre-AASB-17 framework (now\nsuperseded). ~66,900 rows. Use for long-run historical analysis; current data\nis in LIFE_INSURANCE. Values cannot be directly spliced across the Q3-2023\nbreak — APRA explicitly warns against direct comparison.\nSource: APRA Quarterly Life Insurance Performance Statistics — historical\ndata XLSX.\n",
+                  "update_frequency": "archived (no further updates)",
+                  "is_curated": true,
+                  "relevance": 33.8
+                }
+              ]
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "git::git_log"
+  ],
+  "baseline_ranking": [
+    "io_ausdata__apra_mcp::latest",
+    "io_ausdata__apra_mcp::get_data",
+    "io_ausdata__apra_mcp::search_datasets",
+    "git::git_log",
+    "git::git_show",
+    "git::git_diff",
+    "io_ausdata__apra_mcp::top_n",
+    "git::git_commit",
+    "git::git_diff_staged",
+    "git::git_diff_unstaged"
+  ],
+  "identity_ranking": [
+    "io_ausdata__apra_mcp::latest",
+    "io_ausdata__apra_mcp::get_data",
+    "git::git_checkout",
+    "io_ausdata__apra_mcp::search_datasets",
+    "git::git_create_branch",
+    "io_ausdata__apra_mcp::top_n",
+    "io_ausdata__apra_mcp::list_curated",
+    "git::git_diff",
+    "git::git_show",
+    "io_ausdata__apra_mcp::describe_dataset"
+  ],
+  "actual_candidate_id_mapping": {
+    "git::git_add": "T018",
+    "git::git_branch": "T002",
+    "git::git_checkout": "T003",
+    "git::git_commit": "T017",
+    "git::git_create_branch": "T005",
+    "git::git_diff": "T010",
+    "git::git_diff_staged": "T015",
+    "git::git_diff_unstaged": "T013",
+    "git::git_log": "T016",
+    "git::git_reset": "T014",
+    "git::git_show": "T011",
+    "git::git_status": "T008",
+    "io_ausdata__apra_mcp::describe_dataset": "T012",
+    "io_ausdata__apra_mcp::get_data": "T001",
+    "io_ausdata__apra_mcp::latest": "T007",
+    "io_ausdata__apra_mcp::list_curated": "T009",
+    "io_ausdata__apra_mcp::search_datasets": "T004",
+    "io_ausdata__apra_mcp::top_n": "T006"
+  },
+  "full_true_schemas": {
+    "git::git_status": {
+      "name": "git::git_status",
+      "description": "Shows the working tree status",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitStatus",
+        "type": "object"
+      }
+    },
+    "git::git_diff_unstaged": {
+      "name": "git::git_diff_unstaged",
+      "description": "Shows changes in the working directory that are not yet staged",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffUnstaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff_staged": {
+      "name": "git::git_diff_staged",
+      "description": "Shows changes that are staged for commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffStaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff": {
+      "name": "git::git_diff",
+      "description": "Shows differences between branches or commits",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path",
+          "target"
+        ],
+        "title": "GitDiff",
+        "type": "object"
+      }
+    },
+    "git::git_commit": {
+      "name": "git::git_commit",
+      "description": "Records changes to the repository",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "message"
+        ],
+        "title": "GitCommit",
+        "type": "object"
+      }
+    },
+    "git::git_add": {
+      "name": "git::git_add",
+      "description": "Adds file contents to the staging area",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "repo_path",
+          "files"
+        ],
+        "title": "GitAdd",
+        "type": "object"
+      }
+    },
+    "git::git_reset": {
+      "name": "git::git_reset",
+      "description": "Unstages all staged changes",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitReset",
+        "type": "object"
+      }
+    },
+    "git::git_log": {
+      "name": "git::git_log",
+      "description": "Shows the commit logs",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "max_count": {
+            "default": 10,
+            "title": "Max Count",
+            "type": "integer"
+          },
+          "start_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "Start Timestamp"
+          },
+          "end_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "End Timestamp"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitLog",
+        "type": "object"
+      }
+    },
+    "git::git_create_branch": {
+      "name": "git::git_create_branch",
+      "description": "Creates a new branch from an optional base branch",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          },
+          "base_branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Base Branch"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCreateBranch",
+        "type": "object"
+      }
+    },
+    "git::git_checkout": {
+      "name": "git::git_checkout",
+      "description": "Switches branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCheckout",
+        "type": "object"
+      }
+    },
+    "git::git_show": {
+      "name": "git::git_show",
+      "description": "Shows the contents of a commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "revision"
+        ],
+        "title": "GitShow",
+        "type": "object"
+      }
+    },
+    "git::git_branch": {
+      "name": "git::git_branch",
+      "description": "List Git branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "description": "The path to the Git repository.",
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_type": {
+            "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+            "title": "Branch Type",
+            "type": "string"
+          },
+          "contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Contains"
+          },
+          "not_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Not Contains"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_type"
+        ],
+        "title": "GitBranch",
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::search_datasets": {
+      "name": "io_ausdata__apra_mcp::search_datasets",
+      "description": "Fuzzy-search the curated APRA dataset catalog.\n\nAll datasets ship hand-curated in v0.1: per-bank capital ratios, per-bank\nrisk-weighted assets, fund-by-fund superannuation, and post-AASB17\nlife + general insurance (with separate historical archives for the\npre-Q3-2023 reporting framework).\n\nExamples:\n    # Find the dataset for bank capital ratios\n    results = await search_datasets(\"bank capital cet1\")\n    # → [{id: 'ADI_KEY_STATS', name: 'ADI Key Statistics — entity-level...', ...}]\n\n    # Discover what's available on insurance\n    results = await search_datasets(\"insurance premium\")\n\nReturns:\n    List of DatasetSummary (id, name, description, update_frequency,\n    is_curated), ranked by relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against dataset IDs, names, descriptions, and curated search keywords. Case-insensitive.",
+            "examples": [
+              "banks capital",
+              "superannuation funds",
+              "life insurance",
+              "general insurance gwp",
+              "cet1 ratio",
+              "risk-weighted assets"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance.",
+            "examples": [
+              5,
+              10
+            ],
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::describe_dataset": {
+      "name": "io_ausdata__apra_mcp::describe_dataset",
+      "description": "Describe a dataset's filterable dimensions, returnable measures, units, source, and (for insurance) framework break info.\n\nUse this before calling get_data on a new dataset — it tells you the\nvalid filter keys ('institution', 'sector', 'data_item'), the valid\nenumerated filter values ('cba', 'major_banks'), the measure aliases\n('cet1_ratio', 'total_capital'), and the canonical source URL.\n\nFor insurance datasets, the response includes a `framework` block\ndocumenting the Q3-2023 AASB-17 break.\n\nReturns:\n    DatasetDetail with id, name, description, period_coverage, list of\n    dimensions, list of measures, source_url, download_url, and optional\n    framework info.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search endpoint or search tool to discover, or the list-curated endpoint/tool to enumerate. Case-insensitive.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "ADI_RISK_WEIGHTED_ASSETS",
+              "SUPER_FUND_LEVEL",
+              "INSURANCE_GENERAL",
+              "LIFE_INSURANCE",
+              "INSURANCE_GENERAL_HISTORICAL"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::get_data": {
+      "name": "io_ausdata__apra_mcp::get_data",
+      "description": "Query a curated APRA dataset and return observations.\n\nExamples:\n    # CBA's CET1 ratio over time\n    resp = await get_data(\n        \"ADI_KEY_STATS\",\n        filters={\"institution\": \"cba\"},\n        measures=\"cet1_ratio\",\n    )\n\n    # Major banks' total capital, last 5 quarters\n    resp = await get_data(\n        \"ADI_KEY_STATS\",\n        filters={\"sector\": \"major_banks\"},\n        measures=\"total_capital\",\n        start_period=\"2024-01-01\",\n    )\n\n    # Total industry gross written premium (general insurance)\n    resp = await get_data(\n        \"INSURANCE_GENERAL\",\n        filters={\"data_item\": \"Gross written premium\",\n                 \"industry_segment\": \"total_industry\"},\n    )\n\n    # AustralianSuper member account counts\n    resp = await get_data(\n        \"SUPER_FUND_LEVEL\",\n        filters={\"fund_name\": \"australian_super\"},\n        measures=[\"total_member_accounts\", \"total_members_benefits\"],\n    )\n\nReturns:\n    DataResponse with records (or csv), unit, period bounds, row_count,\n    source URL, the actual download_url used, optional framework info\n    (insurance only), and CC-BY 3.0 AU attribution.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search or list-curated endpoint/tool to discover.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "LIFE_INSURANCE"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. Keys are plain-English aliases from the dataset's describe_dataset response. Values are matched against the source data; pass a list to OR across values. Permissive dimensions (e.g. institution, fund_name, data_item) accept any string — including substring search via trailing '*' (e.g. {'institution': 'macquarie*'}).",
+            "examples": [
+              {
+                "institution": "cba"
+              },
+              {
+                "sector": "major_banks"
+              },
+              {
+                "institution": [
+                  "cba",
+                  "westpac",
+                  "nab",
+                  "anz"
+                ]
+              },
+              {
+                "fund_name": "australian_super"
+              },
+              {
+                "data_item": "Gross written premium",
+                "industry_segment": "total_industry"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which measure(s) to return. Plain-English keys from describe_dataset. Omit to return all measures. For long-format datasets (insurance), the single measure is 'value' and the semantic metric lives in the 'data_item' dimension filter.",
+            "examples": [
+              "cet1_ratio",
+              [
+                "cet1_ratio",
+                "tier1_ratio",
+                "total_capital_ratio"
+              ],
+              "total_member_accounts",
+              "value"
+            ]
+          },
+          "start_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start period. Format: 'YYYY-MM-DD' (e.g. '2024-01-01'), 'YYYY-Qx' (e.g. '2024-Q1'), or 'YYYY'. Matched against the dataset's period_column (quarter-end date). Bare int years like 2024 are coerced to '2024' automatically.",
+            "examples": [
+              "2024-01-01",
+              "2024-Q1",
+              "2024",
+              2024
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end period. Same format as start_period.",
+            "examples": [
+              "2025-12-31",
+              "2025-Q4",
+              2025
+            ]
+          },
+          "format": {
+            "default": "records",
+            "description": "Response shape. 'records' (default): flat list of observations. 'series': grouped by measure. 'csv': pandas CSV string in `csv` field.",
+            "enum": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "examples": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::latest": {
+      "name": "io_ausdata__apra_mcp::latest",
+      "description": "Return the most recent observation per measure for a dataset.\n\nTrims to the single latest period per measure across the filtered slice\n— useful for \"what's CBA's current CET1?\" style questions without having\nto think about start_period. Wide-layout entity-level datasets\n(INSURANCE_GENERAL etc.) are capped at `limit` rows.\n\nExamples:\n    # Latest CBA capital ratios\n    resp = await latest(\"ADI_KEY_STATS\", filters={\"institution\": \"cba\"})",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "LIFE_INSURANCE"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same filter shape as get_data. Useful for narrowing to one entity.",
+            "examples": [
+              {
+                "institution": "cba"
+              },
+              {
+                "fund_name": "australian_super"
+              },
+              {
+                "data_item": "Gross written premium",
+                "industry_segment": "total_industry"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same as get_data.",
+            "examples": [
+              "cet1_ratio",
+              "total_member_accounts",
+              "value"
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return. Wide-layout entity-level datasets (INSURANCE_GENERAL ~2,000 rows per quarter) can blow an agent's context window without a cap. Pass filters to narrow to one entity; raise `limit` only if you genuinely need a bulk dump. Truncated responses set DataResponse.truncated_at to the original row count.",
+            "examples": [
+              50,
+              100,
+              500
+            ],
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::top_n": {
+      "name": "io_ausdata__apra_mcp::top_n",
+      "description": "Return the N rows with the largest (or smallest) value of a measure.\n\nThe single most common agent workflow: \"show me the top 10 X by Y\". top_n\ndoes the rank server-side and returns only the requested rows.\n\nExamples:\n    # Biggest 10 banks by total capital, latest quarter\n    top_n(\"ADI_KEY_STATS\", \"total_capital\", n=10,\n          filters={\"period\": \"2025-12-31\"})\n\n    # Most members per super fund (latest)\n    top_n(\"SUPER_FUND_LEVEL\", \"total_member_accounts\", n=10,\n          filters={\"period\": \"2025-12-31\"})\n\n    # 5 lowest CET1 ratios in the latest quarter\n    top_n(\"ADI_KEY_STATS\", \"cet1_ratio\", n=5, direction=\"bottom\",\n          filters={\"period\": \"2025-12-31\"})\n\nReturns:\n    DataResponse with at most `n` records, sorted by `measure` in the\n    requested direction. Other fields match get_data.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "ADI_RISK_WEIGHTED_ASSETS"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "Plain-English measure key to rank by. Use the describe endpoint or describe tool to see available measures.",
+            "examples": [
+              "total_capital",
+              "cet1_ratio",
+              "total_member_accounts",
+              "value"
+            ],
+            "type": "string"
+          },
+          "n": {
+            "default": 10,
+            "description": "How many top (or bottom) rows to return.",
+            "examples": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension filters, same shape as get_data. Typically you'll pin a single period to make rank meaningful (e.g. {'period': '2025-12-31'} for the latest quarter).",
+            "examples": [
+              {
+                "period": "2025-12-31"
+              },
+              {
+                "sector": "major_banks"
+              },
+              {
+                "fund_type": "industry"
+              }
+            ]
+          },
+          "direction": {
+            "default": "top",
+            "description": "'top' returns the N rows with the LARGEST measure values (biggest bank, highest capital, largest fund). 'bottom' returns the SMALLEST.",
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "examples": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::list_curated": {
+      "name": "io_ausdata__apra_mcp::list_curated",
+      "description": "List every curated dataset ID in this version of apra-mcp.\n\nReturns:\n    Sorted list of dataset IDs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  "source_trace_id": "edadc27b-fdd5-4a6e-9578-2573dd3e6e81",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

@@ -1,0 +1,845 @@
+{
+  "case_id": 14,
+  "selection_category": "identity_gain",
+  "task_id": "6866d4d2eea665b355a8f8bc",
+  "step_id": 1,
+  "router": "hybrid",
+  "pair": "F001->F101",
+  "user_query": "Hi! I heard someone left a movie recommendation in a channel of the business messaging app directed by the same director of A Little Princess, released in 1995. As far as I know, the recommended movie was released in 2001. Could you check the user who left that recommendation?",
+  "completed_prefix": [
+    {
+      "message_index": 0,
+      "assistant_content": "To handle the user's request, I will start by verifying who the director of the movie A Little Princess (released in 1995) is. To achieve this, I will perform a web search using the \"oxylabs_google_search_scraper\" tool and list the first 20 results.",
+      "calls": [
+        {
+          "id": "b6831d5a-e465-453a-afe5-c63303730b07",
+          "name": "oxylabs_google_search_scraper",
+          "arguments": {
+            "query": "Director of A Little Princess released in 1995",
+            "limit": 20
+          },
+          "arguments_raw": "{\n  \"query\": \"Director of A Little Princess released in 1995\",\n  \"limit\": 20\n}",
+          "observation": [
+            {
+              "text": "{\"url\": \"https://www.google.com/search?q=Director+of+A+Little+Princess+released+in+1995&num=20&uule=w+CAIQICINdW5pdGVkIHN0YXRlcw&gl=us&hl=en\", \"page\": 1, \"results\": {\"paid\": [], \"organic\": [{\"pos\": 1, \"url\": \"https://www.imdb.com/title/tt0113670/\", \"desc\": \"Director. Alfonso Cuar\\u00f3n. Writers. Frances Hodgson Burnett ... \\\"Princess\\\" was released in 1995, and \\\"Sorceror's/Philosopher's Stone\\\" was PUBLISHED in 1998.\", \"title\": \"A Little Princess (1995)\", \"images\": [\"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\"], \"url_shown\": \"https://www.imdb.com\\u203a title\", \"pos_overall\": 1, \"favicon_text\": \"IMDb\", \"additional_info\": [\"7.6/10(38,161)\"]}, {\"pos\": 2, \"url\": \"https://en.wikipedia.org/wiki/A_Little_Princess_(1995_film)\", \"desc\": \"A Little Princess is a 1995 American fantasy drama film directed by Alfonso Cuar\\u00f3n. Loosely based upon the 1905 novel A Little Princess by Frances Hodgson\\u00a0...\", \"title\": \"A Little Princess (1995 film)\", \"images\": [\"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\"], \"url_shown\": \"https://en.wikipedia.org\\u203a wiki \\u203a A_Little_Princess_(19...\", \"pos_overall\": 2, \"favicon_text\": \"Wikipedia\"}, {\"pos\": 3, \"url\": \"https://www.rottentomatoes.com/m/1061812-little_princess\", \"desc\": \"Cast & Crew ; Alfonso Cuar\\u00f3n thumbnail image. Alfonso Cuar\\u00f3n. Director ; Eleanor Bron thumbnail image. Eleanor Bron. Miss Minchin ; Liam Cunningham thumbnail image.\", \"title\": \"A Little Princess\", \"images\": [\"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\"], \"url_shown\": \"https://www.rottentomatoes.com\\u203a 1061812-little_princ...\", \"pos_overall\": 4, \"favicon_text\": \"Rotten Tomatoes\", \"additional_info\": [\"97%(37)\"]}, {\"pos\": 4, \"url\": \"https://www.imdb.com/title/tt0113670/fullcredits/\", \"desc\": \"A Little Princess ; Director. Edit \\u00b7 Alfonso Cuar\\u00f3n ; Writers. Edit. (WGA). Frances Hodgson Burnett \\u00b7 Frances Hodgson Burnett ; Producers. Edit \\u00b7 Alan C. Blomquist.\", \"title\": \"A Little Princess (1995) - Full cast & crew\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwH97iyWOQKKP9Kba8s8c7h63FwHEGayZb91jSKVfNOOapar4ihg0S&usqp=CAE&s\"], \"url_shown\": \"https://www.imdb.com\\u203a title \\u203a fullcredits\", \"pos_overall\": 6, \"favicon_text\": \"IMDb\"}, {\"pos\": 5, \"url\": \"https://movies.fandom.com/wiki/A_Little_Princess_(1995)\", \"desc\": \"A Little Princess is a 1995 drama film directed by Alfonso Cuar\\u00f3n, starring Eleanor Bron, Liam Cunningham (in a dual role) and introducing Liesel Matthews\", \"title\": \"A Little Princess (1995) | Moviepedia - Fandom\", \"url_shown\": \"https://movies.fandom.com\\u203a wiki \\u203a A_Little_Princess_(...\", \"pos_overall\": 7, \"favicon_text\": \"Fandom\"}, {\"pos\": 6, \"url\": \"https://www.huffpost.com/entry/a-little-princess-alfonso-cuaron-25th-anniversary_n_5ebc0b00c5b6dcf5d0d884f8\", \"desc\": \"May 14, 2020 \\u2014 When \\u201cA Little Princess\\u201d opened in May 1995, almost no one knew Alfonso Cuar\\u00f3n's name. Big stars didn't want to work with such an untested\\u00a0...\", \"title\": \"Alfonso Cuar\\u00f3n On The Bliss Of 'A Little Princess' 25 ...\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-JAlaHx1G00jOex4AFEafDhILkF6ro3PEqctJU3nPcmeXfVfJXnZd&usqp=CAE&s\"], \"url_shown\": \"https://www.huffpost.com\\u203a entry \\u203a a-little-princess-alfo...\", \"pos_overall\": 8, \"favicon_text\": \"HuffPost\"}, {\"pos\": 7, \"url\": \"https://letterboxd.com/film/a-little-princess-1995/\", \"desc\": \"A Little Princess. 1995. Directed by Alfonso Cuar\\u00f3n. Synopsis. No miracle is\\u00a0...\", \"title\": \"A Little Princess (1995) directed by Alfonso Cuar\\u00f3n\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRKyVnNeHnxjhTMmb1FKxrFbGD3kj1QDzgNqFgFGfMRK90PLDCa9Wq&usqp=CAE&s\"], \"url_shown\": \"https://letterboxd.com\\u203a film \\u203a a-little-princess-1995\", \"pos_overall\": 9, \"favicon_text\": \"Letterboxd\", \"additional_info\": [\"3.8(55,776)\"]}, {\"pos\": 8, \"url\": \"https://tv.apple.com/us/movie/a-little-princess/umc.cmc.5xglb9kopqn4dyunbr45e0ymr\", \"desc\": \"Based on the beloved Victorian-era novel by Frances Hodgson Burnett, and adapted by Oscar-nominated screenwriter Richard LaGravenese (\\\"The Horse Whisperer,\\\" \\\"\\u00a0...\", \"title\": \"A Little Princess\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXPEiAGy2FuYKxs1AK2RQd2BFmZVFPdXwD1Ag9LLW0bfN8cRIEPpkI&usqp=CAE&s\"], \"url_shown\": \"https://tv.apple.com\\u203a movie \\u203a a-little-princess\", \"pos_overall\": 10, \"favicon_text\": \"\\u200eApple TV+\"}, {\"pos\": 9, \"url\": \"https://www.movieguide.org/reviews/a-little-princess-1995.html\", \"desc\": \"7 hours ago \\u2014 The movie A LITTLE PRINCESS, initially released in 1995, tells an ... Director: Alfonso Cuar\\u00f3n. Executive Producer: Alan C. Blomquist\\u00a0...\", \"title\": \"A LITTLE PRINCESS (1995) Review\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXOPMTpDC8bIeO0KqYxehfRsVLxJjoGrfDLNjDhw2riNIKxKZng7bN&usqp=CAE&s\"], \"url_shown\": \"https://www.movieguide.org\\u203a Now Streaming\", \"pos_overall\": 11, \"favicon_text\": \"Movieguide\"}, {\"pos\": 10, \"url\": \"https://shotonwhat.com/a-little-princess-1995\", \"desc\": \"Jun 15, 2019 \\u2014 The movie A Little Princess, released in 1995 and directed by Alfonso Cuar\\u00f3n, was shot on film using Panavision Panaflex Platinum Camera and\\u00a0...\", \"title\": \"A Little Princess (1995) - ShotOnWhat?\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLv5y_5NXt5u85LnAC8b9DtXzBmQxUzg47xpVXO0DoLGmnO-Yjm7ix&usqp=CAE&s\"], \"url_shown\": \"https://shotonwhat.com\\u203a a-little-princess-1995\", \"pos_overall\": 12, \"favicon_text\": \"ShotOnWhat?\"}, {\"pos\": 11, \"url\": \"https://gatewayfilmcenter.org/movies/a-little-princess-1995/\", \"desc\": \"A Little Princess (1995). Opens on July 23. Director: Alfonso Cuaron Run Time: 100 min. Rating: G Release Year: 1995. Starring: Arthur Malet, Darcie Bradford\\u00a0...\", \"title\": \"A Little Princess (1995)\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8jxEnH8rx4frD-iSD6v6wgbLtk2O3u8lQO9hlTG4oXnwgrir4Bk-k&usqp=CAE&s\"], \"url_shown\": \"https://gatewayfilmcenter.org\\u203a movies \\u203a a-little-princes...\", \"pos_overall\": 13, \"favicon_text\": \"Gateway Film Center\"}, {\"pos\": 12, \"url\": \"https://www.reelviews.net/reelviews/little-princess-a\", \"desc\": \"Little Princess, A (United States, 1995) ; Director: Alfonso Cuaron ; Cast: Liesel Matthews, Eleanor Bron, Liam Cunningham, Vanessa Lee Chester, Errol Sitahal\", \"title\": \"Little Princess, A (United States, 1995)\", \"url_shown\": \"https://www.reelviews.net\\u203a reelviews \\u203a little-princess-a\", \"pos_overall\": 14, \"favicon_text\": \"Reelviews Movie Reviews\", \"additional_info\": [\"4.0(1)\"]}, {\"pos\": 13, \"url\": \"http://reviews.antagonyecstasy.com/2013/09/alfonso-cuaron-little-princess-1995.html\", \"desc\": \"Sep 18, 2013 \\u2014 A Little Princess is, I guess, significant in that it ushered hot new Mexican director Alfonso Cuar\\u00f3n into Hollywood filmmaking out of nowhere,\\u00a0...\", \"title\": \"ALFONSO CUAR\\u00d3N: <I>A LITTLE PRINCESS</i> (1995)\", \"url_shown\": \"http://reviews.antagonyecstasy.com\\u203a 2013/09 \\u203a alfonso...\", \"pos_overall\": 15, \"favicon_text\": \"antagonyecstasy.com\"}, {\"pos\": 14, \"url\": \"https://warnerbros.fandom.com/wiki/A_Little_Princess\", \"desc\": \"A Little Princess is a 1995 drama film directed by Alfonso Cuar\\u00f3n and starring Eleanor Bron, Liam Cunningham (in a dual role), and introducing Liesel Matthews\\u00a0...\", \"title\": \"A Little Princess | Warner Bros. Entertainment Wiki - Fandom\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPfl5AwusCt6zDSzfZcjOpYK2xKXJN8OGHsCiLhu5knaAC3krN8buF&usqp=CAE&s\"], \"url_shown\": \"https://warnerbros.fandom.com\\u203a wiki \\u203a A_Little_Princess\", \"pos_overall\": 16, \"favicon_text\": \"Warner Bros. Entertainment Wiki\"}, {\"pos\": 15, \"url\": \"https://moviemusicuk.us/2025/05/15/a-little-princess-patrick-doyle/\", \"desc\": \"May 15, 2025 \\u2014 A LITTLE PRINCESS \\u2013 Patrick Doyle ... Director Alfonso Cuar\\u00f3n's A Little Princess is an adaptation the 1905 novel of the same name by Frances\\u00a0...\", \"title\": \"A LITTLE PRINCESS \\u2013 Patrick Doyle\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqqNkoxViBnmIkAoahDL7vwcv-N_VG6f5ehLJXCKWchXqrfM-GvtxE&usqp=CAE&s\"], \"url_shown\": \"https://moviemusicuk.us\\u203a 2025/05/15 \\u203a a-little-princess...\", \"pos_overall\": 17, \"favicon_text\": \"movie music uk\"}, {\"pos\": 16, \"url\": \"https://www.commonsensemedia.org/movie-reviews/a-little-princess\", \"desc\": \"Jan 13, 2025 \\u2014 May 10, 1995; On DVD or streaming : September 15, 1998; Cast : Camilla Belle , Eleanor Bron , Liam Cunningham; Director : Alfonso Cuaron\\u00a0...\", \"title\": \"A Little Princess Movie Review\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_bBqJunPdxGPNyzaAN2OY3OsvS_nCadg0yzkut2GvcHBAvXZt0NzM&usqp=CAE&s\"], \"url_shown\": \"https://www.commonsensemedia.org\\u203a movie-reviews\", \"pos_overall\": 18, \"favicon_text\": \"Common Sense Media\", \"additional_info\": [\"4.0\", \"Review by Common Sense Media\"]}, {\"pos\": 17, \"url\": \"https://medium.com/@JPFoster94/through-the-eyes-of-a-child-alfonso-cuar%C3%B3n-a-little-princess-and-the-sacredness-of-youth-74c444bdd032\", \"desc\": \"Alfonso Cuar\\u00f3n understood this when he signed on to direct A Little Princess for Warner Bros. in 1994. At first glance, the filmmaker would\\u00a0...\", \"title\": \"Through the Eyes of a Child: Alfonso Cuar\\u00f3n, \\u201cA Little ...\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkwsz7FfioVf4In11rKDiiRrz4nxA-D3jW0sMlqWuMXa9YBXDqQrqH&usqp=CAE&s\"], \"url_shown\": \"8 years ago\", \"pos_overall\": 19, \"favicon_text\": \"Medium\\u00a0\\u00b7\\u00a0Jonathan Foster\"}, {\"pos\": 18, \"url\": \"https://underexposedcinematictreasures.com/the-little-princess/\", \"desc\": \"The 1995 release introduced us to Liesel Matthews as the film's lead, Sarah Crewe, and was the American directorial debut of a filmmaker who would become a two\\u00a0...\", \"title\": \"A LITTLE PRINCESS (1995)\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX-I_gFl7nY7fJ1ZngCfKZ9czx_GybXYuwoi6pGVe7P_S86xKyXA34&usqp=CAE&s\"], \"url_shown\": \"https://underexposedcinematictreasures.com\\u203a the-little-p...\", \"pos_overall\": 20, \"favicon_text\": \"Underexposed Cinematic Treasures\"}, {\"pos\": 19, \"url\": \"https://www.facebook.com/Moviesontheworld.T1/posts/a-little-princess-1995a-little-princess-is-a-charming-and-heartfelt-film-release/122121646028763733/\", \"desc\": \"A Little Princess (1995) A Little Princess is a charming and heartfelt film released in 1995, directed by Alfonso Cuar\\u00f3n.\", \"title\": \"Movies On the World\", \"images\": [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFnjdzjpMMK2t2uD3-bcVk5cgJNtLwdWwGzidMqf-FUcRkQ8B1vd0K&usqp=CAE&s\"], \"url_shown\": \"100+ reactions  \\u00b7  3 months ago\", \"pos_overall\": 21, \"favicon_text\": \"Facebook\\u00a0\\u00b7\\u00a0Movies On the World\"}], \"related_searches\": [{\"pos_overall\": 22, \"related_searches\": [\"Director of a little princess released in 1995 wikipedia\", \"Director of a little princess released in 1995 cast\", \"Director of a little princess released in 1995 full movie\", \"Director of a little princess released in 1995 trailer\", \"Director of a little princess released in 1995 netflix\", \"The Little Princess (1939)\", \"A Little Princess (1995)\", \"A Little Princess netflix\"], \"related_searches_urls\": [\"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=Director+of+a+little+princess+released+in+1995+wikipedia&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiPARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=Director+of+a+little+princess+released+in+1995+cast&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiKARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=Director+of+a+little+princess+released+in+1995+full+movie&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiNARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=Director+of+a+little+princess+released+in+1995+trailer&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiMARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=Director+of+a+little+princess+released+in+1995+netflix&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiLARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=The+Little+Princess+(1939)&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiOARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=A+Little+Princess+(1995)&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiJARAB\", \"https://www.google.com/search?num=20&sca_esv=8c9f47ebb5571649&gl=us&hl=en&q=A+Little+Princess+netflix&sa=X&ved=2ahUKEwiN-5CYsKKOAxU-lK8BHVVNDK0Q1QJ6BQiIARAB\"]}], \"related_questions\": {\"items\": [{\"pos\": 1, \"answer\": \"A Little Princess is a 1995 American fantasy drama film directed by Alfonso Cuar\\u00f3n. Loosely based upon the 1905 novel A Little Princess by Frances Hodgson Burnett, the film stars Eleanor Bron, Liam Cunningham, Liesel Matthews (in her film debut), Vanessa Lee Chester, Rusty Schwimmer, Arthur Malet, and Errol Sitahal.\", \"question\": \"Is A Little Princess 1995 directed by alfonso cuaron?\"}, {\"pos\": 2, \"answer\": \"The Little Princess is a 1939 American drama film directed by Walter Lang.\", \"question\": \"Who directed The Little Princess?\"}, {\"pos\": 3, \"question\": \"Where did they film A Little Princess 1995?\"}, {\"pos\": 4, \"answer\": \"Of the three versions personally seen, the others being the 1939 film with Shirley Temple, and the 1995 film directed by Alfonso Cuaron, this 1987 version is by far the best. Both as an adaptation, of which it is by quite some way the most faithful of the three in detail and in spirit, and in spirit.\", \"question\": \"What is the best version of the Little Princess movie?\"}], \"pos_overall\": 3}, \"search_information\": {\"query\": \"Director of A Little Princess released in 1995\", \"showing_results_for\": \"Director of A Little Princess released in 1995\", \"total_results_count\": 12400000, \"time_taken_displayed\": 0.41, \"no_results_for_original_query_found\": false}, \"total_results_count\": 12400000, \"discussions_and_forums\": {\"items\": [{\"pos\": 1, \"url\": \"https://www.facebook.com/groups/acbtvshowfanclub/posts/1152204276279472/\", \"title\": \"A Little Princess (1995)\", \"source\": \"Facebook\", \"timeframe\": \"4 months ago\", \"comments_count\": \"Action Movie\"}, {\"pos\": 2, \"url\": \"https://www.facebook.com/groups/moviescapturelive/posts/1508615673143631/\", \"title\": \"A Little Princess 1995 Movie Review and Discussion\", \"source\": \"Facebook\", \"timeframe\": \"5 months ago\", \"comments_count\": \"10+ comments\"}, {\"pos\": 3, \"url\": \"https://www.reddit.com/r/iwatchedanoldmovie/comments/1exhq1b/septembers_we_watched_an_old_movie_a_little/\", \"title\": \"September's We Watched an Old Movie - A Little Princess (1995)\", \"source\": \"Reddit\", \"timeframe\": \"10 months ago\", \"comments_count\": \"2 comments\"}], \"pos_overall\": 5}}, \"last_visible_page\": 10, \"parse_status_code\": 12000}",
+              "type": "text"
+            }
+          ],
+          "result_message_index": 1
+        }
+      ]
+    }
+  ],
+  "candidate_schemas": {
+    "oxylabs_universal_scraper": {
+      "name": "oxylabs_universal_scraper",
+      "title": null,
+      "description": "Get a content of any webpage.\n\nSupports browser rendering, parsing of certain webpages\nand different output formats.\n",
+      "inputSchema": {
+        "properties": {
+          "url": {
+            "description": "Website url to scrape.",
+            "title": "Url",
+            "type": "string"
+          },
+          "render": {
+            "default": "",
+            "description": "\n        Whether a headless browser should be used to render the page.\n        For example:\n            - 'html' when browser is required to render the page.\n        ",
+            "enum": [
+              "",
+              "html"
+            ],
+            "examples": [
+              "",
+              "html"
+            ],
+            "title": "Render",
+            "type": "string"
+          },
+          "user_agent_type": {
+            "default": "",
+            "description": "Device type and browser that will be used to determine User-Agent header value.",
+            "enum": [
+              "",
+              "desktop",
+              "desktop_chrome",
+              "desktop_firefox",
+              "desktop_safari",
+              "desktop_edge",
+              "desktop_opera",
+              "mobile",
+              "mobile_ios",
+              "mobile_android",
+              "tablet"
+            ],
+            "title": "User Agent Type",
+            "type": "string"
+          },
+          "geo_location": {
+            "default": "",
+            "description": "\n        The geographical location that the result should be adapted for.\n        Use ISO-3166 country codes.\n        Examples:\n            - 'California, United States'\n            - 'Mexico'\n            - 'US' for United States\n            - 'DE' for Germany\n            - 'FR' for France\n        ",
+            "examples": [
+              "US",
+              "DE",
+              "FR"
+            ],
+            "title": "Geo Location",
+            "type": "string"
+          },
+          "output_format": {
+            "default": "",
+            "description": "\n        The format of the output. Works only when parse parameter is false.\n            - links - Most efficient when the goal is navigation or finding specific URLs. Use this first when you need to locate a specific page within a website.\n            - md - Best for extracting and reading visible content once you've found the right page. Use this to get structured content that's easy to read and process.\n            - html - Should be used sparingly only when you need the raw HTML structure, JavaScript code, or styling information.\n        ",
+            "enum": [
+              "",
+              "links",
+              "md",
+              "html"
+            ],
+            "title": "Output Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "universal_scraperArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "universal_scraperOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "oxylabs_google_search_scraper": {
+      "name": "oxylabs_google_search_scraper",
+      "title": null,
+      "description": "Scrape Google Search results.\n\nSupports content parsing, different user agent types, pagination,\ndomain, geolocation, locale parameters and different output formats.\n",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "URL-encoded keyword to search for.",
+            "title": "Query",
+            "type": "string"
+          },
+          "parse": {
+            "default": true,
+            "description": "Should result be parsed. If the result is not parsed, the output_format parameter is applied.",
+            "title": "Parse",
+            "type": "boolean"
+          },
+          "render": {
+            "default": "",
+            "description": "\n        Whether a headless browser should be used to render the page.\n        For example:\n            - 'html' when browser is required to render the page.\n        ",
+            "enum": [
+              "",
+              "html"
+            ],
+            "examples": [
+              "",
+              "html"
+            ],
+            "title": "Render",
+            "type": "string"
+          },
+          "user_agent_type": {
+            "default": "",
+            "description": "Device type and browser that will be used to determine User-Agent header value.",
+            "enum": [
+              "",
+              "desktop",
+              "desktop_chrome",
+              "desktop_firefox",
+              "desktop_safari",
+              "desktop_edge",
+              "desktop_opera",
+              "mobile",
+              "mobile_ios",
+              "mobile_android",
+              "tablet"
+            ],
+            "title": "User Agent Type",
+            "type": "string"
+          },
+          "start_page": {
+            "default": 0,
+            "description": "Starting page number.",
+            "title": "Start Page",
+            "type": "integer"
+          },
+          "pages": {
+            "default": 0,
+            "description": "Number of pages to retrieve.",
+            "title": "Pages",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 0,
+            "description": "Number of results to retrieve in each page.",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "description": "\n        Domain localization for Google.\n        Use country top level domains.\n        For example:\n            - 'co.uk' for United Kingdom\n            - 'us' for United States\n            - 'fr' for France\n        ",
+            "examples": [
+              "uk",
+              "us",
+              "fr"
+            ],
+            "title": "Domain",
+            "type": "string"
+          },
+          "geo_location": {
+            "default": "",
+            "description": "\n        The geographical location that the result should be adapted for.\n        Use ISO-3166 country codes.\n        Examples:\n            - 'California, United States'\n            - 'Mexico'\n            - 'US' for United States\n            - 'DE' for Germany\n            - 'FR' for France\n        ",
+            "examples": [
+              "US",
+              "DE",
+              "FR"
+            ],
+            "title": "Geo Location",
+            "type": "string"
+          },
+          "locale": {
+            "default": "",
+            "description": "\n        Set 'Accept-Language' header value which changes your Google search page web interface language.\n        Examples:\n            - 'en-US' for English, United States\n            - 'de-AT' for German, Austria\n            - 'fr-FR' for French, France\n        ",
+            "examples": [
+              "en-US",
+              "de-AT",
+              "fr-FR"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "ad_mode": {
+            "default": false,
+            "description": "If true will use the Google Ads source optimized for the paid ads.",
+            "title": "Ad Mode",
+            "type": "boolean"
+          },
+          "output_format": {
+            "default": "",
+            "description": "\n        The format of the output. Works only when parse parameter is false.\n            - links - Most efficient when the goal is navigation or finding specific URLs. Use this first when you need to locate a specific page within a website.\n            - md - Best for extracting and reading visible content once you've found the right page. Use this to get structured content that's easy to read and process.\n            - html - Should be used sparingly only when you need the raw HTML structure, JavaScript code, or styling information.\n        ",
+            "enum": [
+              "",
+              "links",
+              "md",
+              "html"
+            ],
+            "title": "Output Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "google_search_scraperArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "google_search_scraperOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "oxylabs_amazon_search_scraper": {
+      "name": "oxylabs_amazon_search_scraper",
+      "title": null,
+      "description": "Scrape Amazon search results.\n\nSupports content parsing, different user agent types, pagination,\ndomain, geolocation, locale parameters and different output formats.\nSupports Amazon specific parameters such as category id, merchant id, currency.\n",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Keyword to search for.",
+            "title": "Query",
+            "type": "string"
+          },
+          "category_id": {
+            "default": "",
+            "description": "Search for items in a particular browse node (product category).",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "merchant_id": {
+            "default": "",
+            "description": "Search for items sold by a particular seller.",
+            "title": "Merchant Id",
+            "type": "string"
+          },
+          "currency": {
+            "default": "",
+            "description": "Currency that will be used to display the prices.",
+            "examples": [
+              "USD",
+              "EUR",
+              "AUD"
+            ],
+            "title": "Currency",
+            "type": "string"
+          },
+          "parse": {
+            "default": true,
+            "description": "Should result be parsed. If the result is not parsed, the output_format parameter is applied.",
+            "title": "Parse",
+            "type": "boolean"
+          },
+          "render": {
+            "default": "",
+            "description": "\n        Whether a headless browser should be used to render the page.\n        For example:\n            - 'html' when browser is required to render the page.\n        ",
+            "enum": [
+              "",
+              "html"
+            ],
+            "examples": [
+              "",
+              "html"
+            ],
+            "title": "Render",
+            "type": "string"
+          },
+          "user_agent_type": {
+            "default": "",
+            "description": "Device type and browser that will be used to determine User-Agent header value.",
+            "enum": [
+              "",
+              "desktop",
+              "desktop_chrome",
+              "desktop_firefox",
+              "desktop_safari",
+              "desktop_edge",
+              "desktop_opera",
+              "mobile",
+              "mobile_ios",
+              "mobile_android",
+              "tablet"
+            ],
+            "title": "User Agent Type",
+            "type": "string"
+          },
+          "start_page": {
+            "default": 0,
+            "description": "Starting page number.",
+            "title": "Start Page",
+            "type": "integer"
+          },
+          "pages": {
+            "default": 0,
+            "description": "Number of pages to retrieve.",
+            "title": "Pages",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "description": "\n        Domain localization for Google.\n        Use country top level domains.\n        For example:\n            - 'co.uk' for United Kingdom\n            - 'us' for United States\n            - 'fr' for France\n        ",
+            "examples": [
+              "uk",
+              "us",
+              "fr"
+            ],
+            "title": "Domain",
+            "type": "string"
+          },
+          "geo_location": {
+            "default": "",
+            "description": "\n        The geographical location that the result should be adapted for.\n        Use ISO-3166 country codes.\n        Examples:\n            - 'California, United States'\n            - 'Mexico'\n            - 'US' for United States\n            - 'DE' for Germany\n            - 'FR' for France\n        ",
+            "examples": [
+              "US",
+              "DE",
+              "FR"
+            ],
+            "title": "Geo Location",
+            "type": "string"
+          },
+          "locale": {
+            "default": "",
+            "description": "\n        Set 'Accept-Language' header value which changes your Google search page web interface language.\n        Examples:\n            - 'en-US' for English, United States\n            - 'de-AT' for German, Austria\n            - 'fr-FR' for French, France\n        ",
+            "examples": [
+              "en-US",
+              "de-AT",
+              "fr-FR"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "output_format": {
+            "default": "",
+            "description": "\n        The format of the output. Works only when parse parameter is false.\n            - links - Most efficient when the goal is navigation or finding specific URLs. Use this first when you need to locate a specific page within a website.\n            - md - Best for extracting and reading visible content once you've found the right page. Use this to get structured content that's easy to read and process.\n            - html - Should be used sparingly only when you need the raw HTML structure, JavaScript code, or styling information.\n        ",
+            "enum": [
+              "",
+              "links",
+              "md",
+              "html"
+            ],
+            "title": "Output Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "amazon_search_scraperArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "amazon_search_scraperOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "slack_conversations_replies": {
+      "name": "slack_conversations_replies",
+      "title": null,
+      "description": "Get a thread of messages posted to a conversation by channelID and thread_ts, the last row/column in the response is used as 'cursor' parameter for pagination if not empty",
+      "inputSchema": {
+        "properties": {
+          "channel_id": {
+            "description": "ID of the channel in format Cxxxxxxxxxx or its name starting with #... or @... aka #general or @username_dm.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Cursor for pagination. Use the value of the last row and column in the response as next_cursor field returned from the previous request.",
+            "type": "string"
+          },
+          "include_activity_messages": {
+            "default": false,
+            "description": "If true, the response will include activity messages such as 'channel_join' or 'channel_leave'. Default is boolean false.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": "1d",
+            "description": "Limit of messages to fetch in format of maximum ranges of time (e.g. 1d - 1 day, 30d - 30 days, 90d - 90 days which is a default limit for free tier history) or number of messages (e.g. 50). Must be empty when 'cursor' is provided.",
+            "type": "string"
+          },
+          "thread_ts": {
+            "description": "Unique identifier of either a thread's parent message or a message in the thread. ts must be the timestamp in format 1234567890.123456 of an existing message with 0 or more replies.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "thread_ts"
+        ],
+        "type": "object"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": null
+    },
+    "slack_conversations_history": {
+      "name": "slack_conversations_history",
+      "title": null,
+      "description": "Get messages from the channel (or DM) by channel_id, the last row/column in the response is used as 'cursor' parameter for pagination if not empty",
+      "inputSchema": {
+        "properties": {
+          "channel_id": {
+            "description": "    - `channel_id` (string): ID of the channel in format Cxxxxxxxxxx or its name starting with #... or @... aka #general or @username_dm.",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Cursor for pagination. Use the value of the last row and column in the response as next_cursor field returned from the previous request.",
+            "type": "string"
+          },
+          "include_activity_messages": {
+            "default": false,
+            "description": "If true, the response will include activity messages such as 'channel_join' or 'channel_leave'. Default is boolean false.",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": "1d",
+            "description": "Limit of messages to fetch in format of maximum ranges of time (e.g. 1d - 1 day, 1w - 1 week, 30d - 30 days, 90d - 90 days which is a default limit for free tier history) or number of messages (e.g. 50). Must be empty when 'cursor' is provided.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": null
+    },
+    "slack_channels_list": {
+      "name": "slack_channels_list",
+      "title": null,
+      "description": "Get list of channels",
+      "inputSchema": {
+        "properties": {
+          "channel_types": {
+            "description": "Comma-separated channel types. Allowed values: 'mpim', 'im', 'public_channel', 'private_channel'. Example: 'public_channel,private_channel,im'",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "Cursor for pagination. Use the value of the last row and column in the response as next_cursor field returned from the previous request.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "description": "The maximum number of items to return. Must be an integer between 1 and 1000 (maximum 999).",
+            "type": "number"
+          },
+          "sort": {
+            "description": "Type of sorting. Allowed values: 'popularity' - sort by number of members/participants in each channel.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_types"
+        ],
+        "type": "object"
+      },
+      "outputSchema": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "_meta": null
+    },
+    "memory_read_graph": {
+      "name": "memory_read_graph",
+      "title": null,
+      "description": "Read the entire knowledge graph",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "memory_search_nodes": {
+      "name": "memory_search_nodes",
+      "title": null,
+      "description": "Search for nodes in the knowledge graph based on a query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query to match against entity names, types, and observation content"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "memory_open_nodes": {
+      "name": "memory_open_nodes",
+      "title": null,
+      "description": "Open specific nodes in the knowledge graph by their names",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of entity names to retrieve"
+          }
+        },
+        "required": [
+          "names"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "filesystem_read_file": {
+      "name": "filesystem_read_file",
+      "title": null,
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "tail": {
+            "description": "If provided, returns only the last N lines of the file",
+            "type": "number"
+          },
+          "head": {
+            "description": "If provided, returns only the first N lines of the file",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_list_directory": {
+      "name": "filesystem_list_directory",
+      "title": null,
+      "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_search_files": {
+      "name": "filesystem_search_files",
+      "title": null,
+      "description": "Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "excludePatterns": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_list_allowed_directories": {
+      "name": "filesystem_list_allowed_directories",
+      "title": null,
+      "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    }
+  },
+  "server_mapping": {
+    "oxylabs_universal_scraper": "oxylabs",
+    "oxylabs_google_search_scraper": "oxylabs",
+    "oxylabs_amazon_search_scraper": "oxylabs",
+    "slack_conversations_replies": "slack",
+    "slack_conversations_history": "slack",
+    "slack_channels_list": "slack",
+    "memory_read_graph": "memory",
+    "memory_search_nodes": "memory",
+    "memory_open_nodes": "memory",
+    "filesystem_read_file": "filesystem",
+    "filesystem_list_directory": "filesystem",
+    "filesystem_search_files": "filesystem",
+    "filesystem_list_allowed_directories": "filesystem"
+  },
+  "reference_tools": [
+    "oxylabs_google_search_scraper"
+  ],
+  "previous_tools": [
+    "oxylabs_google_search_scraper"
+  ],
+  "all_seen_tools": [
+    "oxylabs_google_search_scraper"
+  ],
+  "baseline_full_ranking": [
+    "filesystem_read_file",
+    "slack_conversations_replies",
+    "oxylabs_amazon_search_scraper",
+    "slack_channels_list",
+    "slack_conversations_history",
+    "oxylabs_google_search_scraper",
+    "filesystem_list_directory",
+    "filesystem_search_files",
+    "oxylabs_universal_scraper",
+    "memory_search_nodes",
+    "filesystem_list_allowed_directories",
+    "memory_open_nodes",
+    "memory_read_graph"
+  ],
+  "history_full_ranking": [
+    "oxylabs_amazon_search_scraper",
+    "filesystem_read_file",
+    "oxylabs_google_search_scraper",
+    "slack_conversations_history",
+    "filesystem_list_directory",
+    "slack_conversations_replies",
+    "slack_channels_list",
+    "oxylabs_universal_scraper",
+    "filesystem_search_files",
+    "memory_search_nodes",
+    "filesystem_list_allowed_directories",
+    "memory_open_nodes",
+    "memory_read_graph"
+  ],
+  "new_unused_old_server_top5": [],
+  "metrics": {
+    "base_hit": 0.0,
+    "history_hit": 1.0,
+    "base_server_hit": 1.0,
+    "history_server_hit": 1.0,
+    "crowd_reference": 0.0,
+    "crowd_server": 0.0
+  },
+  "alternative_path_status": "not executed; reference mismatch is not absolute failure"
+}

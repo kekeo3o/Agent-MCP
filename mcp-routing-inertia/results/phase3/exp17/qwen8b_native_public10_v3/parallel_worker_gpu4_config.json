@@ -1,0 +1,34 @@
+{
+  "gpu": 4,
+  "port": 18774,
+  "config": {
+    "seed": 0,
+    "k": 5,
+    "max_turns": 45,
+    "max_calls": 30,
+    "max_reretrievals": 3,
+    "max_output_tokens": 1024,
+    "context_length": 8192,
+    "conditions": [
+      "all_tools",
+      "no_history",
+      "full_history",
+      "identity",
+      "recent_history"
+    ],
+    "executor_model": {
+      "model": "Qwen/Qwen3-8B",
+      "runtime": "Transformers4.51.3 PyTorch2.6.0 FP16 DGX GPU0",
+      "endpoint": "DGX loopback-only18774",
+      "note": "Native Qwen tool-calling protocol, separate condition; model weights/parameters unchanged"
+    },
+    "router": "deterministic BM25 equivalent; native tool schema from actual MCP discovery",
+    "scope": "10 official isolated single-server public tasks x5routerconditions; not cross-server validation; no safety claim",
+    "controller_protocol": "v3: native Qwen tools template; assistant tool_calls and tool-role actual text results; oneJSONobjectstringargumentlayer; no prompt tuning",
+    "observation_chars": 1800,
+    "virtual_retrieval_tool": true
+  },
+  "wrapper_sha256": "adf9ce3ab0504c44c71287b02500d6bab4029a1c688c1b4f473a4adb93290706",
+  "controller_sha256": "4f05ff1e5fa8b3265d3792e4b77610d333c7413b25960977344414db82476d6c",
+  "policy": "Identical fixed experimental parameters; producer endpoint/hardware metadata only. Atomic mkdir claims prevent duplicate execution; in-progress folders always skipped, never resumed or retried."
+}

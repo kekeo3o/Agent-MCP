@@ -1,0 +1,58 @@
+{
+    "seed":  314159,
+    "bootstrap_repeats":  5000,
+    "run_name":  "main_v1",
+    "model":  "BAAI/bge-small-en-v1.5",
+    "device":  "cuda",
+    "batch_size":  32,
+    "max_length":  512,
+    "cache_namespace":  "_phase3_dynamic",
+    "bm25":  {
+                 "k1":  1.5,
+                 "b":  0.75,
+                 "epsilon":  0.25
+             },
+    "rrf_k":  60,
+    "budgets":  {
+                    "I":  48,
+                    "A":  64,
+                    "O":  160
+                },
+    "ks":  [
+               1,
+               2,
+               3,
+               5,
+               8,
+               10,
+               15,
+               "All"
+           ],
+    "identity_pairs":  [
+                           [
+                               "F000",
+                               "F100"
+                           ],
+                           [
+                               "F010",
+                               "F110"
+                           ],
+                           [
+                               "F001",
+                               "F101"
+                           ],
+                           [
+                               "F011",
+                               "F111"
+                           ]
+                       ],
+    "primary_family_size":  15,
+    "selection":  "All1845 released specs; exact trace join; successful target batches only; previous failed calls remain visible; exclude context overflow before retrieval results",
+    "parallel_policy":  "Group overlapping recorded [started_at,ended_at) intervals; no within-batch observations visible",
+    "reference_policy":  "Observed successful next calls are feasible-reference labels, not unique correct actions; equivalence sets remain evaluator-only",
+    "replica_policy":  "Bootstrap task_id; four backgrounds averaged within step, not independent observations",
+    "engineering_harm_threshold":  0.03,
+    "max_history_chars":  2000000,
+    "max_single_past_field_chars":  1000000,
+    "resource_exclusion_rule":  "Exclude sample if any completed past A/O field exceeds1000000characters or total serialized completed history exceeds2000000characters. Fixed from runtime inspection before external aggregate outcomes, not retrieval success. Original task/current target/future fields never used in resource cap."
+}

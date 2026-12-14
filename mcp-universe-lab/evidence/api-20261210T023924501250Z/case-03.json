@@ -1,0 +1,390 @@
+{
+  "model": "DeepSeek-V4-Pro",
+  "case": "sequential",
+  "passed": true,
+  "error": null,
+  "requests": 3,
+  "seconds": 11.781,
+  "trace": [
+    {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9900_c84a96556b16487f9d87da610390f188",
+        "object": "chat.completion",
+        "created": 1796870323,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-882ccd5882533b09",
+                  "type": "function",
+                  "function": {
+                    "name": "find_id",
+                    "arguments": "{\"label\": \"Red\"}"
+                  }
+                }
+              ],
+              "reasoning": "The user wants me to:\n1. Call find_id with label \"Red\"\n2. Take the returned id\n3. Call get_code with that id\n4. Reply with the code\n\nLet me start by calling find_id."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 435,
+          "total_tokens": 527,
+          "completion_tokens": 92,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 47
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 4.203
+    },
+    {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-882ccd5882533b09",
+                "type": "function",
+                "function": {
+                  "name": "find_id",
+                  "arguments": "{\"label\": \"Red\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-882ccd5882533b09",
+            "content": "{\"id\": \"d77a2a08\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.92:9900_f03f626b286e4389b7d4d269590ccc77",
+        "object": "chat.completion",
+        "created": 1796870243,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-9649858c994b16a7",
+                  "type": "function",
+                  "function": {
+                    "name": "get_code",
+                    "arguments": "{\"id\": \"d77a2a08\"}"
+                  }
+                }
+              ],
+              "reasoning": "The find_id returned an id \"d77a2a08\" for label \"Red\". Now I need to call get_code with that id."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 502,
+          "total_tokens": 582,
+          "completion_tokens": 80,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 30
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 3.719
+    },
+    {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-882ccd5882533b09",
+                "type": "function",
+                "function": {
+                  "name": "find_id",
+                  "arguments": "{\"label\": \"Red\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-882ccd5882533b09",
+            "content": "{\"id\": \"d77a2a08\"}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9649858c994b16a7",
+                "type": "function",
+                "function": {
+                  "name": "get_code",
+                  "arguments": "{\"id\": \"d77a2a08\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-9649858c994b16a7",
+            "content": "{\"code\": \"b924ee4b\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.93:9901_837c60f14953491895061a083c387248",
+        "object": "chat.completion",
+        "created": 1796870326,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The code for Red is **b924ee4b**.",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "The code for \"Red\" is \"b924ee4b\"."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 573,
+          "total_tokens": 601,
+          "completion_tokens": 28,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 14
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 3.859
+    }
+  ]
+}

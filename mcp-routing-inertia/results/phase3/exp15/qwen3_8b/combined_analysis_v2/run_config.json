@@ -1,0 +1,94 @@
+{
+  "config": {
+    "seed": 314159,
+    "bootstrap_repeats": 5000,
+    "run_name": "main_v1",
+    "ks": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      10,
+      15,
+      "All"
+    ],
+    "representations": [
+      "R1",
+      "R2",
+      "R3",
+      "R3_atomic",
+      "R1_length_matched"
+    ],
+    "identity_pairs": [
+      [
+        "F000",
+        "F100"
+      ],
+      [
+        "F010",
+        "F110"
+      ],
+      [
+        "F001",
+        "F101"
+      ],
+      [
+        "F011",
+        "F111"
+      ]
+    ],
+    "minimum_engineering_harm": 0.03,
+    "mechanism_task_limit": 64,
+    "mapping_seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "batch_size": 32,
+    "max_length": 512,
+    "model": "BAAI/bge-small-en-v1.5",
+    "cache_namespace": "_phase3",
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    },
+    "rrf_k": 60,
+    "budgets": {
+      "I": 48,
+      "A": 64,
+      "O": 160
+    },
+    "remote": {
+      "host": "192.168.204.54",
+      "user": "pcl",
+      "root": "~/txk",
+      "gpu_permission": "pending",
+      "preferred_model": "Qwen/Qwen3-8B",
+      "second_family": "mistralai/Mistral-7B-Instruct-v0.3",
+      "dtype": "float16",
+      "max_context": 8192,
+      "output_top_k": 10,
+      "temperature": 0,
+      "menu_seeds": [
+        0,
+        1
+      ]
+    },
+    "matched_candidate_max_distance": 2.5
+  },
+  "input_files": [
+    {
+      "path": "results\\phase3\\exp15\\qwen3_8b\\common300_v1\\outputs.jsonl",
+      "sha256": "6337908cbd6e4e71364f182c2cf2e3a910e7762e99253515dcabc3e9ad4277cb"
+    },
+    {
+      "path": "results\\phase3\\exp15\\qwen3_8b\\extension200_v1\\outputs.jsonl",
+      "sha256": "e9786b2a8f35975cb57ad9a1eab658d434c1e4e4667a3be401720ad4723275e4"
+    }
+  ],
+  "analysis_source_sha256": "c0da6dd59f818e58e9b6dbbae456f627e838f3c07ab25756476d0d8182487db7",
+  "primary_family": "5 endpoints per prespecified stronger model, global Holm after both available; no family selection by outcomes"
+}

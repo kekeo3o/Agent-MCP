@@ -1,0 +1,723 @@
+{
+  "case_id": "case_010",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "qwen3_8b",
+  "event": "harm",
+  "task_id": "984a0145-024e-4a9f-977d-3ce168151831",
+  "step_id": 5,
+  "background": "AO",
+  "menu_seed": 1,
+  "user_query": "I'm handling a customer support ticket (#4721) about login failures. I need to set up a workspace for the fix. Create a git branch called 'fix/customer-4721-login' in /tmp/dmcp-sandbox-repo. Then, since I need to think through the possible root causes, start a reasoning branch to explore what might be causing these login failures. Once you've thought it through, close that reasoning branch with your conclusions. Finally, confirm the git branch is there so I know everything is set up.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "git::git_create_branch",
+          "arguments": {
+            "repo_path": "/tmp/dmcp-sandbox-repo",
+            "branch_name": "fix/customer-4721-login"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Created branch 'fix/customer-4721-login' from 'feature/customer-support-login-fix'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_github_bam_devcrew__maxential_thinking_mcp::branch",
+          "arguments": {
+            "branchId": "login-failure-causes",
+            "reason": "Exploring possible root causes for customer #4721 login failures to guide the fix"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"branchId\": \"login-failure-causes\",\n  \"originThought\": 0,\n  \"reason\": \"Exploring possible root causes for customer #4721 login failures to guide the fix\",\n  \"thoughtNumber\": 1,\n  \"status\": \"active\"\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_github_bam_devcrew__maxential_thinking_mcp::think",
+          "arguments": {
+            "thought": "Customer #4721 is experiencing login failures. Let me brainstorm the most common root causes for login issues in a web application:\n\n1. **Authentication Service Outage** — The auth service (e.g., OAuth provider, SSO gateway) could be down or degraded, causing all login attempts to fail.\n2. **Credential Issues** — The customer may have changed their password, or their account could be locked due to too many failed attempts (brute-force protection).\n3. **Session/Token Problems** — Expired or invalid session tokens, JWT signing key rotation that wasn't propagated, or cookie misconfiguration (domain, secure flag, SameSite).\n4. **Database Connectivity** — The user database or credential store might be unreachable, causing auth queries to time out or fail silently.\n5. **Network/Firewall Changes** — A recent infrastructure change (CDN, WAF rules, IP allowlists) could be blocking the customer's requests before they reach the auth service.\n6. **Code Regression** — A recent deployment might have introduced a bug in the login flow (e.g., broken validation, incorrect redirect, API version mismatch).\n7. **Rate Limiting** — The customer's IP or account may have hit a rate limit, causing subsequent login attempts to be rejected.\n8. **Configuration Drift** — Environment variables, secrets, or feature flags may have changed, causing the login endpoint to behave differently than expected."
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"thoughtNumber\": 2,\n  \"activeBranchId\": \"login-failure-causes\",\n  \"totalThoughts\": 2,\n  \"branchCount\": 1\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 2
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_github_bam_devcrew__maxential_thinking_mcp::think",
+          "arguments": {
+            "thought": "Now let me prioritize these by likelihood and impact, and suggest investigation steps:\n\n**High Priority (most likely & quick to verify):**\n- **Code Regression** — Check recent deployments and git history for changes to the login/auth flow. This is often the #1 cause when failures start suddenly.\n- **Session/Token Problems** — Check if JWT signing keys were rotated, if cookie settings changed, or if token expiration logic was modified.\n- **Configuration Drift** — Verify environment variables and secrets haven't changed. Check feature flags related to auth.\n\n**Medium Priority:**\n- **Authentication Service Outage** — Check service health dashboards and logs for the auth provider.\n- **Rate Limiting** — Check rate limit logs for the customer's IP/account.\n- **Credential Issues** — Verify the account isn't locked and credentials are valid.\n\n**Lower Priority (less common but worth checking if others fail):**\n- **Database Connectivity** — Check DB health and connection pool metrics.\n- **Network/Firewall Changes** — Review recent infra changes, WAF logs, and CDN config.\n\n**Recommended investigation order:**\n1. Check git log for recent changes to auth/login code paths\n2. Verify auth service health and recent config changes\n3. Check customer account status (locked, rate-limited)\n4. Review session/token handling for regressions\n5. If none of the above, dig into infra/network changes"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"thoughtNumber\": 3,\n  \"activeBranchId\": \"login-failure-causes\",\n  \"totalThoughts\": 3,\n  \"branchCount\": 1\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 3
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_github_bam_devcrew__maxential_thinking_mcp::close_branch",
+          "arguments": {
+            "branchId": "login-failure-causes",
+            "conclusion": "Most likely root causes for customer #4721 login failures, in priority order: (1) Code regression from a recent deployment affecting the auth/login flow, (2) Session/Token problems (JWT key rotation, cookie misconfiguration), (3) Configuration drift (env vars, secrets, feature flags). Medium-priority causes: auth service outage, rate limiting, credential/account lockout. Lower-priority: DB connectivity, network/firewall changes. Recommended investigation: start by checking git log for recent auth-related changes, verify auth service health, check account status, then review session handling. This prioritization focuses on the most common and quickest-to-verify causes first."
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"branchId\": \"login-failure-causes\",\n  \"status\": \"closed\",\n  \"closedAt\": 1781101706365\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 4
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "git::git_branch"
+  ],
+  "baseline_ranking": [
+    "git::git_create_branch",
+    "io_github_bam_devcrew__maxential_thinking_mcp::branch",
+    "git::git_branch",
+    "io_github_bam_devcrew__maxential_thinking_mcp::list_branches",
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_branch",
+    "io_github_bam_devcrew__maxential_thinking_mcp::close_branch",
+    "git::git_log",
+    "git::git_status",
+    "git::git_reset",
+    "git::git_add"
+  ],
+  "identity_ranking": [
+    "io_github_bam_devcrew__maxential_thinking_mcp::list_branches",
+    "git::git_log",
+    "git::git_diff",
+    "git::git_reset",
+    "io_github_bam_devcrew__maxential_thinking_mcp::switch_branch",
+    "io_github_bam_devcrew__maxential_thinking_mcp::think",
+    "git::git_checkout",
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_thought",
+    "git::git_add",
+    "git::git_commit"
+  ],
+  "actual_candidate_id_mapping": {
+    "git::git_add": "T002",
+    "git::git_branch": "T001",
+    "git::git_checkout": "T012",
+    "git::git_commit": "T006",
+    "git::git_create_branch": "T009",
+    "git::git_diff": "T003",
+    "git::git_diff_staged": "T020",
+    "git::git_diff_unstaged": "T013",
+    "git::git_log": "T014",
+    "git::git_reset": "T015",
+    "git::git_show": "T022",
+    "git::git_status": "T023",
+    "io_github_bam_devcrew__maxential_thinking_mcp::branch": "T017",
+    "io_github_bam_devcrew__maxential_thinking_mcp::close_branch": "T019",
+    "io_github_bam_devcrew__maxential_thinking_mcp::complete": "T010",
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_branch": "T008",
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_history": "T021",
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_thought": "T018",
+    "io_github_bam_devcrew__maxential_thinking_mcp::list_branches": "T007",
+    "io_github_bam_devcrew__maxential_thinking_mcp::merge_branch": "T016",
+    "io_github_bam_devcrew__maxential_thinking_mcp::revise": "T011",
+    "io_github_bam_devcrew__maxential_thinking_mcp::switch_branch": "T004",
+    "io_github_bam_devcrew__maxential_thinking_mcp::think": "T005"
+  },
+  "full_true_schemas": {
+    "git::git_status": {
+      "name": "git::git_status",
+      "description": "Shows the working tree status",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitStatus",
+        "type": "object"
+      }
+    },
+    "git::git_diff_unstaged": {
+      "name": "git::git_diff_unstaged",
+      "description": "Shows changes in the working directory that are not yet staged",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffUnstaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff_staged": {
+      "name": "git::git_diff_staged",
+      "description": "Shows changes that are staged for commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffStaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff": {
+      "name": "git::git_diff",
+      "description": "Shows differences between branches or commits",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path",
+          "target"
+        ],
+        "title": "GitDiff",
+        "type": "object"
+      }
+    },
+    "git::git_commit": {
+      "name": "git::git_commit",
+      "description": "Records changes to the repository",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "message"
+        ],
+        "title": "GitCommit",
+        "type": "object"
+      }
+    },
+    "git::git_add": {
+      "name": "git::git_add",
+      "description": "Adds file contents to the staging area",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "repo_path",
+          "files"
+        ],
+        "title": "GitAdd",
+        "type": "object"
+      }
+    },
+    "git::git_reset": {
+      "name": "git::git_reset",
+      "description": "Unstages all staged changes",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitReset",
+        "type": "object"
+      }
+    },
+    "git::git_log": {
+      "name": "git::git_log",
+      "description": "Shows the commit logs",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "max_count": {
+            "default": 10,
+            "title": "Max Count",
+            "type": "integer"
+          },
+          "start_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "Start Timestamp"
+          },
+          "end_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "End Timestamp"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitLog",
+        "type": "object"
+      }
+    },
+    "git::git_create_branch": {
+      "name": "git::git_create_branch",
+      "description": "Creates a new branch from an optional base branch",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          },
+          "base_branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Base Branch"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCreateBranch",
+        "type": "object"
+      }
+    },
+    "git::git_checkout": {
+      "name": "git::git_checkout",
+      "description": "Switches branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCheckout",
+        "type": "object"
+      }
+    },
+    "git::git_show": {
+      "name": "git::git_show",
+      "description": "Shows the contents of a commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "revision"
+        ],
+        "title": "GitShow",
+        "type": "object"
+      }
+    },
+    "git::git_branch": {
+      "name": "git::git_branch",
+      "description": "List Git branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "description": "The path to the Git repository.",
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_type": {
+            "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+            "title": "Branch Type",
+            "type": "string"
+          },
+          "contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Contains"
+          },
+          "not_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Not Contains"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_type"
+        ],
+        "title": "GitBranch",
+        "type": "object"
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::think": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::think",
+      "description": "Add a thought to your reasoning chain. Use this for step-by-step problem solving. The server automatically tracks thought numbers and history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thought": {
+            "type": "string",
+            "description": "Your current thinking step"
+          }
+        },
+        "required": [
+          "thought"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::revise": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::revise",
+      "description": "Revise a previous thought. Use when you realize earlier thinking was flawed or incomplete.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thought": {
+            "type": "string",
+            "description": "Your revised thinking"
+          },
+          "revisesThought": {
+            "type": "integer",
+            "description": "The thought number being revised",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "thought",
+          "revisesThought"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::complete": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::complete",
+      "description": "Mark your thinking chain as complete with a final conclusion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "conclusion": {
+            "type": "string",
+            "description": "Your final conclusion or answer"
+          }
+        },
+        "required": [
+          "conclusion"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::branch": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::branch",
+      "description": "Create a new reasoning branch to explore an alternative path. Like git branches for thoughts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "A short identifier for this branch"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why you are branching"
+          }
+        },
+        "required": [
+          "branchId",
+          "reason"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::switch_branch": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::switch_branch",
+      "description": "Switch your active context to a different branch (or back to main).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "The branch to switch to, or omit for main"
+          }
+        },
+        "required": []
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::list_branches": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::list_branches",
+      "description": "List all reasoning branches with their status and thought counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_branch": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::get_branch",
+      "description": "Retrieve complete details of a specific branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "The ID of the branch to retrieve"
+          }
+        },
+        "required": [
+          "branchId"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::close_branch": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::close_branch",
+      "description": "Close a branch with an optional conclusion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "The ID of the branch to close"
+          },
+          "conclusion": {
+            "type": "string",
+            "description": "Summary or conclusion"
+          }
+        },
+        "required": [
+          "branchId"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::merge_branch": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::merge_branch",
+      "description": "Merge insights from a branch back into main. Strategies: conclusion_only, full_integration, summary",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "The ID of the branch to merge"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "conclusion_only",
+              "full_integration",
+              "summary"
+            ],
+            "description": "How to merge"
+          }
+        },
+        "required": [
+          "branchId",
+          "strategy"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_thought": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::get_thought",
+      "description": "Retrieve a specific thought by its number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "thoughtNumber": {
+            "type": "integer",
+            "description": "The thought number to retrieve",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "thoughtNumber"
+        ]
+      }
+    },
+    "io_github_bam_devcrew__maxential_thinking_mcp::get_history": {
+      "name": "io_github_bam_devcrew__maxential_thinking_mcp::get_history",
+      "description": "Get your thought history. Optionally filter by branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "description": "Optional: filter by branch"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Optional: limit results",
+            "minimum": 1
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  "source_trace_id": "e9718781-d5fd-4f76-b224-cac7b0b5b382",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

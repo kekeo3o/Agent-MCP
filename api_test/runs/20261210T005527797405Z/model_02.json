@@ -1,0 +1,299 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "prompt_version": "pcl-parcel-v1",
+  "chat_ok": true,
+  "native_tool_call_ok": true,
+  "round_trip_ok": true,
+  "stages": {
+    "chat": {
+      "request": {
+        "model": "Qwen4-35B-A3B",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 2 + 3? Reply with just the number."
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-ae40610d9c5faba7",
+        "object": "chat.completion",
+        "created": 1796864066,
+        "model": "qwen4-35b-a3b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The user asks a simple arithmetic question and wants just the number.5",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.1.dev1+g65ada0c40-tp2-ep-edb20c23",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 52,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 52,
+        "completion_tokens": 16,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 474.8
+    },
+    "tool_call": {
+      "request": {
+        "model": "Qwen4-35B-A3B",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-b17f7b739027e6a9",
+        "object": "chat.completion",
+        "created": 1796864128,
+        "model": "qwen4-35b-a3b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "</think>",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-b4367429263eaddc",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup_parcel",
+                    "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.1.dev1+g65ada0c40-ep-00255a0c",
+        "usage": {
+          "prompt_tokens": 212,
+          "total_tokens": 248,
+          "completion_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 212,
+        "total_tokens": 248,
+        "completion_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "finish_reason": "tool_calls",
+      "error": null,
+      "ok": true,
+      "latency_ms": 615.7
+    },
+    "tool_result": {
+      "request": {
+        "model": "Qwen4-35B-A3B",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          },
+          {
+            "role": "assistant",
+            "content": "</think>",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b4367429263eaddc",
+                "type": "function",
+                "function": {
+                  "name": "lookup_parcel",
+                  "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-b4367429263eaddc",
+            "content": "{\"parcel_id\": \"PCL-1042\", \"status\": \"ready\", \"pickup_code\": \"A4FD17D3\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-9d3b58e380f58429",
+        "object": "chat.completion",
+        "created": 1796864096,
+        "model": "qwen4-35b-a3b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": " Status preparation complete — replying with the receipt code. </think> A4FD17D3",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.1.dev1+g65ada0c40-tp2-ep-edb20c23",
+        "usage": {
+          "prompt_tokens": 292,
+          "total_tokens": 312,
+          "completion_tokens": 20,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 292,
+        "total_tokens": 312,
+        "completion_tokens": 20,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 583.0
+    }
+  }
+}

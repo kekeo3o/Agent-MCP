@@ -1,0 +1,29 @@
+kind: llm
+spec:
+  name: llm-1
+  type: openai
+  config:
+    model_name: DeepSeek-V4-Pro
+    base_url: https://llmapi.pcl.ac.cn/v1
+    api_key: runtime-only
+    max_completion_tokens: 8192
+    timeout: 165
+---
+kind: agent
+spec:
+  name: ReAct-agent
+  type: react
+  config:
+    llm: llm-1
+    instruction: You are an agent for filesystem operations and file management tasks.
+    max_iterations: 20
+    summarize_tool_response: false
+---
+kind: benchmark
+spec:
+  description: Benchmark for mcpmark Filesystem tasks with Desktop, Desktop Template,
+    File Context, File Property, Folder Structure, Legal Document, Papers, Student
+    Database, ThreeStudio, and VoteNet categories (30 tasks).
+  agent: ReAct-agent
+  tasks:
+  - mcpmark/configs/filesystem/threestudio/requirements_completion.json

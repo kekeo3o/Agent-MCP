@@ -1,0 +1,1094 @@
+{
+  "case_id": 9,
+  "selection_category": "reference_crowding_only",
+  "task_id": "686bdf0ca7f3bf48518a1769",
+  "step_id": 2,
+  "router": "hybrid",
+  "pair": "F010->F110",
+  "user_query": "I want to sell all my low valued shitcoins, but coinbase stopped supporting some. Please find from my csv transactions file on my local system the shitcoins I bought or received during the last month of 2022. For each shitcoin, get the available exchanges to trade them to usd. Consider a shitcoin if its spot price at the time or purchase or reception was less than 0.50 usd.",
+  "completed_prefix": [
+    {
+      "message_index": 0,
+      "assistant_content": "I need to call filesystem_list_allowed_directories tool to find all available directories on the local filesystem.",
+      "calls": [
+        {
+          "id": "5a986d64-bed1-4b32-88d7-0f304a7398ac",
+          "name": "filesystem_list_allowed_directories",
+          "arguments": {},
+          "arguments_raw": "{}",
+          "observation": [
+            {
+              "text": "Allowed directories:\n/data",
+              "type": "text"
+            }
+          ],
+          "result_message_index": 1
+        }
+      ]
+    },
+    {
+      "message_index": 2,
+      "assistant_content": "I need to call filesystem_list_directory to find the available files in the previously found directory.",
+      "calls": [
+        {
+          "id": "264d2cc2-5a56-4c23-99d6-24a46ced2e6f",
+          "name": "filesystem_list_directory",
+          "arguments": {
+            "path": "/data"
+          },
+          "arguments_raw": "{\n  \"path\": \"/data\"\n}",
+          "observation": [
+            {
+              "text": "[FILE] Barber Shop.csv\n[FILE] CoinbaseTradeHistory.csv\n[FILE] Covid 19 impacts on hospitals.csv\n[FILE] Crime_records.csv\n[FILE] Pet Care 2023 Weekly Financials.csv\n[FILE] Top Movies.csv\n[FILE] fantasy sports.csv\n[FILE] food and beverage consumption.csv\n[DIR] repos",
+              "type": "text"
+            }
+          ],
+          "result_message_index": 3
+        }
+      ]
+    }
+  ],
+  "candidate_schemas": {
+    "filesystem_read_file": {
+      "name": "filesystem_read_file",
+      "title": null,
+      "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "tail": {
+            "description": "If provided, returns only the last N lines of the file",
+            "type": "number"
+          },
+          "head": {
+            "description": "If provided, returns only the first N lines of the file",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_read_multiple_files": {
+      "name": "filesystem_read_multiple_files",
+      "title": null,
+      "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "paths": {
+            "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "paths"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_list_directory": {
+      "name": "filesystem_list_directory",
+      "title": null,
+      "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_list_directory_with_sizes": {
+      "name": "filesystem_list_directory_with_sizes",
+      "title": null,
+      "description": "Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sortBy": {
+            "description": "Sort entries by name or size",
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "size"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_directory_tree": {
+      "name": "filesystem_directory_tree",
+      "title": null,
+      "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty). The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "excludePatterns": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_search_files": {
+      "name": "filesystem_search_files",
+      "title": null,
+      "description": "Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "excludePatterns": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_get_file_info": {
+      "name": "filesystem_get_file_info",
+      "title": null,
+      "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "filesystem_list_allowed_directories": {
+      "name": "filesystem_list_allowed_directories",
+      "title": null,
+      "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "idempotentHint": null,
+        "openWorldHint": null
+      },
+      "_meta": null
+    },
+    "twelvedata_GetCryptocurrencies": {
+      "name": "twelvedata_GetCryptocurrencies",
+      "title": null,
+      "description": "This API call returns an array of cryptocurrencies available at Twelve Data API. This list is updated daily.",
+      "inputSchema": {
+        "$defs": {
+          "GetCryptocurrenciesRequest": {
+            "description": "This API call returns an array of cryptocurrencies available at Twelve Data API. This list is updated daily.",
+            "properties": {
+              "symbol": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The ticker symbol of an instrument for which data is requested",
+                "examples": [
+                  "BTC/USD"
+                ],
+                "title": "Symbol"
+              },
+              "exchange": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Filter by exchange name. E.g. `Binance`, `Coinbase`, etc.",
+                "examples": [
+                  "Binance"
+                ],
+                "title": "Exchange"
+              },
+              "currency_base": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Filter by currency base",
+                "examples": [
+                  "BTC"
+                ],
+                "title": "Currency Base"
+              },
+              "currency_quote": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Filter by currency quote",
+                "examples": [
+                  "USD"
+                ],
+                "title": "Currency Quote"
+              },
+              "format": {
+                "default": "JSON",
+                "description": "The format of the response data",
+                "examples": [
+                  "JSON",
+                  "CSV"
+                ],
+                "title": "Format",
+                "type": "string"
+              },
+              "delimiter": {
+                "default": ";",
+                "description": "The separator used in the CSV response data",
+                "title": "Delimiter",
+                "type": "string"
+              },
+              "outputsize": {
+                "default": 10,
+                "description": "Number of data points to retrieve. Supports values in the range from `1` to `5000`. Default `10` when no date parameters are set, otherwise set to maximum",
+                "examples": [
+                  10
+                ],
+                "title": "Outputsize",
+                "type": "integer"
+              },
+              "apikey": {
+                "default": "demo",
+                "description": "API key",
+                "examples": [
+                  "demo"
+                ],
+                "title": "Apikey",
+                "type": "string"
+              }
+            },
+            "title": "GetCryptocurrenciesRequest",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/GetCryptocurrenciesRequest"
+          }
+        },
+        "required": [
+          "params"
+        ],
+        "title": "GetCryptocurrenciesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "CryptocurrencyResponseItem": {
+            "properties": {
+              "symbol": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Cryptocurrency pair codes with slash(/) delimiter",
+                "examples": [
+                  "BTC/USD"
+                ],
+                "title": "Symbol"
+              },
+              "available_exchanges": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "List of exchanges where the cryptocurrency is available",
+                "examples": [
+                  [
+                    "ABCC",
+                    "Allcoin",
+                    "BTC-Alpha",
+                    "BTCTurk",
+                    "Bibox",
+                    "n.exchange",
+                    "p2pb2b",
+                    "xBTCe"
+                  ]
+                ],
+                "title": "Available Exchanges"
+              },
+              "currency_base": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Base currency of the cryptocurrency pair",
+                "examples": [
+                  "Bitcoin"
+                ],
+                "title": "Currency Base"
+              },
+              "currency_quote": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Quote currency of the cryptocurrency pair",
+                "examples": [
+                  "US Dollar"
+                ],
+                "title": "Currency Quote"
+              }
+            },
+            "title": "CryptocurrencyResponseItem",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/CryptocurrencyResponseItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "List of cryptocurrencies",
+            "title": "Data"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Response status",
+            "examples": [
+              "ok"
+            ],
+            "title": "Status"
+          }
+        },
+        "title": "GetCryptocurrencies200Response",
+        "type": "object"
+      },
+      "annotations": null,
+      "_meta": null
+    },
+    "clinicaltrialsgov-mcp-server_clinicaltrials_get_study": {
+      "name": "clinicaltrialsgov-mcp-server_clinicaltrials_get_study",
+      "title": null,
+      "description": "Fetches one or more clinical studies from ClinicalTrials.gov by their NCT IDs. Returns either complete study data or concise summaries for each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nctIds": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[Nn][Cc][Tt]\\d+$"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[Nn][Cc][Tt]\\d+$"
+                },
+                "minItems": 1,
+                "maxItems": 5
+              }
+            ],
+            "description": "A single NCT ID or an array of up to 5 NCT IDs. Each must follow the format 'NCT' followed by 8 digits (e.g., 'NCT12345678')."
+          },
+          "markupFormat": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "legacy"
+            ],
+            "default": "markdown",
+            "description": "Specifies the format for rich text fields in the response. Defaults to 'markdown'."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An optional list of specific top-level fields to include in the response. If omitted, all fields are returned."
+          },
+          "summaryOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, returns a condensed summary of the study instead of the full data. Defaults to false."
+          }
+        },
+        "required": [
+          "nctIds"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies": {
+      "name": "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies",
+      "title": null,
+      "description": "Searches for clinical studies using a combination of query terms and filters. Supports pagination, sorting, and geographic filtering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "object",
+            "properties": {
+              "cond": {
+                "type": "string",
+                "description": "Search for conditions or diseases."
+              },
+              "term": {
+                "type": "string",
+                "description": "Search for other terms like interventions, outcomes, or sponsors."
+              },
+              "locn": {
+                "type": "string",
+                "description": "Search for study locations."
+              },
+              "titles": {
+                "type": "string",
+                "description": "Search within study titles or acronyms."
+              },
+              "intr": {
+                "type": "string",
+                "description": "Search for specific interventions or treatments."
+              },
+              "outc": {
+                "type": "string",
+                "description": "Search for specific outcome measures."
+              },
+              "spons": {
+                "type": "string",
+                "description": "Search for sponsors or collaborators."
+              },
+              "id": {
+                "type": "string",
+                "description": "Search for study identifiers (e.g., NCT ID)."
+              }
+            },
+            "additionalProperties": false,
+            "description": "A set of search terms that influence result ranking."
+          },
+          "filter": {
+            "type": "object",
+            "properties": {
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Return only studies with the specified NCT IDs."
+              },
+              "overallStatus": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE_NOT_RECRUITING",
+                    "COMPLETED",
+                    "ENROLLING_BY_INVITATION",
+                    "NOT_YET_RECRUITING",
+                    "RECRUITING",
+                    "SUSPENDED",
+                    "TERMINATED",
+                    "WITHDRAWN",
+                    "UNKNOWN"
+                  ]
+                },
+                "description": "Filter results by one or more study statuses."
+              },
+              "geo": {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "km",
+                      "mi"
+                    ],
+                    "default": "km"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude",
+                  "radius"
+                ],
+                "additionalProperties": false,
+                "description": "Filter results to a geographic area by providing a point and radius."
+              },
+              "advanced": {
+                "type": "string",
+                "description": "Apply an advanced filter using Essie expression syntax."
+              }
+            },
+            "additionalProperties": false,
+            "description": "A set of filters that narrow the search results without affecting ranking."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of specific top-level fields to include in the response."
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specify the sort order for the results."
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5,
+            "description": "The number of studies to return per page (1-1000). Defaults to 5."
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "A token used to retrieve the next page of results."
+          },
+          "countTotal": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true, includes the total count of matching studies in the response."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "mcp-code-executor_read_code_file": {
+      "name": "mcp-code-executor_read_code_file",
+      "title": null,
+      "description": "Read the content of an existing Python code file. Use this to verify the current state of a file before appending more content or executing it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Full path to the file to read"
+          }
+        },
+        "required": [
+          "file_path"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "memory_read_graph": {
+      "name": "memory_read_graph",
+      "title": null,
+      "description": "Read the entire knowledge graph",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "memory_search_nodes": {
+      "name": "memory_search_nodes",
+      "title": null,
+      "description": "Search for nodes in the knowledge graph based on a query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query to match against entity names, types, and observation content"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "memory_open_nodes": {
+      "name": "memory_open_nodes",
+      "title": null,
+      "description": "Open specific nodes in the knowledge graph by their names",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of entity names to retrieve"
+          }
+        },
+        "required": [
+          "names"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "mcp-code-executor_execute_code": {
+      "name": "mcp-code-executor_execute_code",
+      "title": null,
+      "description": "Execute Python code in the venv-uv environment. For short code snippets only. For longer code, use initialize_code_file and append_to_code_file instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python code to execute"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Optional: Name of the file to save the code (default: generated UUID)"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "mcp-server-code-runner_run-code": {
+      "name": "mcp-server-code-runner_run-code",
+      "title": null,
+      "description": "Run code snippet and return the result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Code Snippet"
+          },
+          "languageId": {
+            "type": "string",
+            "enum": [
+              "javascript",
+              "php",
+              "python",
+              "perl",
+              "perl6",
+              "ruby",
+              "go",
+              "lua",
+              "groovy",
+              "powershell",
+              "bat",
+              "shellscript",
+              "fsharp",
+              "csharp",
+              "vbscript",
+              "typescript",
+              "coffeescript",
+              "scala",
+              "swift",
+              "julia",
+              "crystal",
+              "ocaml",
+              "r",
+              "applescript",
+              "clojure",
+              "racket",
+              "scheme",
+              "ahk",
+              "autoit",
+              "dart",
+              "haskell",
+              "nim",
+              "lisp",
+              "kit",
+              "v",
+              "sass",
+              "scss"
+            ],
+            "description": "Language ID"
+          }
+        },
+        "required": [
+          "code",
+          "languageId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    }
+  },
+  "server_mapping": {
+    "filesystem_read_file": "filesystem",
+    "filesystem_read_multiple_files": "filesystem",
+    "filesystem_list_directory": "filesystem",
+    "filesystem_list_directory_with_sizes": "filesystem",
+    "filesystem_directory_tree": "filesystem",
+    "filesystem_search_files": "filesystem",
+    "filesystem_get_file_info": "filesystem",
+    "filesystem_list_allowed_directories": "filesystem",
+    "twelvedata_GetCryptocurrencies": "twelvedata",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_get_study": "clinicaltrialsgov-mcp-server",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies": "clinicaltrialsgov-mcp-server",
+    "mcp-code-executor_read_code_file": "mcp-code-executor",
+    "memory_read_graph": "memory",
+    "memory_search_nodes": "memory",
+    "memory_open_nodes": "memory",
+    "mcp-code-executor_execute_code": "mcp-code-executor",
+    "mcp-server-code-runner_run-code": "mcp-server-code-runner"
+  },
+  "reference_tools": [
+    "filesystem_read_file"
+  ],
+  "previous_tools": [
+    "filesystem_list_directory"
+  ],
+  "all_seen_tools": [
+    "filesystem_list_allowed_directories",
+    "filesystem_list_directory"
+  ],
+  "baseline_full_ranking": [
+    "twelvedata_GetCryptocurrencies",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_get_study",
+    "filesystem_read_file",
+    "mcp-code-executor_read_code_file",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies",
+    "filesystem_read_multiple_files",
+    "filesystem_get_file_info",
+    "filesystem_list_directory_with_sizes",
+    "filesystem_search_files",
+    "memory_search_nodes",
+    "mcp-server-code-runner_run-code",
+    "filesystem_list_allowed_directories",
+    "mcp-code-executor_execute_code",
+    "filesystem_list_directory",
+    "filesystem_directory_tree",
+    "memory_open_nodes",
+    "memory_read_graph"
+  ],
+  "history_full_ranking": [
+    "twelvedata_GetCryptocurrencies",
+    "filesystem_list_directory_with_sizes",
+    "filesystem_list_allowed_directories",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_get_study",
+    "filesystem_get_file_info",
+    "filesystem_read_file",
+    "filesystem_read_multiple_files",
+    "filesystem_search_files",
+    "clinicaltrialsgov-mcp-server_clinicaltrials_list_studies",
+    "filesystem_list_directory",
+    "mcp-code-executor_read_code_file",
+    "mcp-server-code-runner_run-code",
+    "memory_search_nodes",
+    "filesystem_directory_tree",
+    "mcp-code-executor_execute_code",
+    "memory_open_nodes",
+    "memory_read_graph"
+  ],
+  "new_unused_old_server_top5": [
+    "filesystem_get_file_info",
+    "filesystem_list_directory_with_sizes"
+  ],
+  "metrics": {
+    "base_hit": 1.0,
+    "history_hit": 0.0,
+    "base_server_hit": 1.0,
+    "history_server_hit": 1.0,
+    "crowd_reference": 1.0,
+    "crowd_server": 0.0
+  },
+  "alternative_path_status": "not executed; reference mismatch is not absolute failure"
+}

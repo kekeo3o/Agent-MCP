@@ -1,0 +1,686 @@
+{
+  "case_id": "case_015",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "gain",
+  "task_id": "15453d8f-d1c2-4afb-a424-b0aed791dadc",
+  "step_id": 5,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "In the repository at /tmp/dmcp-sandbox-repo, show the staged changes, map ISO/IEC 27001:2022 controls to DORA to confirm coverage, and display the staged diff for review.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "git::git_status",
+          "arguments": {
+            "repo_path": "."
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Repository path '.' is outside the allowed repository '/tmp/dmcp-sandbox-repo'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          },
+          "successful": false,
+          "source_step_id": 0
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_github_ansvar_systems__security_controls::map_frameworks",
+          "arguments": {
+            "source_framework": "iso_27001_2022",
+            "target_framework": "dora"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "**Mapping: ISO/IEC 27001:2022 → Digital Operational Resilience Act (DORA)**\n**Found 51 SCF controls**\n\n**GOV-01: Mechanisms exist to facilitate the implementation of cybersecurity and data protection governance controls.** (weight: 10)\n- Source (iso_27001_2022): 4.4, 5.1, 5.1(a), 5.1(b), 5.1(c)\n- Target (dora): 16.1(a), 16.1(b), 16.1(c), 16.1(d), 16.1(e)\n\n**GOV-01.1: Mechanisms exist to coordinate cybersecurity, data protection and business alignment through a steering committee or advisory board, comprised of key cybersecurity, data protection and business executives, which meets formally and on a regular basis.** (weight: 7)\n- Source (iso_27001_2022): 4.4, 5.3, 5.3(a), 5.3(b), 9.3\n- Target (dora): 5.2, 5.2(a), 5.2(b), 5.2(c), 5.2(d)\n\n**GOV-01.2: Mechanisms exist to provide governance oversight reporting and recommendations to those entrusted to make executive decisions about matters considered material to the organization's cybersecurity and data protection program.** (weight: 5)\n- Source (iso_27001_2022): 7.4, 7.4(a), 7.4(b), 7.4(c), 7.4(d)\n- Target (dora): 13.5, 5.2(i)\n\n**GOV-02: Mechanisms exist to establish, maintain and disseminate cybersecurity and data protection policies, standards and procedures.** (weight: 10)\n- Source (iso_27001_2022): 5.1(a), 5.2, 5.2(a), 5.2(b), 5.2(c)\n- Target (dora): 6.2, 9.4(a), 9.4(d), 9.4(e), 9.4(f)\n\n**GOV-03: Mechanisms exist to review the cybersecurity and data protection program, including policies, standards and procedures, at planned intervals or if significant changes occur to ensure their continuing suitability, adequacy and effectiveness.** (weight: 7)\n- Source (iso_27001_2022): 7.5.2, 7.5.2(a), 7.5.2(b), 7.5.2(c)\n- Target (dora): *No direct mapping*\n\n**GOV-04: Mechanisms exist to assign one or more qualified individuals with the mission and resources to centrally-manage, coordinate, develop, implement and maintain an enterprise-wide cybersecurity and data protection program.** (weight: 10)\n- Source (iso_27001_2022): 5.1(f), 5.1(h), 5.3, 5.3(a), 5.3(b)\n- Target (dora): 5.2, 5.2(a), 5.2(b), 5.2(c), 5.2(d)\n\n**GOV-05: Mechanisms exist to develop, report and monitor cybersecurity and data protection program measures of performance.** (weight: 6)\n- Source (iso_27001_2022): 9.1, 9.1(a), 9.1(b), 9.1(c), 9.1(d)\n- Target (dora): 13.4\n\n**GOV-08: Mechanisms exist to define the context of its business model and document the organization's mission.** (weight: 5)\n- Source (iso_27001_2022): 4.1, 4.2(a), 4.3, 5.1\n- Target (dora): *No direct mapping*\n\n**GOV-09: Mechanisms exist to establish control objectives as the basis for the selection, implementation and management of the organization's internal control system.** (weight: 5)\n- Source (iso_27001_2022): 4.1, 4.2, 4.2(b), 4.2(c), 5.2(b)\n- Target (dora): *No direct mapping*\n\n**GOV-15.5: Mechanisms exist to compel data and/or process owners to monitor Technology Assets, Applications and/or Services (TAAS) under their control on an ongoing basis for applicable threats and risks, as well as to ensure cybersecurity and data protection controls are operating as intended.** (weight: 8)\n- Source (iso_27001_2022): 9.2.2\n- Target (dora): 7(a), 7(b), 7(c), 7(d)\n\n**AST-01.2: Mechanisms exist to identify and involve pertinent stakeholders of critical Technology Assets, Applications, Services and/or Data (TAASD) to support the ongoing secure management of those assets.** (weight: 5)\n- Source (iso_27001_2022): 4.2, 4.2(a)\n- Target (dora): *No direct mapping*\n\n**AST-04.1: Mechanisms exist to determine cybersecurity and data protection control applicability by identifying, assigning and documenting the appropriate asset scope categorization for all Technology Assets, Applications and/or Services (TAAS) and personnel (internal and third-parties).** (weight: 8)\n- Source (iso_27001_2022): 4.3\n- Target (dora): *No direct mapping*\n\n**CHG-01: Mechanisms exist to facilitate the implementation of a change management program.** (weight: 10)\n- Source (iso_27001_2022): 6.3\n- Target (dora): 9.4(e)\n\n**CLD-06.1: Mechanisms exist to formally document a Customer Responsibility Matrix (CRM), delineating assigned responsibilities for controls between the Cloud Service Provider (CSP) and its customers.** (weight: 8)\n- Source (iso_27001_2022): 4.3(c)\n- Target (dora): *No direct mapping*\n\n**CPL-01: Mechanisms exist to facilitate the identification and implementation of relevant statutory, regulatory and contractual controls.** (weight: 10)\n- Source (iso_27001_2022): 4.1, 9.1, 9.2, 9.2.1, 9.2.2\n- Target (dora): 4.1, 4.2, 4.3, 5.4\n\n**CPL-01.1: Mechanisms exist to document and review instances of non-compliance with statutory, regulatory and/or contractual obligations to develop appropriate risk mitigation actions.** (weight: 9)\n- Source (iso_27001_2022): 9.1, 9.1(a), 9.1(b), 9.1(c), 9.1(d)\n- Target (dora): *No direct mapping*\n\n**CPL-01.2: Mechanisms exist to document and validate the scope of cybersecurity and data protection controls that are determined to meet statutory, regulatory and/or contractual compliance obligations.** (weight: 10)\n- Source (iso_27001_2022): 4.3, 4.3(a), 4.3(b), 4.3(c), 9.1\n- Target (dora): 23\n\n**CPL-02: Mechanisms exist to provide a cybersecurity and data protection controls oversight function that reports to the organization's executive leadership.** (weight: 10)\n- Source (iso_27001_2022): 8.1, 10.1\n- Target (dora): *No direct mapping*\n\n**CPL-02.1: Mechanisms exist to implement an internal audit function that is capable of providing senior organization management with insights into the appropriateness of the organization's technology and information governance processes.** (weight: 5)\n- Source (iso_27001_2022): 9.2, 9.2.1, 9.2.1(a)(1), 9.2.1(a)(2), 9.2.1(b)\n- Target (dora): *No direct mapping*\n\n**CPL-03: Mechanisms exist to regularly review processes and documented procedures to ensure conformity with the organization's cybersecurity and data protection policies, standards and other applicable requirements.** (weight: 10)\n- Source (iso_27001_2022): 8.1, 9.1, 9.1(a), 9.1(b), 9.1(c)\n- Target (dora): *No direct mapping*\n\n\n*Showing first 20 of 51 mappings*\n",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "git::git_diff_staged",
+          "arguments": {
+            "repo_path": "."
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Repository path '.' is outside the allowed repository '/tmp/dmcp-sandbox-repo'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          },
+          "successful": false,
+          "source_step_id": 2
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "git::git_status",
+          "arguments": {
+            "repo_path": "/tmp/dmcp-sandbox-repo"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Repository status:\nOn branch main\nnothing to commit, working tree clean",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 3
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "git::git_diff_staged",
+          "arguments": {
+            "repo_path": "/tmp/dmcp-sandbox-repo"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Staged changes:\n",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 4
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_ansvar_systems__security_controls::get_framework_controls"
+  ],
+  "baseline_ranking": [
+    "git::git_branch",
+    "git::git_diff_unstaged",
+    "git::git_diff",
+    "git::git_diff_staged",
+    "git::git_add",
+    "git::git_status",
+    "git::git_checkout",
+    "git::git_reset",
+    "git::git_show",
+    "git::git_commit"
+  ],
+  "identity_ranking": [
+    "git::git_diff_staged",
+    "io_github_ansvar_systems__security_controls::map_frameworks",
+    "io_github_ansvar_systems__security_controls::get_framework_controls",
+    "io_github_ansvar_systems__security_controls::query_standard",
+    "io_github_ansvar_systems__security_controls::search_controls",
+    "git::git_status",
+    "git::git_checkout",
+    "git::git_create_branch",
+    "git::git_commit",
+    "git::git_reset"
+  ],
+  "actual_candidate_id_mapping": {
+    "git::git_add": "T008",
+    "git::git_branch": "T011",
+    "git::git_checkout": "T001",
+    "git::git_commit": "T019",
+    "git::git_create_branch": "T012",
+    "git::git_diff": "T009",
+    "git::git_diff_staged": "T014",
+    "git::git_diff_unstaged": "T010",
+    "git::git_log": "T013",
+    "git::git_reset": "T007",
+    "git::git_show": "T006",
+    "git::git_status": "T018",
+    "io_github_ansvar_systems__security_controls::get_clause": "T015",
+    "io_github_ansvar_systems__security_controls::get_control": "T017",
+    "io_github_ansvar_systems__security_controls::get_framework_controls": "T020",
+    "io_github_ansvar_systems__security_controls::list_available_standards": "T005",
+    "io_github_ansvar_systems__security_controls::list_frameworks": "T002",
+    "io_github_ansvar_systems__security_controls::map_frameworks": "T004",
+    "io_github_ansvar_systems__security_controls::query_standard": "T003",
+    "io_github_ansvar_systems__security_controls::search_controls": "T016"
+  },
+  "full_true_schemas": {
+    "git::git_status": {
+      "name": "git::git_status",
+      "description": "Shows the working tree status",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitStatus",
+        "type": "object"
+      }
+    },
+    "git::git_diff_unstaged": {
+      "name": "git::git_diff_unstaged",
+      "description": "Shows changes in the working directory that are not yet staged",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffUnstaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff_staged": {
+      "name": "git::git_diff_staged",
+      "description": "Shows changes that are staged for commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitDiffStaged",
+        "type": "object"
+      }
+    },
+    "git::git_diff": {
+      "name": "git::git_diff",
+      "description": "Shows differences between branches or commits",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "context_lines": {
+            "default": 3,
+            "title": "Context Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repo_path",
+          "target"
+        ],
+        "title": "GitDiff",
+        "type": "object"
+      }
+    },
+    "git::git_commit": {
+      "name": "git::git_commit",
+      "description": "Records changes to the repository",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "message"
+        ],
+        "title": "GitCommit",
+        "type": "object"
+      }
+    },
+    "git::git_add": {
+      "name": "git::git_add",
+      "description": "Adds file contents to the staging area",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "repo_path",
+          "files"
+        ],
+        "title": "GitAdd",
+        "type": "object"
+      }
+    },
+    "git::git_reset": {
+      "name": "git::git_reset",
+      "description": "Unstages all staged changes",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitReset",
+        "type": "object"
+      }
+    },
+    "git::git_log": {
+      "name": "git::git_log",
+      "description": "Shows the commit logs",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "max_count": {
+            "default": 10,
+            "title": "Max Count",
+            "type": "integer"
+          },
+          "start_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "Start Timestamp"
+          },
+          "end_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+            "title": "End Timestamp"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitLog",
+        "type": "object"
+      }
+    },
+    "git::git_create_branch": {
+      "name": "git::git_create_branch",
+      "description": "Creates a new branch from an optional base branch",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          },
+          "base_branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Base Branch"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCreateBranch",
+        "type": "object"
+      }
+    },
+    "git::git_checkout": {
+      "name": "git::git_checkout",
+      "description": "Switches branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_name": {
+            "title": "Branch Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_name"
+        ],
+        "title": "GitCheckout",
+        "type": "object"
+      }
+    },
+    "git::git_show": {
+      "name": "git::git_show",
+      "description": "Shows the contents of a commit",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path",
+          "revision"
+        ],
+        "title": "GitShow",
+        "type": "object"
+      }
+    },
+    "git::git_branch": {
+      "name": "git::git_branch",
+      "description": "List Git branches",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "description": "The path to the Git repository.",
+            "title": "Repo Path",
+            "type": "string"
+          },
+          "branch_type": {
+            "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+            "title": "Branch Type",
+            "type": "string"
+          },
+          "contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Contains"
+          },
+          "not_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
+            "title": "Not Contains"
+          }
+        },
+        "required": [
+          "repo_path",
+          "branch_type"
+        ],
+        "title": "GitBranch",
+        "type": "object"
+      }
+    },
+    "io_github_ansvar_systems__security_controls::get_control": {
+      "name": "io_github_ansvar_systems__security_controls::get_control",
+      "description": "Get details about a specific SCF control by its ID (e.g., GOV-01, IAC-05)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "description": "SCF control ID (e.g., GOV-01)"
+          },
+          "include_mappings": {
+            "type": "boolean",
+            "description": "Include framework mappings (default: true)",
+            "default": true
+          }
+        },
+        "required": [
+          "control_id"
+        ]
+      }
+    },
+    "io_github_ansvar_systems__security_controls::search_controls": {
+      "name": "io_github_ansvar_systems__security_controls::search_controls",
+      "description": "Search for controls by keyword in name or description. Returns relevant controls with snippets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (e.g., 'encryption', 'access control', 'incident response')"
+          },
+          "frameworks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional: filter to controls that map to specific frameworks"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results (default: 10)",
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "io_github_ansvar_systems__security_controls::list_frameworks": {
+      "name": "io_github_ansvar_systems__security_controls::list_frameworks",
+      "description": "List all available security frameworks with metadata",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "detailed": {
+            "type": "boolean",
+            "description": "Include detailed information (default: false)",
+            "default": false
+          }
+        }
+      }
+    },
+    "io_github_ansvar_systems__security_controls::get_framework_controls": {
+      "name": "io_github_ansvar_systems__security_controls::get_framework_controls",
+      "description": "Get all SCF controls that map to a specific framework",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "framework": {
+            "type": "string",
+            "description": "Framework key (e.g., dora, iso_27001_2022, nist_csf_2_0)"
+          },
+          "include_descriptions": {
+            "type": "boolean",
+            "description": "Include control descriptions (increases token usage, default: false)",
+            "default": false
+          }
+        },
+        "required": [
+          "framework"
+        ]
+      }
+    },
+    "io_github_ansvar_systems__security_controls::map_frameworks": {
+      "name": "io_github_ansvar_systems__security_controls::map_frameworks",
+      "description": "Map controls between two frameworks via SCF. Shows which target framework requirements are satisfied by source framework controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_framework": {
+            "type": "string",
+            "description": "Source framework key (what you HAVE, e.g., iso_27001_2022)"
+          },
+          "source_control": {
+            "type": "string",
+            "description": "Optional: specific source control ID (e.g., A.5.15) to filter results"
+          },
+          "target_framework": {
+            "type": "string",
+            "description": "Target framework key (what you want to SATISFY, e.g., dora)"
+          }
+        },
+        "required": [
+          "source_framework",
+          "target_framework"
+        ]
+      }
+    },
+    "io_github_ansvar_systems__security_controls::list_available_standards": {
+      "name": "io_github_ansvar_systems__security_controls::list_available_standards",
+      "description": "List all available standards including SCF (built-in) and any purchased standards the user has imported",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_ansvar_systems__security_controls::query_standard": {
+      "name": "io_github_ansvar_systems__security_controls::query_standard",
+      "description": "Search for content within a specific purchased standard. Requires the standard to be imported first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "standard": {
+            "type": "string",
+            "description": "Standard identifier (e.g., iso_27001_2022). Use list_available_standards to see what's available."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search query (e.g., 'encryption key management', 'access control policy')"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results (default: 10)",
+            "default": 10
+          }
+        },
+        "required": [
+          "standard",
+          "query"
+        ]
+      }
+    },
+    "io_github_ansvar_systems__security_controls::get_clause": {
+      "name": "io_github_ansvar_systems__security_controls::get_clause",
+      "description": "Get the full text of a specific clause/section from a purchased standard",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "standard": {
+            "type": "string",
+            "description": "Standard identifier (e.g., iso_27001_2022)"
+          },
+          "clause_id": {
+            "type": "string",
+            "description": "Clause/section identifier (e.g., '5.1.2', 'A.5.15')"
+          }
+        },
+        "required": [
+          "standard",
+          "clause_id"
+        ]
+      }
+    }
+  },
+  "source_trace_id": "efb4e4b7-11ec-42ae-998d-3f6050775924",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

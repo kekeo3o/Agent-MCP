@@ -1,0 +1,228 @@
+{
+  "model": "GLM-5.3",
+  "case": "parallel",
+  "passed": true,
+  "error": null,
+  "requests": 2,
+  "seconds": 3.969,
+  "trace": [
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up A and B by making two calls to get_code in one assistant turn. Report both codes."
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.168:9081___decode_addr_10.20.200.173:9900_cc9ce73e1ac34e199cdc616b211105e6",
+        "object": "chat.completion",
+        "created": 1796870369,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "I'll look up both A and B now.",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-8c0b10ce80432028",
+                  "type": "function",
+                  "function": {
+                    "name": "get_code",
+                    "arguments": "{\"id\": \"A\"}"
+                  }
+                },
+                {
+                  "id": "chatcmpl-tool-a0ed3ae9e265116f",
+                  "type": "function",
+                  "function": {
+                    "name": "get_code",
+                    "arguments": "{\"id\": \"B\"}"
+                  }
+                }
+              ],
+              "reasoning": "The user wants me to look up \"A\" and \"B\" using the get_code function. These are independent calls, so I should make both calls in the same function_calls block."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 154829,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 184,
+          "total_tokens": 254,
+          "completion_tokens": 70,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 38
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 2.407
+    },
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up A and B by making two calls to get_code in one assistant turn. Report both codes."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up both A and B now.",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-8c0b10ce80432028",
+                "type": "function",
+                "function": {
+                  "name": "get_code",
+                  "arguments": "{\"id\": \"A\"}"
+                }
+              },
+              {
+                "id": "chatcmpl-tool-a0ed3ae9e265116f",
+                "type": "function",
+                "function": {
+                  "name": "get_code",
+                  "arguments": "{\"id\": \"B\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-8c0b10ce80432028",
+            "content": "{\"code\": \"d4d892b5\"}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-a0ed3ae9e265116f",
+            "content": "{\"code\": \"ac131417\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "parallel_tool_calls": true
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.144:9081___decode_addr_10.20.200.149:9901_b11b23f9b4d647a7bf3f60cf879e1fb3",
+        "object": "chat.completion",
+        "created": 1796870314,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **A**: `d4d892b5`\n- **B**: `ac131417`",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "Both calls returned. Report both codes."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 154827,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 243,
+          "total_tokens": 281,
+          "completion_tokens": 38,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 1.562
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "model": "DeepSeek-V4-Pro",
+  "prompt_version": "pcl-parcel-v1",
+  "chat_ok": true,
+  "native_tool_call_ok": true,
+  "round_trip_ok": true,
+  "stages": {
+    "chat": {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 2 + 3? Reply with just the number."
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.91:9900_fe94ba85278f4443a4b031fbd621dc6d",
+        "object": "chat.completion",
+        "created": 1796863969,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "We are asked: \"What is 2 + 3? Reply with just the number.\" So we should reply with \"5\". But the instruction says: \"Reply with just the number.\" So the answer should be exactly \"5\". No extra text."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 97,
+          "total_tokens": 152,
+          "completion_tokens": 55,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 52
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 97,
+        "total_tokens": 152,
+        "completion_tokens": 55,
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 52
+        }
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 2425.2
+    },
+    "tool_call": {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_e573fe16a1c441ac8807edaa703da09e",
+        "object": "chat.completion",
+        "created": 1796863995,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-b254100b3addb236",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup_parcel",
+                    "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                  }
+                }
+              ],
+              "reasoning": "The user is asking me to call lookup_parcel for parcel PCL-1042. Let me do that."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 400,
+          "total_tokens": 478,
+          "completion_tokens": 78,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 400,
+        "total_tokens": 478,
+        "completion_tokens": 78,
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "finish_reason": "tool_calls",
+      "error": null,
+      "ok": true,
+      "latency_ms": 3294.5
+    },
+    "tool_result": {
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b254100b3addb236",
+                "type": "function",
+                "function": {
+                  "name": "lookup_parcel",
+                  "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-b254100b3addb236",
+            "content": "{\"parcel_id\": \"PCL-1042\", \"status\": \"ready\", \"pickup_code\": \"151EC935\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.92:9900_31d0d5efab1349e9aa0e9bd907d4eb15",
+        "object": "chat.completion",
+        "created": 1796863998,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "151EC935",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "The parcel status is \"ready\", so according to the instructions, I should reply with its pickup code."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 493,
+          "total_tokens": 519,
+          "completion_tokens": 26,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 493,
+        "total_tokens": 519,
+        "completion_tokens": 26,
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 1479.8
+    }
+  }
+}

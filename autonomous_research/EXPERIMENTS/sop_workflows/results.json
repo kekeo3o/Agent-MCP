@@ -1,0 +1,83 @@
+{
+  "mode": "offline static source and table audit, no model calls",
+  "source_repo": "https://github.com/amazon-science/SOP-Bench",
+  "revision": "f6d43858b94cf439854038101bce0eecd3e16eae",
+  "source_sha256": {
+    "order_fulfillment/sop.txt": "8f050a5626f9fdcfa24397f68ff421c31eb7355b0b6d3a0aff0c71211a3a3d19",
+    "order_fulfillment/tools.py": "7d78dae50d15ec51b44b8bdfaa0b7cf823848fda8a1a87a4c828ec750367be45",
+    "order_fulfillment/test_set_with_outputs.csv": "57ddf5fe11c79457b2bc85cc4aee9814ac3d9e3251bebc28b72542a801962462",
+    "customer_service/sop.txt": "cadf1ea145a27efc4a48ad39a9c16ba833d5cd58bbda0c6a426754ea2be420f4"
+  },
+  "order": {
+    "orders": 30,
+    "distinct_customers": 10,
+    "label_counts": {
+      "backorder": 7,
+      "fulfill_delayed": 3,
+      "fulfill_immediately": 14,
+      "manual_review": 4,
+      "reject": 2
+    },
+    "blocked_customer_orders": [
+      "ORD005",
+      "ORD019"
+    ],
+    "distinct_blocked_customers_in_orders": 1,
+    "gold_reject_orders": [
+      "ORD005",
+      "ORD019"
+    ],
+    "required_calls": [
+      "check_inventory",
+      "validate_customer",
+      "calculate_shipping",
+      "make_fulfillment_decision"
+    ],
+    "sop_final_output_tags": [
+      "final_decision"
+    ],
+    "blocked_decision_fields": [
+      "action_required",
+      "decision",
+      "reason"
+    ],
+    "blocked_return_decision": "reject",
+    "decision_branch_predicate_variables": [
+      "customer_status",
+      "inventory_status",
+      "order_priority"
+    ],
+    "shipping_cost_value_read_lines_in_decision": [
+      243,
+      285,
+      292
+    ],
+    "full_result_includes_shipping_cost_for": [
+      "fulfill_delayed",
+      "fulfill_immediately"
+    ]
+  },
+  "customer_service": {
+    "outage_permits_stopping_diagnostics_at_lines": [
+      37
+    ],
+    "separate_summary_fields": [
+      "is_account_id_valid",
+      "is_authenticated",
+      "ticket_id",
+      "account_status",
+      "account_suspension_status",
+      "eligible_for_support",
+      "outage_detected",
+      "diagnostic_needed",
+      "latency_issue",
+      "stability_issue",
+      "bandwidth_issue",
+      "metrics_improved_post_troubleshooting",
+      "escalation_required",
+      "escalation_ticket_id",
+      "resolution_summary",
+      "final_resolution_status"
+    ]
+  }
+}

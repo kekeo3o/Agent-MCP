@@ -1,0 +1,1007 @@
+{
+  "case_id": "case_007",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "qwen3_8b",
+  "event": "harm",
+  "task_id": "7e9cff1e-4b59-44fd-a014-f4d8cf95aad7",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 0,
+  "user_query": "Find available datasets related to superannuation from the APRA and ATO curated dataset catalogs, and summarize which datasets are available.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__apra_mcp::search_datasets",
+          "arguments": {
+            "query": "superannuation",
+            "limit": 10
+          },
+          "observation": {
+            "meta": {
+              "fastmcp": {
+                "wrap_result": true
+              }
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"QUARTERLY_SUPER_PERFORMANCE\",\"name\":\"Quarterly Superannuation Performance — industry assets by fund type (2004–latest)\",\"description\":\"Aggregate total assets (AUD billions) for APRA-regulated superannuation\\nentities by fund type, covering December 2004 to the latest quarter.\\nEach record is one (fund_type, quarter) pair with a single total-assets\\nmeasure.\\n\\nFund types: Corporate, Industry, Public sector, Retail, Small APRA funds,\\nand the aggregate \\\"Entities with more than six members\\\". Source is the\\nKeyStats sheet of the Quarterly Superannuation Statistics publication.\\n\\nFor individual fund-level data (member counts, benefits, demographics),\\nuse SUPER_FUND_LEVEL instead.\\nSource: APRA Quarterly Superannuation Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":100.0},{\"id\":\"SUPER_FUND_LEVEL\",\"name\":\"Superannuation Fund-Level Statistics (quarterly, fund by fund)\",\"description\":\"Per-fund member counts, benefits, and demographics for every APRA-regulated\\nsuperannuation fund with more than six members. Each row is one fund at the\\nlatest reporting quarter — member counts (active + inactive), benefits,\\nmedian balance, median member age, and licensee structure metadata.\\n\\nThis file is a SNAPSHOT of the latest quarter only. Inaugural release was\\nJune 2024; historical depth would need to be built by accumulating snapshots.\\nSource: APRA Quarterly Superannuation Fund-Level Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":100.0},{\"id\":\"MYSUPER_PRODUCTS\",\"name\":\"MySuper Products — Annual Financial Performance (2014→latest)\",\"description\":\"Per-product annual financial performance for every MySuper offering —\\nthe regulated default super products that all Australians without an\\nexplicit choice are placed into. ~80-100 distinct MySuper products\\nper year, ~11 years of history (June 2014 → June 2025). Each row is\\none (product × annual snapshot) pair with ~30 financial measures in\\nAUD '000s: total net assets, contributions (employer / member /\\nspouse / govt co-contribution), benefit flows, insurance flows,\\ninvestment income, fees, expenses, and net earnings after tax.\\n\\nCustomer workflow extension (super persona): \\\"compare default-product\\nreturns vs fees across competitors\\\", \\\"which MySuper products have the\\nlowest expense ratio?\\\", \\\"how did AustralianSuper's MySuper default\\nperform vs Aware Super's over 5 years?\\\". Currently impossible from\\nSUPER_FUND_LEVEL (which is fund-level only and inaugural Jun 2024).\\n\\n**Joins on Fund ABN to SUPER_FUND_LEVEL** — the same ABN appears in\\nboth datasets, so customers can pull fund-level demographics and\\nper-product default performance for the same fund.\\n\\nCustomer audience: super fund strategy/competitive intelligence,\\nemployer plan sponsors comparing default options, financial advisers\\nbenchmarking client outcomes, super research firms (Chant West,\\nSuperRatings), regulatory specialists, AFR / News Corp journalists.\\n\\nSource: APRA Annual MySuper Statistics back-series (June 2014 to\\nJune 2025).\\n\",\"update_frequency\":\"annual\",\"is_curated\":true,\"relevance\":43.5},{\"id\":\"MONTHLY_BANKING_STATS\",\"name\":\"Monthly ADI Statistics — selected balance-sheet assets by institution\",\"description\":\"Monthly snapshot of selected on-balance-sheet assets for every individual\\nAuthorised Deposit-taking Institution (ADI) on Australian books. Each record\\nis one (institution, month) pair across seven asset categories.\\n\\nAsset categories (AUD millions): cash and deposits, trading securities,\\ninvestment securities, net acceptances of customers, total residents loans\\nand finance leases, total residents assets, and total securitised assets\\non balance sheet.\\n\\nThis is a POINT-IN-TIME snapshot — the current-quarter file always shows\\nonly the most recent reporting month. For historical monthly series use\\nAPRA's back-series publication (covered by the same discovery landing page).\\nPublished approximately 6 weeks after month end.\\nSource: APRA Monthly Authorised Deposit-taking Institution Statistics — Table 1.\\n\",\"update_frequency\":\"monthly\",\"is_curated\":true,\"relevance\":39.8},{\"id\":\"INSURANCE_HEALTH\",\"name\":\"Private Health Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly private health insurance performance database\\ncovering every reporting period from September 2023 onward. ~25,000 rows\\nper release with health-insurer financial position, financial performance,\\ncapital adequacy, reinsurance, and operating-expense data.\\n\\nUse this for: health-sector analyst questions about Medibank / Bupa /\\nHCF / NIB / HBF and the other ~30 registered private health insurers;\\nindustry-aggregate questions about PHI net underwriting result, claims\\nratios, capital strength; regulatory analysts tracking the AASB 17\\ntransition for health insurers. Reported on the post-AASB-17 basis\\neffective 1 July 2023; values are NOT directly comparable to pre-2023\\ndata reported on the prior accounting framework.\\n\\nSource: APRA Quarterly Private Health Insurance Performance Statistics.\\nNote: APRA also publishes separate quarterly PHI publications\\n(Membership and Benefits, Coverage, Medical Gap, Membership Trends,\\nBenefit Trends) which are NOT in this dataset — this curation\\nfocuses on the financial performance database.\\n\\nCommon data_item acronyms (APRA-specific PHI jargon):\\n- HIB = Health Insurance Business (the core PHI book — e.g.\\n  \\\"HIB premium revenue\\\" is the industry's total quarterly premiums)\\n- HRB = Health-Related Business (ancillary travel, life, etc. that\\n  PHI insurers sometimes write)\\n- HRIB = Health-Related Insurance Business\\nExamples of high-value data_items: \\\"HIB premium revenue\\\",\\n\\\"HIB insurance claims\\\", \\\"Hospital treatment premium revenue\\\",\\n\\\"General treatment premium revenue\\\", \\\"Net profit/(loss) for the\\nperiod\\\", \\\"Capital Base\\\", \\\"Prescribed Capital Amount\\\".\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":39.6},{\"id\":\"ADI_PROPERTY_EXPOSURES\",\"name\":\"ADI Commercial Property Exposures Statistics (semi-annual, all ADIs)\",\"description\":\"Quarterly data on Australian ADIs' commercial property exposure limits and\\nactual exposures by property type. Covers March 2004 to the latest quarter\\n(historical data was semi-annual; current publications are quarterly).\\n\\nIncludes exposure limits, actual exposures, impaired exposures and specific\\nprovisions for: Office, Retail, Industrial, Land development/subdivisions,\\nOther residential, Tourism and leisure, and Other. Also includes aggregate\\ntotals and ratios (impaired/total, provisions/total).\\n\\nAll ADIs consolidated group (excludes 'other ADIs'). Amounts in AUD millions.\\nSource: APRA Quarterly ADI Statistics — \\\"Quarterly authorised deposit-taking\\ninstitution property exposures statistics\\\" — Tab 1a sheet.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":39.5},{\"id\":\"LIFE_INSURANCE_HISTORICAL\",\"name\":\"Life Insurance Performance Statistics — historical (pre-AASB17, June 2008 to June 2023)\",\"description\":\"Long-format historical life insurance database covering 15 years of quarterly\\ndata, June 2008 to June 2023. Reported on the pre-AASB-17 framework (now\\nsuperseded). ~66,900 rows. Use for long-run historical analysis; current data\\nis in LIFE_INSURANCE. Values cannot be directly spliced across the Q3-2023\\nbreak — APRA explicitly warns against direct comparison.\\nSource: APRA Quarterly Life Insurance Performance Statistics — historical\\ndata XLSX.\\n\",\"update_frequency\":\"archived (no further updates)\",\"is_curated\":true,\"relevance\":39.4},{\"id\":\"INSURANCE_GENERAL_HISTORICAL\",\"name\":\"General Insurance Performance Statistics — historical (pre-AASB17, Dec 2002 to June 2023)\",\"description\":\"Long-format historical general insurance database covering ~21 years of\\nquarterly data, December 2002 to June 2023. Reported on the pre-AASB-17\\nframework (now superseded). ~141,800 rows — heavy file (~7 MB). Use this for\\nlong-run historical analysis; for current data use INSURANCE_GENERAL. Note\\nthat values cannot be directly spliced across the Q3-2023 break.\\nSource: APRA Quarterly General Insurance Performance Statistics — historical\\ndata XLSX.\\n\",\"update_frequency\":\"archived (no further updates)\",\"is_curated\":true,\"relevance\":39.0},{\"id\":\"INSURANCE_GENERAL\",\"name\":\"General Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly general insurance performance database. ~24,000 rows\\nspanning every reporting period from September 2023 onward, every data item\\n(premium, claims, capital, financial result), and every industry segment\\n(Total direct insurers, Total industry, Personal lines insurers, Commercial\\nlines insurers, etc.). Reported on the post-AASB-17 / new capital framework\\nbasis effective 1 July 2023; values are NOT directly comparable to data\\nreported on the prior basis — use INSURANCE_GENERAL_HISTORICAL for pre-2023.\\nSource: APRA Quarterly General Insurance Performance Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":38.6},{\"id\":\"LIFE_INSURANCE\",\"name\":\"Life Insurance Performance Statistics (quarterly, post-AASB17)\",\"description\":\"Long-format quarterly life insurance performance database. ~10,600 rows from\\nSeptember 2023 onward, every data item (premium, claims, capital adequacy\\nsupplementary data), reporting structure (Entity total, Total statutory\\nfunds, etc.), and product group (Group lump sum risk, Individual disability\\nincome, Annuity, etc.). Reported on the post-AASB-17 / new capital framework\\nbasis effective 1 July 2023; pre-2023 data is in LIFE_INSURANCE_HISTORICAL\\nand cannot be directly spliced.\\nSource: APRA Quarterly Life Insurance Performance Statistics.\\n\",\"update_frequency\":\"quarterly\",\"is_curated\":true,\"relevance\":34.6}]",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "id": "QUARTERLY_SUPER_PERFORMANCE",
+                  "name": "Quarterly Superannuation Performance — industry assets by fund type (2004–latest)",
+                  "description": "Aggregate total assets (AUD billions) for APRA-regulated superannuation\nentities by fund type, covering December 2004 to the latest quarter.\nEach record is one (fund_type, quarter) pair with a single total-assets\nmeasure.\n\nFund types: Corporate, Industry, Public sector, Retail, Small APRA funds,\nand the aggregate \"Entities with more than six members\". Source is the\nKeyStats sheet of the Quarterly Superannuation Statistics publication.\n\nFor individual fund-level data (member counts, benefits, demographics),\nuse SUPER_FUND_LEVEL instead.\nSource: APRA Quarterly Superannuation Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 100.0
+                },
+                {
+                  "id": "SUPER_FUND_LEVEL",
+                  "name": "Superannuation Fund-Level Statistics (quarterly, fund by fund)",
+                  "description": "Per-fund member counts, benefits, and demographics for every APRA-regulated\nsuperannuation fund with more than six members. Each row is one fund at the\nlatest reporting quarter — member counts (active + inactive), benefits,\nmedian balance, median member age, and licensee structure metadata.\n\nThis file is a SNAPSHOT of the latest quarter only. Inaugural release was\nJune 2024; historical depth would need to be built by accumulating snapshots.\nSource: APRA Quarterly Superannuation Fund-Level Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 100.0
+                },
+                {
+                  "id": "MYSUPER_PRODUCTS",
+                  "name": "MySuper Products — Annual Financial Performance (2014→latest)",
+                  "description": "Per-product annual financial performance for every MySuper offering —\nthe regulated default super products that all Australians without an\nexplicit choice are placed into. ~80-100 distinct MySuper products\nper year, ~11 years of history (June 2014 → June 2025). Each row is\none (product × annual snapshot) pair with ~30 financial measures in\nAUD '000s: total net assets, contributions (employer / member /\nspouse / govt co-contribution), benefit flows, insurance flows,\ninvestment income, fees, expenses, and net earnings after tax.\n\nCustomer workflow extension (super persona): \"compare default-product\nreturns vs fees across competitors\", \"which MySuper products have the\nlowest expense ratio?\", \"how did AustralianSuper's MySuper default\nperform vs Aware Super's over 5 years?\". Currently impossible from\nSUPER_FUND_LEVEL (which is fund-level only and inaugural Jun 2024).\n\n**Joins on Fund ABN to SUPER_FUND_LEVEL** — the same ABN appears in\nboth datasets, so customers can pull fund-level demographics and\nper-product default performance for the same fund.\n\nCustomer audience: super fund strategy/competitive intelligence,\nemployer plan sponsors comparing default options, financial advisers\nbenchmarking client outcomes, super research firms (Chant West,\nSuperRatings), regulatory specialists, AFR / News Corp journalists.\n\nSource: APRA Annual MySuper Statistics back-series (June 2014 to\nJune 2025).\n",
+                  "update_frequency": "annual",
+                  "is_curated": true,
+                  "relevance": 43.5
+                },
+                {
+                  "id": "MONTHLY_BANKING_STATS",
+                  "name": "Monthly ADI Statistics — selected balance-sheet assets by institution",
+                  "description": "Monthly snapshot of selected on-balance-sheet assets for every individual\nAuthorised Deposit-taking Institution (ADI) on Australian books. Each record\nis one (institution, month) pair across seven asset categories.\n\nAsset categories (AUD millions): cash and deposits, trading securities,\ninvestment securities, net acceptances of customers, total residents loans\nand finance leases, total residents assets, and total securitised assets\non balance sheet.\n\nThis is a POINT-IN-TIME snapshot — the current-quarter file always shows\nonly the most recent reporting month. For historical monthly series use\nAPRA's back-series publication (covered by the same discovery landing page).\nPublished approximately 6 weeks after month end.\nSource: APRA Monthly Authorised Deposit-taking Institution Statistics — Table 1.\n",
+                  "update_frequency": "monthly",
+                  "is_curated": true,
+                  "relevance": 39.8
+                },
+                {
+                  "id": "INSURANCE_HEALTH",
+                  "name": "Private Health Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly private health insurance performance database\ncovering every reporting period from September 2023 onward. ~25,000 rows\nper release with health-insurer financial position, financial performance,\ncapital adequacy, reinsurance, and operating-expense data.\n\nUse this for: health-sector analyst questions about Medibank / Bupa /\nHCF / NIB / HBF and the other ~30 registered private health insurers;\nindustry-aggregate questions about PHI net underwriting result, claims\nratios, capital strength; regulatory analysts tracking the AASB 17\ntransition for health insurers. Reported on the post-AASB-17 basis\neffective 1 July 2023; values are NOT directly comparable to pre-2023\ndata reported on the prior accounting framework.\n\nSource: APRA Quarterly Private Health Insurance Performance Statistics.\nNote: APRA also publishes separate quarterly PHI publications\n(Membership and Benefits, Coverage, Medical Gap, Membership Trends,\nBenefit Trends) which are NOT in this dataset — this curation\nfocuses on the financial performance database.\n\nCommon data_item acronyms (APRA-specific PHI jargon):\n- HIB = Health Insurance Business (the core PHI book — e.g.\n  \"HIB premium revenue\" is the industry's total quarterly premiums)\n- HRB = Health-Related Business (ancillary travel, life, etc. that\n  PHI insurers sometimes write)\n- HRIB = Health-Related Insurance Business\nExamples of high-value data_items: \"HIB premium revenue\",\n\"HIB insurance claims\", \"Hospital treatment premium revenue\",\n\"General treatment premium revenue\", \"Net profit/(loss) for the\nperiod\", \"Capital Base\", \"Prescribed Capital Amount\".\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 39.6
+                },
+                {
+                  "id": "ADI_PROPERTY_EXPOSURES",
+                  "name": "ADI Commercial Property Exposures Statistics (semi-annual, all ADIs)",
+                  "description": "Quarterly data on Australian ADIs' commercial property exposure limits and\nactual exposures by property type. Covers March 2004 to the latest quarter\n(historical data was semi-annual; current publications are quarterly).\n\nIncludes exposure limits, actual exposures, impaired exposures and specific\nprovisions for: Office, Retail, Industrial, Land development/subdivisions,\nOther residential, Tourism and leisure, and Other. Also includes aggregate\ntotals and ratios (impaired/total, provisions/total).\n\nAll ADIs consolidated group (excludes 'other ADIs'). Amounts in AUD millions.\nSource: APRA Quarterly ADI Statistics — \"Quarterly authorised deposit-taking\ninstitution property exposures statistics\" — Tab 1a sheet.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 39.5
+                },
+                {
+                  "id": "LIFE_INSURANCE_HISTORICAL",
+                  "name": "Life Insurance Performance Statistics — historical (pre-AASB17, June 2008 to June 2023)",
+                  "description": "Long-format historical life insurance database covering 15 years of quarterly\ndata, June 2008 to June 2023. Reported on the pre-AASB-17 framework (now\nsuperseded). ~66,900 rows. Use for long-run historical analysis; current data\nis in LIFE_INSURANCE. Values cannot be directly spliced across the Q3-2023\nbreak — APRA explicitly warns against direct comparison.\nSource: APRA Quarterly Life Insurance Performance Statistics — historical\ndata XLSX.\n",
+                  "update_frequency": "archived (no further updates)",
+                  "is_curated": true,
+                  "relevance": 39.4
+                },
+                {
+                  "id": "INSURANCE_GENERAL_HISTORICAL",
+                  "name": "General Insurance Performance Statistics — historical (pre-AASB17, Dec 2002 to June 2023)",
+                  "description": "Long-format historical general insurance database covering ~21 years of\nquarterly data, December 2002 to June 2023. Reported on the pre-AASB-17\nframework (now superseded). ~141,800 rows — heavy file (~7 MB). Use this for\nlong-run historical analysis; for current data use INSURANCE_GENERAL. Note\nthat values cannot be directly spliced across the Q3-2023 break.\nSource: APRA Quarterly General Insurance Performance Statistics — historical\ndata XLSX.\n",
+                  "update_frequency": "archived (no further updates)",
+                  "is_curated": true,
+                  "relevance": 39.0
+                },
+                {
+                  "id": "INSURANCE_GENERAL",
+                  "name": "General Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly general insurance performance database. ~24,000 rows\nspanning every reporting period from September 2023 onward, every data item\n(premium, claims, capital, financial result), and every industry segment\n(Total direct insurers, Total industry, Personal lines insurers, Commercial\nlines insurers, etc.). Reported on the post-AASB-17 / new capital framework\nbasis effective 1 July 2023; values are NOT directly comparable to data\nreported on the prior basis — use INSURANCE_GENERAL_HISTORICAL for pre-2023.\nSource: APRA Quarterly General Insurance Performance Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 38.6
+                },
+                {
+                  "id": "LIFE_INSURANCE",
+                  "name": "Life Insurance Performance Statistics (quarterly, post-AASB17)",
+                  "description": "Long-format quarterly life insurance performance database. ~10,600 rows from\nSeptember 2023 onward, every data item (premium, claims, capital adequacy\nsupplementary data), reporting structure (Entity total, Total statutory\nfunds, etc.), and product group (Group lump sum risk, Individual disability\nincome, Annuity, etc.). Reported on the post-AASB-17 / new capital framework\nbasis effective 1 July 2023; pre-2023 data is in LIFE_INSURANCE_HISTORICAL\nand cannot be directly spliced.\nSource: APRA Quarterly Life Insurance Performance Statistics.\n",
+                  "update_frequency": "quarterly",
+                  "is_curated": true,
+                  "relevance": 34.6
+                }
+              ]
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_ausdata__ato_mcp::search_datasets"
+  ],
+  "baseline_ranking": [
+    "io_ausdata__apra_mcp::search_datasets",
+    "io_ausdata__ato_mcp::search_datasets",
+    "io_ausdata__apra_mcp::list_curated",
+    "io_ausdata__apra_mcp::describe_dataset",
+    "io_ausdata__ato_mcp::describe_dataset",
+    "io_ausdata__ato_mcp::list_curated",
+    "io_ausdata__ato_mcp::get_data",
+    "io_ausdata__apra_mcp::get_data",
+    "io_ausdata__ato_mcp::top_n",
+    "io_ausdata__apra_mcp::top_n"
+  ],
+  "identity_ranking": [
+    "io_ausdata__apra_mcp::get_data",
+    "io_ausdata__apra_mcp::search_datasets",
+    "io_ausdata__apra_mcp::describe_dataset",
+    "io_ausdata__ato_mcp::stats",
+    "io_ausdata__ato_mcp::list_curated",
+    "io_ausdata__apra_mcp::latest",
+    "io_ausdata__ato_mcp::top_n",
+    "io_ausdata__ato_mcp::get_data",
+    "io_ausdata__apra_mcp::top_n",
+    "io_ausdata__ato_mcp::latest"
+  ],
+  "actual_candidate_id_mapping": {
+    "io_ausdata__apra_mcp::describe_dataset": "T010",
+    "io_ausdata__apra_mcp::get_data": "T012",
+    "io_ausdata__apra_mcp::latest": "T007",
+    "io_ausdata__apra_mcp::list_curated": "T001",
+    "io_ausdata__apra_mcp::search_datasets": "T011",
+    "io_ausdata__apra_mcp::top_n": "T004",
+    "io_ausdata__ato_mcp::describe_dataset": "T013",
+    "io_ausdata__ato_mcp::get_data": "T005",
+    "io_ausdata__ato_mcp::latest": "T003",
+    "io_ausdata__ato_mcp::list_curated": "T008",
+    "io_ausdata__ato_mcp::search_datasets": "T002",
+    "io_ausdata__ato_mcp::stats": "T009",
+    "io_ausdata__ato_mcp::top_n": "T006"
+  },
+  "full_true_schemas": {
+    "io_ausdata__apra_mcp::search_datasets": {
+      "name": "io_ausdata__apra_mcp::search_datasets",
+      "description": "Fuzzy-search the curated APRA dataset catalog.\n\nAll datasets ship hand-curated in v0.1: per-bank capital ratios, per-bank\nrisk-weighted assets, fund-by-fund superannuation, and post-AASB17\nlife + general insurance (with separate historical archives for the\npre-Q3-2023 reporting framework).\n\nExamples:\n    # Find the dataset for bank capital ratios\n    results = await search_datasets(\"bank capital cet1\")\n    # → [{id: 'ADI_KEY_STATS', name: 'ADI Key Statistics — entity-level...', ...}]\n\n    # Discover what's available on insurance\n    results = await search_datasets(\"insurance premium\")\n\nReturns:\n    List of DatasetSummary (id, name, description, update_frequency,\n    is_curated), ranked by relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against dataset IDs, names, descriptions, and curated search keywords. Case-insensitive.",
+            "examples": [
+              "banks capital",
+              "superannuation funds",
+              "life insurance",
+              "general insurance gwp",
+              "cet1 ratio",
+              "risk-weighted assets"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance.",
+            "examples": [
+              5,
+              10
+            ],
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::describe_dataset": {
+      "name": "io_ausdata__apra_mcp::describe_dataset",
+      "description": "Describe a dataset's filterable dimensions, returnable measures, units, source, and (for insurance) framework break info.\n\nUse this before calling get_data on a new dataset — it tells you the\nvalid filter keys ('institution', 'sector', 'data_item'), the valid\nenumerated filter values ('cba', 'major_banks'), the measure aliases\n('cet1_ratio', 'total_capital'), and the canonical source URL.\n\nFor insurance datasets, the response includes a `framework` block\ndocumenting the Q3-2023 AASB-17 break.\n\nReturns:\n    DatasetDetail with id, name, description, period_coverage, list of\n    dimensions, list of measures, source_url, download_url, and optional\n    framework info.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search endpoint or search tool to discover, or the list-curated endpoint/tool to enumerate. Case-insensitive.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "ADI_RISK_WEIGHTED_ASSETS",
+              "SUPER_FUND_LEVEL",
+              "INSURANCE_GENERAL",
+              "LIFE_INSURANCE",
+              "INSURANCE_GENERAL_HISTORICAL"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::get_data": {
+      "name": "io_ausdata__apra_mcp::get_data",
+      "description": "Query a curated APRA dataset and return observations.\n\nExamples:\n    # CBA's CET1 ratio over time\n    resp = await get_data(\n        \"ADI_KEY_STATS\",\n        filters={\"institution\": \"cba\"},\n        measures=\"cet1_ratio\",\n    )\n\n    # Major banks' total capital, last 5 quarters\n    resp = await get_data(\n        \"ADI_KEY_STATS\",\n        filters={\"sector\": \"major_banks\"},\n        measures=\"total_capital\",\n        start_period=\"2024-01-01\",\n    )\n\n    # Total industry gross written premium (general insurance)\n    resp = await get_data(\n        \"INSURANCE_GENERAL\",\n        filters={\"data_item\": \"Gross written premium\",\n                 \"industry_segment\": \"total_industry\"},\n    )\n\n    # AustralianSuper member account counts\n    resp = await get_data(\n        \"SUPER_FUND_LEVEL\",\n        filters={\"fund_name\": \"australian_super\"},\n        measures=[\"total_member_accounts\", \"total_members_benefits\"],\n    )\n\nReturns:\n    DataResponse with records (or csv), unit, period bounds, row_count,\n    source URL, the actual download_url used, optional framework info\n    (insurance only), and CC-BY 3.0 AU attribution.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search or list-curated endpoint/tool to discover.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "LIFE_INSURANCE"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. Keys are plain-English aliases from the dataset's describe_dataset response. Values are matched against the source data; pass a list to OR across values. Permissive dimensions (e.g. institution, fund_name, data_item) accept any string — including substring search via trailing '*' (e.g. {'institution': 'macquarie*'}).",
+            "examples": [
+              {
+                "institution": "cba"
+              },
+              {
+                "sector": "major_banks"
+              },
+              {
+                "institution": [
+                  "cba",
+                  "westpac",
+                  "nab",
+                  "anz"
+                ]
+              },
+              {
+                "fund_name": "australian_super"
+              },
+              {
+                "data_item": "Gross written premium",
+                "industry_segment": "total_industry"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which measure(s) to return. Plain-English keys from describe_dataset. Omit to return all measures. For long-format datasets (insurance), the single measure is 'value' and the semantic metric lives in the 'data_item' dimension filter.",
+            "examples": [
+              "cet1_ratio",
+              [
+                "cet1_ratio",
+                "tier1_ratio",
+                "total_capital_ratio"
+              ],
+              "total_member_accounts",
+              "value"
+            ]
+          },
+          "start_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start period. Format: 'YYYY-MM-DD' (e.g. '2024-01-01'), 'YYYY-Qx' (e.g. '2024-Q1'), or 'YYYY'. Matched against the dataset's period_column (quarter-end date). Bare int years like 2024 are coerced to '2024' automatically.",
+            "examples": [
+              "2024-01-01",
+              "2024-Q1",
+              "2024",
+              2024
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end period. Same format as start_period.",
+            "examples": [
+              "2025-12-31",
+              "2025-Q4",
+              2025
+            ]
+          },
+          "format": {
+            "default": "records",
+            "description": "Response shape. 'records' (default): flat list of observations. 'series': grouped by measure. 'csv': pandas CSV string in `csv` field.",
+            "enum": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "examples": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::latest": {
+      "name": "io_ausdata__apra_mcp::latest",
+      "description": "Return the most recent observation per measure for a dataset.\n\nTrims to the single latest period per measure across the filtered slice\n— useful for \"what's CBA's current CET1?\" style questions without having\nto think about start_period. Wide-layout entity-level datasets\n(INSURANCE_GENERAL etc.) are capped at `limit` rows.\n\nExamples:\n    # Latest CBA capital ratios\n    resp = await latest(\"ADI_KEY_STATS\", filters={\"institution\": \"cba\"})",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "LIFE_INSURANCE"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same filter shape as get_data. Useful for narrowing to one entity.",
+            "examples": [
+              {
+                "institution": "cba"
+              },
+              {
+                "fund_name": "australian_super"
+              },
+              {
+                "data_item": "Gross written premium",
+                "industry_segment": "total_industry"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same as get_data.",
+            "examples": [
+              "cet1_ratio",
+              "total_member_accounts",
+              "value"
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return. Wide-layout entity-level datasets (INSURANCE_GENERAL ~2,000 rows per quarter) can blow an agent's context window without a cap. Pass filters to narrow to one entity; raise `limit` only if you genuinely need a bulk dump. Truncated responses set DataResponse.truncated_at to the original row count.",
+            "examples": [
+              50,
+              100,
+              500
+            ],
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::top_n": {
+      "name": "io_ausdata__apra_mcp::top_n",
+      "description": "Return the N rows with the largest (or smallest) value of a measure.\n\nThe single most common agent workflow: \"show me the top 10 X by Y\". top_n\ndoes the rank server-side and returns only the requested rows.\n\nExamples:\n    # Biggest 10 banks by total capital, latest quarter\n    top_n(\"ADI_KEY_STATS\", \"total_capital\", n=10,\n          filters={\"period\": \"2025-12-31\"})\n\n    # Most members per super fund (latest)\n    top_n(\"SUPER_FUND_LEVEL\", \"total_member_accounts\", n=10,\n          filters={\"period\": \"2025-12-31\"})\n\n    # 5 lowest CET1 ratios in the latest quarter\n    top_n(\"ADI_KEY_STATS\", \"cet1_ratio\", n=5, direction=\"bottom\",\n          filters={\"period\": \"2025-12-31\"})\n\nReturns:\n    DataResponse with at most `n` records, sorted by `measure` in the\n    requested direction. Other fields match get_data.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "ADI_KEY_STATS",
+              "SUPER_FUND_LEVEL",
+              "ADI_RISK_WEIGHTED_ASSETS"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "Plain-English measure key to rank by. Use the describe endpoint or describe tool to see available measures.",
+            "examples": [
+              "total_capital",
+              "cet1_ratio",
+              "total_member_accounts",
+              "value"
+            ],
+            "type": "string"
+          },
+          "n": {
+            "default": 10,
+            "description": "How many top (or bottom) rows to return.",
+            "examples": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension filters, same shape as get_data. Typically you'll pin a single period to make rank meaningful (e.g. {'period': '2025-12-31'} for the latest quarter).",
+            "examples": [
+              {
+                "period": "2025-12-31"
+              },
+              {
+                "sector": "major_banks"
+              },
+              {
+                "fund_type": "industry"
+              }
+            ]
+          },
+          "direction": {
+            "default": "top",
+            "description": "'top' returns the N rows with the LARGEST measure values (biggest bank, highest capital, largest fund). 'bottom' returns the SMALLEST.",
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "examples": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__apra_mcp::list_curated": {
+      "name": "io_ausdata__apra_mcp::list_curated",
+      "description": "List every curated dataset ID in this version of apra-mcp.\n\nReturns:\n    Sorted list of dataset IDs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::search_datasets": {
+      "name": "io_ausdata__ato_mcp::search_datasets",
+      "description": "Fuzzy-search the curated ATO/ACNC dataset catalog.\n\nAll datasets ship hand-curated in v0.1: personal tax by postcode, company\ntax by industry, corporate tax transparency, GST collections, super\ncontributions by age, the ACNC charity register, and more.\n\nExamples:\n    # Find the dataset that gives tax stats by postcode\n    results = await search_datasets(\"postcode tax\")\n    # → [{id: 'IND_POSTCODE', name: 'Individuals by Postcode', ...}]\n\n    # Discover what's available on charities\n    results = await search_datasets(\"charity\")\n\nReturns:\n    List of DatasetSummary (id, name, description, update_frequency,\n    is_curated), ranked by relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against dataset IDs, names, descriptions, and curated search keywords. Case-insensitive.",
+            "examples": [
+              "postcode tax",
+              "company industry",
+              "charity register",
+              "corporate tax",
+              "gst collections",
+              "super contributions"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance.",
+            "examples": [
+              5,
+              10
+            ],
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::describe_dataset": {
+      "name": "io_ausdata__ato_mcp::describe_dataset",
+      "description": "Describe a dataset's filterable dimensions, returnable measures, units, and source.\n\nUse this before calling get_data on a new dataset — it tells you the\nvalid filter keys ('state', 'postcode', 'industry'), the valid filter\nvalues ('nsw', 'vic'), the measure aliases ('median_taxable_income'),\nand the canonical source URL.\n\nReturns:\n    DatasetDetail with id, name, description, period_coverage, list of\n    dimensions, list of measures (each with key, source_column, unit,\n    description), and source_url + download_url.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use search_datasets() to discover or list_curated() to enumerate. Case-insensitive.",
+            "examples": [
+              "IND_POSTCODE",
+              "COMPANY_INDUSTRY",
+              "CORP_TRANSPARENCY",
+              "ACNC_REGISTER",
+              "GST_MONTHLY"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::get_data": {
+      "name": "io_ausdata__ato_mcp::get_data",
+      "description": "Query a curated ATO/ACNC dataset and return observations.\n\nExamples:\n    # Median taxable income in postcode 2000 (Sydney CBD), 2022-23\n    resp = await get_data(\n        \"IND_POSTCODE_MEDIAN\",\n        filters={\"state\": \"nsw\", \"postcode\": \"2000\"},\n        measures=\"median_taxable_income_2022_23\",\n    )\n\n    # All registered charities in NSW with size = \"large\"\n    resp = await get_data(\n        \"ACNC_REGISTER\",\n        filters={\"state\": \"NSW\", \"charity_size\": \"Large\"},\n        measures=[\"total_gross_income\", \"total_employees\"],\n    )\n\n    # 500 ACNC charity financial records (huge dataset — cap to fit context)\n    resp = await get_data(\n        \"ACNC_AIS_FINANCIALS\",\n        filters={\"state\": \"NSW\"},\n        limit=500,\n    )\n\n    # 2023-24 corporate tax payable for entities with total income > $1B\n    resp = await get_data(\"CORP_TRANSPARENCY\", filters={\"income_year\": \"2023-24\"})\n\nReturns:\n    DataResponse with records (or csv), unit, period bounds, row_count,\n    source URL, and CC-BY attribution. `truncated_at` is set when the\n    underlying slice was larger than `limit`.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use search_datasets() / list_curated().",
+            "examples": [
+              "IND_POSTCODE",
+              "COMPANY_INDUSTRY",
+              "ACNC_REGISTER"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. Keys are plain-English aliases from the dataset's describe_dataset response. Values are matched against the source data; pass a list to OR across values. Examples: {'state': 'nsw'}, {'postcode': '2000'}, {'industry_broad': ['A', 'B']}.",
+            "examples": [
+              {
+                "state": "nsw"
+              },
+              {
+                "postcode": "2000"
+              },
+              {
+                "state": [
+                  "nsw",
+                  "vic"
+                ],
+                "taxable_status": "taxable"
+              },
+              {
+                "industry_broad": "A. Agriculture, Forestry and Fishing"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which measure(s) to return. Plain-English keys from describe_dataset. Omit to return all measures.",
+            "examples": [
+              "median_taxable_income",
+              [
+                "median_taxable_income",
+                "average_taxable_income"
+              ],
+              "total_income"
+            ]
+          },
+          "start_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start period for transposed time-series datasets (GST_MONTHLY etc). Ignored for wide single-year tables. Format: 'YYYY' or 'YYYY-MM' or ATO FY 'YYYY-YY'. Bare int years like 2020 are coerced to '2020' automatically.",
+            "examples": [
+              "2020",
+              "2020-07",
+              "2023-24",
+              2020
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end period. Same format as start_period.",
+            "examples": [
+              "2024",
+              "2024-12",
+              2024
+            ]
+          },
+          "format": {
+            "default": "records",
+            "description": "Response shape. 'records' (default): flat list of observations. 'series': grouped by measure. 'csv': pandas CSV string in `csv` field.",
+            "enum": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "examples": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional cap on number of records returned. Useful for register-shaped datasets where a slice can still be very large (ACNC_AIS_FINANCIALS = ~50k charities × 16 measures = 800k+ records; ACNC_REGISTER = ~65k charities). Without a cap the response can blow an agent's context window. Truncated responses set DataResponse.truncated_at to the original row count. Default None = no cap (subject to the portfolio-wide 100k hard ceiling for pathological cases).",
+            "examples": [
+              100,
+              500,
+              5000
+            ]
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::latest": {
+      "name": "io_ausdata__ato_mcp::latest",
+      "description": "Return the most recent observation(s) per measure for a dataset.\n\nFor transposed time-series tables (GST_MONTHLY etc.) this trims to the\nmost-recent period. For wide register-shaped tables (ACNC_REGISTER,\nIND_POSTCODE etc.) it returns the same shape as get_data, capped at\n`limit` rows. Truncated responses set DataResponse.truncated_at.\n\nExamples:\n    # Latest monthly net GST nationally\n    resp = await latest(\"GST_MONTHLY\", measures=\"net_gst\")\n\n    # 50 charities (default cap) — narrow with filters to get specific ones\n    resp = await latest(\"ACNC_REGISTER\", filters={\"state\": \"nsw\", \"charity_size\": \"Large\"})",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "GST_MONTHLY",
+              "CORP_TRANSPARENCY",
+              "IND_POSTCODE"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same filter shape as get_data. Useful for narrowing to one entity.",
+            "examples": [
+              {
+                "postcode": "2000"
+              },
+              {
+                "entity_name": "BHP GROUP LIMITED"
+              }
+            ]
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same as get_data.",
+            "examples": [
+              "net_gst",
+              "tax_payable"
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return. Register-shaped datasets (ACNC_REGISTER ~65k charities, ACNC_AIS_FINANCIALS ~50k) would otherwise blow an agent's context window. Pass filters to narrow to one entity, or raise `limit` only if you need a bulk dump. Truncated responses set DataResponse.truncated_at to the original row count so agents can detect + surface it. Time-series datasets (GST_MONTHLY etc.) already trim to the latest period and are unaffected by this cap.",
+            "examples": [
+              50,
+              100,
+              500
+            ],
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::top_n": {
+      "name": "io_ausdata__ato_mcp::top_n",
+      "description": "Return the N rows with the largest (or smallest) value of a measure.\n\nThis is the most common agent workflow: \"show me the top 10 X by Y\".\nWithout this tool, an agent would call get_data, receive the full table,\nand then sort/slice locally — wasting tokens and turns. top_n does the\nrank server-side and returns only the requested rows.\n\nExamples:\n    # Top 10 corporate taxpayers in 2023-24\n    top_n(\"CORP_TRANSPARENCY\", \"tax_payable\", n=10)\n\n    # 20 NSW postcodes with the highest median income (2022-23)\n    top_n(\"IND_POSTCODE_MEDIAN\", \"median_taxable_income_2022_23\",\n          filters={\"state\": \"nsw\"}, n=20)\n\n    # 5 lowest-income postcodes in QLD\n    top_n(\"IND_POSTCODE_MEDIAN\", \"median_taxable_income_2022_23\",\n          filters={\"state\": \"qld\"}, n=5, direction=\"bottom\")\n\nReturns:\n    DataResponse with at most `n` records, sorted by `measure` value\n    in the requested direction. Other fields (period, unit, attribution)\n    match a regular get_data call.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use search_datasets() / list_curated().",
+            "examples": [
+              "CORP_TRANSPARENCY",
+              "IND_POSTCODE_MEDIAN",
+              "COMPANY_INDUSTRY"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "Plain-English measure key to rank by. Use describe_dataset() to see available measures.",
+            "examples": [
+              "total_income",
+              "median_taxable_income_2022_23",
+              "tax_payable"
+            ],
+            "type": "string"
+          },
+          "n": {
+            "default": 10,
+            "description": "How many top (or bottom) rows to return.",
+            "examples": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension filters, same shape as get_data.",
+            "examples": [
+              {
+                "state": "nsw"
+              },
+              {
+                "income_year": "2023-24"
+              },
+              {
+                "industry_broad": "C. Manufacturing"
+              }
+            ]
+          },
+          "direction": {
+            "default": "top",
+            "description": "'top' returns the N rows with the LARGEST measure values (highest tax payable, biggest population, etc.). 'bottom' returns the SMALLEST.",
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "examples": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::stats": {
+      "name": "io_ausdata__ato_mcp::stats",
+      "description": "Aggregate statistics (count, sum, mean, median, min, max, stddev) for\none measure across all rows matching filters. Optionally grouped.\n\nWithout `group_by`: returns one stats payload over all matching rows.\nWith `group_by`: returns per-group stats — much more powerful for\n\"distribution X by Y\" queries that would otherwise require N filtered\ncalls.\n\nExamples:\n    # Single aggregate over NSW postcodes\n    stats(\"IND_POSTCODE_MEDIAN\", \"median_taxable_income_2022_23\",\n          filters={\"state\": \"nsw\"})\n    # → {statistics: {count: 587, mean: 55017, median: 53484, ...}}\n\n    # Stats grouped by state — one call instead of 8\n    stats(\"IND_POSTCODE_MEDIAN\", \"median_taxable_income_2022_23\",\n          group_by=\"state\")\n    # → {by: \"state\", groups: [\n    #     {key: \"ACT\", statistics: {...}},\n    #     {key: \"NSW\", statistics: {...}},\n    #     ...\n    # ]}\n\n    # Tax payable per income year across the corporate sector\n    stats(\"CORP_TRANSPARENCY\", \"tax_payable\", group_by=\"income_year\")\n\nReturns:\n    Without group_by: dict with `statistics` field.\n    With group_by:    dict with `by` and `groups` fields; each group\n                      carries `key`, `statistics`, plus the same envelope\n                      metadata (dataset_id, unit, attribution, etc.).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use search_datasets() / list_curated().",
+            "examples": [
+              "IND_POSTCODE_MEDIAN",
+              "CORP_TRANSPARENCY",
+              "ATO_OCCUPATION"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "The measure key to aggregate over. Use describe_dataset() to see available measures.",
+            "examples": [
+              "median_taxable_income_2022_23",
+              "tax_payable",
+              "total_income"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension filters — same shape as get_data.",
+            "examples": [
+              {
+                "state": "nsw"
+              },
+              {
+                "industry_broad": "C. Manufacturing"
+              },
+              {
+                "sex": "female"
+              }
+            ]
+          },
+          "group_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension key to partition rows by. When set, returns per-group statistics instead of a single aggregate. Caps at 200 groups to keep responses bounded — exceeding the cap returns the first 200 groups by row order and sets a `groups_truncated` flag in the response.",
+            "examples": [
+              "state",
+              "sex",
+              "income_year",
+              "industry_broad"
+            ]
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__ato_mcp::list_curated": {
+      "name": "io_ausdata__ato_mcp::list_curated",
+      "description": "List every curated dataset ID in this version of ato-mcp.\n\nThese are the datasets where get_data accepts plain-English filter keys\nand returns aliased, well-typed measure columns. Each ID is documented\nvia describe_dataset.\n\nReturns:\n    Sorted list of dataset IDs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  "source_trace_id": "0b18dbf1-a3b1-4513-bb1e-821d529a8288",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

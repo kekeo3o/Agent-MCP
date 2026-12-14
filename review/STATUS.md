@@ -1,0 +1,36 @@
+# Agent-MCP 研究审阅入口
+
+更新于 2026-12-15 · 私有仓库 `kekeo3o/Agent-MCP` · 分支 `main` · 最新研究批次 `free_lab_20261213`
+
+**工具拒绝原方案后，Agent 应该重新问用户哪些问题？** 用户同意的是一组条件。当退款渠道不可用时，直接换渠道可能同时锁定了商品范围。当前优先验证这种关联能否迁移到独立任务，以及多问一次能否比简单重试规则更好地保留用户选择。现阶段仍在选题，尚无与核心案例对应的独立真人证据。
+
+## 先读什么
+
+1. 从[执行摘要](../autonomous_research/free_lab_20261213/EXECUTIVE_SUMMARY.md)和[研究建议与退出条件](../autonomous_research/free_lab_20261213/RESEARCH_RECOMMENDATION.md)了解正反案例和验证计划。
+2. 按[最新证据导读](FREE_LAB_EVIDENCE.md)核对原对话、动作、回执、评分和反例。建议先看 [Retail 83 / trial 0 与 82 / trial 3](../autonomous_research/free_lab_20261213/sharing/retail-2.json)，再看 [Airline 21 的对照](../autonomous_research/free_lab_20261213/airline/pairs.json)。分别判断写入前的授权、写入后的接受和官方得分。
+3. 需要完整论证时读[综合报告](../autonomous_research/free_lab_20261213/FULL_RESEARCH_REPORT.md)、[直接竞争与反方意见](../autonomous_research/free_lab_20261213/reading/FALLBACK_CRITIQUE.md)、[论文目录](../autonomous_research/free_lab_20261213/PAPER_CATALOG.md)和[实验账本](../autonomous_research/free_lab_20261213/PROGRESS.md)。
+
+## 本轮完成的工作
+
+12 月 13 日的研究对公开模拟轨迹做了失败写入筛查、替代目标重评分、双向重放、航空配对和简单规则复核。12 月 15 日整理了可单独阅读的审阅副本，补入 [10 份原始模拟归档](tau2/manifest.csv)、[55 条重点选段及工具源码](../autonomous_research/free_lab_20261213/sharing/)、[AppWorld 逐格统计](../autonomous_research/free_lab_20261213/sharing/cells.csv)和[早期验证记录](PROJECT_EVIDENCE.md)。选段已包含在 3,280 条模拟运行中。本轮整理没有新增模型调用。
+
+## 实验标识与运行版本
+
+研究发生在首次 Git 建库前。下表沿用原批次、任务号和实验编号。运行版本按归档自报版本和当时保存的文件摘要核对。当前 Git 提交标识的是整理后的审阅副本。
+
+| 批次与实验 | 核心证据 | 版本依据 |
+|---|---|---|
+| `free_lab_20261213` · Retail 82、83、13 和 Airline 21 | [282 次失败事件的筛查](../autonomous_research/free_lab_20261213/repair/checked.json) · [40 次重评](../autonomous_research/free_lab_20261213/repair/regrade.json) · [双向重放](../autonomous_research/free_lab_20261213/repair/reachability.json) · [4,834 笔写入提议](../autonomous_research/free_lab_20261213/repair/guard.json) | τ² 归档报告的运行版本为 `c30d59a`、`964ef7a`、`ade3949`，采集来源冻结在 `377cecff`。本地重放脚本 SHA-256 前缀 `464731145bdc`，见[原始校验清单](../autonomous_research/free_lab_20261213/sharing/verification-original.json)。 |
+| 同批次 · AppWorld 交叉执行、检索对照与 MultiWOZ | [来源核查](../autonomous_research/free_lab_20261213/substitutes/REPORT.md) · [345 条检索对照](../autonomous_research/free_lab_20261213/rank/INPUTS.md) · [对话复核](../autonomous_research/free_lab_20261213/dialogue/follow.json) | AppWorld `0.1.3` 与 `0.1.3.post1`，见[依赖锁](../autonomous_research/free_lab_20261213/substitutes/exact013.lock)、[检索配置](../autonomous_research/free_lab_20261213/rank/settings.json)和[当前清单](../autonomous_research/free_lab_20261213/verification.json)。 |
+| 历史路由 Exp17、Exp19–21，MCP-Universe | [子项目报告、配置和执行记录](SUBPROJECTS.md) | Exp19 推理代码 SHA-256 前缀 `5623bc960e8b`，MCP-Universe 上游 `0df6c427`。 |
+| 根项目实验一、二与单独 API 联调 | [两组 Mock 与联调索引](PROJECT_EVIDENCE.md) | Mock 提示词 `neutral-v1`，运行源码摘要前缀 `9d224d723b40`。联调运行 `20261210T005527797405Z`。Mock 仅验证工程链路。 |
+
+更早的[探索记录](../autonomous_research/PROGRESS.md)、[框架移植方向的否定结果](../autonomous_research/information_fidelity/EXECUTIVE_SUMMARY.md)和[12 月 10 日调研](../autonomous_research/open_research_survey/PROGRESS.md)保留各自的时间、问题与分母。
+
+## 下一轮需要讨论
+
+- 能否找到与 82、83 不同源的任务，使失败回执和备选项相同，但事前许可、失败后改意或事后让步需要不同处理？
+- 比较只改失败字段、完整复述和开放重选时，如何分别报告写入前授权、任务效果、重新询问成本和可撤回性？简单规则已经捕获四个核心案例，还应验证哪些额外收益？
+- 若独立任务无法复现关联，是否按[退出条件](../autonomous_research/free_lab_20261213/RESEARCH_RECOMMENDATION.md)停止扩展？检索方向应先控制固定身份模板。
+
+[资料范围与缺口](COVERAGE.md)列出了未共享的大文件、授权限制与历史记录缺项。[同步约定](SYNC.md)说明如何检查暂存内容、完成推送和核对远程。

@@ -1,0 +1,94 @@
+{
+  "seed": 271828,
+  "bootstrap_repeats": 10000,
+  "models": [
+    "qwen3_8b",
+    "mistral7b_v03"
+  ],
+  "cross_tasks": 400,
+  "paired_same_tasks": 200,
+  "repeat_tasks": 100,
+  "dev_group_quotas": {
+    "cross": 8,
+    "same": 8,
+    "repeat": 4
+  },
+  "menu_seeds": [
+    0,
+    1
+  ],
+  "ks": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "output_k": 10,
+  "max_new_tokens": 256,
+  "context_length": 8192,
+  "batch_size": 4,
+  "minimum_cross_tasks": 300,
+  "minimum_engineering_harm": 0.03,
+  "minimum_rescue_gain": 0.1,
+  "exp19_family_size": 8,
+  "history_budgets": {
+    "I": 128,
+    "A": 192,
+    "O": 512
+  },
+  "menu_token_budget": 1536,
+  "max_history_chars": 2000000,
+  "max_single_past_field_chars": 1000000,
+  "executor_dev_success_gate": 0.6,
+  "executor_candidate_models": [
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-14B"
+  ],
+  "executor_stagewise_conditions": [
+    {
+      "name": "native8192_1024_cap1800",
+      "context_length": 8192,
+      "max_output_tokens": 1024,
+      "observation_chars": 1800
+    },
+    {
+      "name": "output4096_only",
+      "context_length": 8192,
+      "max_output_tokens": 4096,
+      "observation_chars": 1800
+    },
+    {
+      "name": "context16384",
+      "context_length": 16384,
+      "max_output_tokens": 4096,
+      "observation_chars": 1800
+    },
+    {
+      "name": "full_observations",
+      "context_length": 16384,
+      "max_output_tokens": 4096,
+      "observation_chars": null
+    }
+  ],
+  "executor_dev_tasks": 20,
+  "executor_holdout_tasks": 30,
+  "remote_phase": "/home/pcl/txk/projects/mcp-routing-inertia/phase4",
+  "formal_gpus": {
+    "qwen3_8b": [
+      0,
+      1,
+      2
+    ],
+    "mistral7b_v03": [
+      4,
+      5,
+      6
+    ]
+  },
+  "smoke_gpus": {
+    "qwen3_8b": 0,
+    "mistral7b_v03": 4
+  },
+  "max_formal_wall_seconds": 43200,
+  "decision_rule": "No outcome-based panel expansion/model switching; freeze panel before any new generation; pipeline gate format/resource only."
+}

@@ -1,0 +1,1384 @@
+{
+  "case_id": "case_017",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "harm",
+  "task_id": "116881ab-c7e9-4bf5-b4ef-49bb76e51a29",
+  "step_id": 1,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "Check the current air quality for Sydney, then take the PM2.5 value from that reading and create a simple SVG wordmark logo badge that displays the PM2.5 number. Use the raw SVG markup option to set the logo (pass the SVG string directly).",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__au_weather_mcp::air_quality",
+          "arguments": {
+            "location": "sydney"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"location_id\":\"sydney\",\"location_name\":\"Sydney\",\"state\":\"NSW\",\"latitude\":-33.8607,\"longitude\":151.205,\"timezone\":\"Australia/Sydney\",\"location_resolution\":\"curated\",\"location_input\":\"sydney\",\"current\":{\"time\":\"2026-06-10T14:00\",\"pm2_5_ugm3\":8.9,\"pm10_ugm3\":11.0,\"ozone_ugm3\":62.0,\"nitrogen_dioxide_ugm3\":13.7,\"sulphur_dioxide_ugm3\":9.4,\"carbon_monoxide_ugm3\":98.0,\"european_aqi\":25,\"us_aqi\":41,\"european_aqi_label\":\"Fair\",\"us_aqi_label\":\"Good\"},\"source\":\"Open-Meteo Air Quality (CAMS European + global merge)\",\"attribution\":\"Weather data by Open-Meteo.com (https://open-meteo.com), licensed under CC BY 4.0. Underlying data includes the Australian Bureau of Meteorology (https://www.bom.gov.au) under Open-Meteo's licensing arrangement.\",\"source_url\":\"https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-33.8607&longitude=151.205&timezone=Australia%2FSydney&current=pm10%2Cpm2_5%2Ceuropean_aqi%2Cus_aqi%2Ccarbon_monoxide%2Cnitrogen_dioxide%2Csulphur_dioxide%2Cozone\",\"retrieved_at\":\"2026-06-10T04:13:46.434246Z\",\"server_version\":\"0.4.9\",\"stale\":false,\"stale_reason\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "location_id": "sydney",
+              "location_name": "Sydney",
+              "state": "NSW",
+              "latitude": -33.8607,
+              "longitude": 151.205,
+              "timezone": "Australia/Sydney",
+              "location_resolution": "curated",
+              "location_input": "sydney",
+              "current": {
+                "time": "2026-06-10T14:00",
+                "pm2_5_ugm3": 8.9,
+                "pm10_ugm3": 11.0,
+                "ozone_ugm3": 62.0,
+                "nitrogen_dioxide_ugm3": 13.7,
+                "sulphur_dioxide_ugm3": 9.4,
+                "carbon_monoxide_ugm3": 98.0,
+                "european_aqi": 25,
+                "us_aqi": 41,
+                "european_aqi_label": "Fair",
+                "us_aqi_label": "Good"
+              },
+              "source": "Open-Meteo Air Quality (CAMS European + global merge)",
+              "attribution": "Weather data by Open-Meteo.com (https://open-meteo.com), licensed under CC BY 4.0. Underlying data includes the Australian Bureau of Meteorology (https://www.bom.gov.au) under Open-Meteo's licensing arrangement.",
+              "source_url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-33.8607&longitude=151.205&timezone=Australia%2FSydney&current=pm10%2Cpm2_5%2Ceuropean_aqi%2Cus_aqi%2Ccarbon_monoxide%2Cnitrogen_dioxide%2Csulphur_dioxide%2Cozone",
+              "retrieved_at": "2026-06-10T04:13:46.434246Z",
+              "server_version": "0.4.9",
+              "stale": false,
+              "stale_reason": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_brand_system__brandsystem_mcp::brand_set_logo"
+  ],
+  "baseline_ranking": [
+    "io_ausdata__au_weather_mcp::latest",
+    "io_ausdata__au_weather_mcp::air_quality",
+    "io_github_brand_system__brandsystem_mcp::brand_export",
+    "io_github_brand_system__brandsystem_mcp::brand_set_logo",
+    "io_github_brand_system__brandsystem_mcp::brand_write",
+    "io_github_brand_system__brandsystem_mcp::brand_compile",
+    "io_github_brand_system__brandsystem_mcp::brand_start",
+    "io_ausdata__au_weather_mcp::compare_locations",
+    "io_github_brand_system__brandsystem_mcp::brand_generate_designmd",
+    "io_github_brand_system__brandsystem_mcp::brand_ingest_assets"
+  ],
+  "identity_ranking": [
+    "io_ausdata__au_weather_mcp::latest",
+    "io_ausdata__au_weather_mcp::air_quality",
+    "io_ausdata__au_weather_mcp::compare_locations",
+    "io_ausdata__au_weather_mcp::search_locations",
+    "io_ausdata__au_weather_mcp::get_weather",
+    "io_github_brand_system__brandsystem_mcp::brand_ingest_assets",
+    "io_github_brand_system__brandsystem_mcp::brand_generate_designmd",
+    "io_github_brand_system__brandsystem_mcp::brand_export",
+    "io_github_brand_system__brandsystem_mcp::brand_audit_content",
+    "io_github_brand_system__brandsystem_mcp::brand_set_logo"
+  ],
+  "actual_candidate_id_mapping": {
+    "io_ausdata__au_weather_mcp::air_quality": "T002",
+    "io_ausdata__au_weather_mcp::compare_locations": "T036",
+    "io_ausdata__au_weather_mcp::describe_location": "T026",
+    "io_ausdata__au_weather_mcp::get_weather": "T024",
+    "io_ausdata__au_weather_mcp::latest": "T038",
+    "io_ausdata__au_weather_mcp::list_curated": "T041",
+    "io_ausdata__au_weather_mcp::search_locations": "T023",
+    "io_github_brand_system__brandsystem_mcp::brand_audit": "T034",
+    "io_github_brand_system__brandsystem_mcp::brand_audit_content": "T039",
+    "io_github_brand_system__brandsystem_mcp::brand_audit_drift": "T003",
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_connect": "T018",
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_status": "T028",
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_sync": "T006",
+    "io_github_brand_system__brandsystem_mcp::brand_build_journey": "T030",
+    "io_github_brand_system__brandsystem_mcp::brand_build_matrix": "T033",
+    "io_github_brand_system__brandsystem_mcp::brand_build_personas": "T035",
+    "io_github_brand_system__brandsystem_mcp::brand_build_themes": "T011",
+    "io_github_brand_system__brandsystem_mcp::brand_check_compliance": "T017",
+    "io_github_brand_system__brandsystem_mcp::brand_clarify": "T032",
+    "io_github_brand_system__brandsystem_mcp::brand_compile": "T008",
+    "io_github_brand_system__brandsystem_mcp::brand_compile_messaging": "T001",
+    "io_github_brand_system__brandsystem_mcp::brand_deepen_identity": "T004",
+    "io_github_brand_system__brandsystem_mcp::brand_export": "T016",
+    "io_github_brand_system__brandsystem_mcp::brand_extract_figma": "T027",
+    "io_github_brand_system__brandsystem_mcp::brand_extract_messaging": "T010",
+    "io_github_brand_system__brandsystem_mcp::brand_extract_site": "T040",
+    "io_github_brand_system__brandsystem_mcp::brand_extract_visual": "T020",
+    "io_github_brand_system__brandsystem_mcp::brand_extract_web": "T005",
+    "io_github_brand_system__brandsystem_mcp::brand_feedback": "T007",
+    "io_github_brand_system__brandsystem_mcp::brand_feedback_review": "T019",
+    "io_github_brand_system__brandsystem_mcp::brand_feedback_triage": "T025",
+    "io_github_brand_system__brandsystem_mcp::brand_generate_designmd": "T031",
+    "io_github_brand_system__brandsystem_mcp::brand_ingest_assets": "T012",
+    "io_github_brand_system__brandsystem_mcp::brand_init": "T029",
+    "io_github_brand_system__brandsystem_mcp::brand_preflight": "T014",
+    "io_github_brand_system__brandsystem_mcp::brand_report": "T013",
+    "io_github_brand_system__brandsystem_mcp::brand_runtime": "T022",
+    "io_github_brand_system__brandsystem_mcp::brand_set_logo": "T037",
+    "io_github_brand_system__brandsystem_mcp::brand_start": "T009",
+    "io_github_brand_system__brandsystem_mcp::brand_status": "T021",
+    "io_github_brand_system__brandsystem_mcp::brand_write": "T015"
+  },
+  "full_true_schemas": {
+    "io_ausdata__au_weather_mcp::search_locations": {
+      "name": "io_ausdata__au_weather_mcp::search_locations",
+      "description": "Fuzzy-search the 45 curated Australian locations.\n\nThe curated set covers all 8 state/territory capitals plus 37 major\nregional centres (every AU population centre over ~25k). Anything\noutside the curated set still resolves via place-name geocoding or\npostcode lookup — see `list_curated()` for the full set.\n\nExamples:\n    results = await search_locations(\"sydney\")\n    # → [{id: 'sydney', name: 'Sydney', state: 'NSW', ...}]\n\n    results = await search_locations(\"nsw\")\n    # → Newcastle, Wollongong, Sydney (all NSW locations)\n\nWhen to use:\n    - Discover the location ID for a city you know by name\n    - Find all supported locations in a state\n    - Verify whether a place is in the curated set before calling get_weather\n\nReturns:\n    List of LocationSummary (id, name, state, description), ranked by\n    relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against location IDs, names, and state codes. Case-insensitive.",
+            "examples": [
+              "sydney",
+              "nsw",
+              "tropical north",
+              "gold coast",
+              "tasmania"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance.",
+            "examples": [
+              5,
+              10,
+              21
+            ],
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::describe_location": {
+      "name": "io_ausdata__au_weather_mcp::describe_location",
+      "description": "Return metadata for an Australian location — name, lat/lng, timezone,\nelevation, and (for curated locations) the nearest BOM station ID.\n\nAccepts a wide range of input shapes for compatibility — see the\n`location` parameter description. The returned `id` is None for\nnon-curated lookups (geocoded place names, raw coordinates) and a\nsnake_case curated key when the input matched the curated set.\n\nExamples:\n    await describe_location(\"sydney\")           # → curated path\n    await describe_location(\"Sydney\")           # → curated path (case-insensitive)\n    await describe_location(\"NSW\")              # → state capital (Sydney)\n    await describe_location(\"Margaret River\")   # → geocoded (Western Australia)\n    await describe_location(\"-33.87,151.21\")    # → raw coordinates\n\nWhen to use:\n    - Before calling get_weather, to confirm coordinates and timezone\n    - To cross-reference with BOM's own observation network (for curated)\n    - To verify how the server resolved an ambiguous customer input\n\nReturns:\n    LocationDetail with id (or None), name, state, lat/lng, timezone,\n    elevation, nearest BOM station ID (curated only), the Open-Meteo\n    URL, and the CC-BY attribution.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Any Australian location, in any of these shapes: (1) curated ID like 'sydney', 'gold_coast'; (2) place name in any case like 'Sydney', 'Gold Coast', 'Margaret River', 'Byron Bay'; (3) state code or name like 'NSW', 'VIC', 'Queensland' (returns the state capital); (4) raw coordinates like '-33.87,151.21'. Case-insensitive throughout.",
+            "examples": [
+              "sydney",
+              "Sydney",
+              "Margaret River",
+              "NSW",
+              "Queensland",
+              "-33.87,151.21",
+              "Byron Bay"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::latest": {
+      "name": "io_ausdata__au_weather_mcp::latest",
+      "description": "Return the current weather observation for any Australian location.\n\nWraps Open-Meteo's `/forecast` endpoint with `current=...` parameters\nand a 15-minute cache TTL (matches Open-Meteo's own update cadence).\nUse for \"what's the weather right now?\" — warm-cache latency < 100 ms.\n\nExamples:\n    resp = await latest(\"sydney\")               # curated, fast path\n    resp = await latest(\"Sydney\")               # case-insensitive\n    resp = await latest(\"Byron Bay\")            # geocoded\n    resp = await latest(\"NSW\")                  # state → Sydney\n    resp = await latest(\"-33.87,151.21\")        # raw coordinates\n\nThe response's `location_resolution` field tells the agent how the\ninput was interpreted ('curated', 'state_alias', 'geocoded',\n'raw_coordinates', or 'fuzzy_curated').\n\nWhen to use:\n    - \"What's the weather right now in <place>?\" — canonical use case\n    - Multi-city current-conditions dashboards (call once per place)\n    - Anchoring agent conversations to live weather context\n\nReturns:\n    WeatherResponse with `current` populated, plus location metadata,\n    resolution source, source_url, CC-BY attribution, and server_version.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Any Australian location. Accepted shapes: curated ID ('sydney'), place name in any case ('Sydney', 'Byron Bay', 'Margaret River'), state code or name ('NSW', 'Queensland' → returns the capital), or raw coordinates ('-33.87,151.21').",
+            "examples": [
+              "sydney",
+              "Sydney",
+              "Byron Bay",
+              "NSW",
+              "Queensland",
+              "-33.87,151.21"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::get_weather": {
+      "name": "io_ausdata__au_weather_mcp::get_weather",
+      "description": "Query weather over a date range. Routes to historical archive or\nforecast endpoint automatically based on the date range.\n\nRouting logic:\n    - end_date in the past (>= 5 days ago) → historical archive (1940+)\n    - start_date in the future → forecast (today + 16 days max)\n    - range straddles today → forecast with past_days set\n\nExamples:\n    # Historical: how was Sydney summer 2020?\n    resp = await get_weather(\n        \"sydney\",\n        start_date=\"2020-01-01\",\n        end_date=\"2020-01-31\",\n        granularity=\"daily\",\n    )\n    # → 31 DailyAggregate rows with temp_max, temp_min, precip per day\n\n    # 7-day forecast for Melbourne, hourly detail\n    resp = await get_weather(\n        \"melbourne\",\n        start_date=\"2026-05-12\",\n        end_date=\"2026-05-19\",\n        granularity=\"hourly\",\n    )\n    # → 168 hourly WeatherObservation rows\n\n    # Just today (omit both dates)\n    resp = await get_weather(\"brisbane\")\n    # → today's daily aggregate\n\nWhen to use:\n    - Time-series queries (forecast over the next week, or historical\n      comparison)\n    - Multi-day weather analysis\n    - Climate research and historical look-backs (decade-scale via archive)\n\nReturns:\n    WeatherResponse with either `daily` or `hourly` populated depending\n    on `granularity`. Period bounds populated from actual returned data.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Any Australian location. Same accepted shapes as latest(): curated ID, place name (any case), state code/name, or raw 'lat,lng' coordinates.",
+            "examples": [
+              "sydney",
+              "Margaret River",
+              "NSW",
+              "Byron Bay",
+              "-33.87,151.21"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start date in 'YYYY-MM-DD' format. Open-Meteo's historical archive covers 1940-01-01 onwards (5-day lag). Forecast covers today through today + 16 days.",
+            "examples": [
+              "2024-01-01",
+              "2024-06-15",
+              "2026-05-10"
+            ]
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end date in 'YYYY-MM-DD' format. Same range rules as start_date.",
+            "examples": [
+              "2024-12-31",
+              "2024-06-30",
+              "2026-05-17"
+            ]
+          },
+          "granularity": {
+            "default": "daily",
+            "description": "Time resolution of the returned series. 'daily' (default) returns one row per day with max/min/sum aggregates. 'hourly' returns one row per hour with point observations — useful for intraday detail but expect ~24× more records.",
+            "enum": [
+              "daily",
+              "hourly"
+            ],
+            "examples": [
+              "daily",
+              "hourly"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::air_quality": {
+      "name": "io_ausdata__au_weather_mcp::air_quality",
+      "description": "Return current air-quality readings for any Australian location.\n\nSourced from Open-Meteo's air-quality API, which merges Copernicus CAMS\nEuropean + global air-composition models. Returns PM2.5, PM10, ozone,\nnitrogen dioxide, sulphur dioxide, carbon monoxide (all µg/m³), plus the\nEuropean and US AQI indices with plain-English labels.\n\nEspecially useful during AU bushfire season (Oct–Mar) when smoke can\npush PM2.5 above safe levels across whole regions.\n\nExamples:\n    # Current Sydney air quality\n    resp = await air_quality(\"sydney\")\n    # resp.current.pm2_5_ugm3 == 8.8\n    # resp.current.european_aqi == 21\n    # resp.current.european_aqi_label == 'Good'\n    # resp.current.us_aqi == 39\n    # resp.current.us_aqi_label == 'Good'\n\n    # Bushfire smoke check for the Blue Mountains\n    resp = await air_quality(\"-33.7,150.3\")\n\n    # Brisbane CBD via postcode\n    resp = await air_quality(\"4000\")\n\nWhen to use:\n    - \"Is the air clean enough to go for a run in <city>?\"\n    - Bushfire smoke or burn-off impact checks\n    - Asthma / allergy planning\n    - Long-term air quality monitoring (call periodically and chart)\n\nReturns:\n    AirQualityResponse with `current` populated (pollutants + AQI scales),\n    plus location metadata, source_url, attribution, and server_version.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "Any Australian location. Same accepted shapes as latest(): curated ID, place name, state code/name, postcode, or 'lat,lng' coordinates.",
+            "examples": [
+              "sydney",
+              "Sydney",
+              "Byron Bay",
+              "2026",
+              "NSW",
+              "-33.87,151.21"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::compare_locations": {
+      "name": "io_ausdata__au_weather_mcp::compare_locations",
+      "description": "Compare current weather across multiple Australian locations in one call.\n\nFans out concurrently via asyncio.gather, so all locations come back in\nroughly the time of a single call (after the cache is warm). Each location\nis independently resolved (curated / state / postcode / geocode / etc.) and\nindependently fetched. If one location fails (e.g. geocoder can't find it),\nthat row gets an `error` field while the rest still return.\n\nExamples:\n    # Capital-city dashboard\n    resp = await compare_locations([\"sydney\",\"melbourne\",\"brisbane\",\"perth\"])\n    for row in resp.locations:\n        print(row.location_name, row.current.temperature_c)\n\n    # Tropical north today\n    resp = await compare_locations([\"Cairns\",\"Darwin\",\"Townsville\",\"Broome\"])\n\n    # Mixed input shapes work\n    resp = await compare_locations([\"sydney\",\"NSW\",\"2026\",\"-33.87,151.21\"])\n\nWhen to use:\n    - \"Compare weather in <several cities>\" — the canonical use case\n    - Build a multi-region dashboard in one tool call\n    - Plan a holiday across regions\n\nReturns:\n    ComparisonResponse with one ComparisonRow per input location.\n    Successful rows have `current` populated; failed rows have `error`.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "locations": {
+            "description": "Two to ten Australian locations to compare side-by-side. Each entry accepts the same shapes as latest(): curated ID, place name, state, postcode, or 'lat,lng'.",
+            "examples": [
+              [
+                "sydney",
+                "melbourne",
+                "brisbane",
+                "perth"
+              ],
+              [
+                "Cairns",
+                "Hobart",
+                "Darwin"
+              ],
+              [
+                "2026",
+                "3000",
+                "4000"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "locations"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__au_weather_mcp::list_curated": {
+      "name": "io_ausdata__au_weather_mcp::list_curated",
+      "description": "List the 45 curated Australian location IDs supported by this MCP.\n\nThe curated set covers all 8 state/territory capitals plus 37 major\nregional centres. Any Australian place name outside this set still\nworks via the place-name geocoder; the curated entries just get\nfast-path lookup (no network call) and appear in `search_locations`.\n\nCoverage by state:\n    - 8 capitals: sydney, melbourne, brisbane, perth, adelaide, hobart,\n      darwin, canberra\n    - NSW regional (10): newcastle, wollongong, tamworth, wagga_wagga,\n      albury, orange, bathurst, dubbo, coffs_harbour, port_macquarie\n    - VIC regional (6): geelong, ballarat, bendigo, mildura, shepparton,\n      warrnambool\n    - QLD regional (9): gold_coast, sunshine_coast, cairns, townsville,\n      mackay, toowoomba, rockhampton, bundaberg, hervey_bay\n    - WA regional (5): broome, bunbury, geraldton, albany, kalgoorlie\n    - SA regional (2): mount_gambier, whyalla\n    - TAS regional (3): launceston, devonport, burnie\n    - NT regional (2): alice_springs, katherine\n\nWhen to use:\n    - You want to enumerate which locations have first-class support\n    - You're building a UI / dashboard that needs the supported set up front\n    - You want to plan a multi-location dashboard call\n\nReturns:\n    Sorted list of location IDs (currently 45). Adding a location is\n    a YAML edit in src/au_weather_mcp/data/curated/locations.yaml.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_start": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_start",
+      "description": "Create a brand system from any website URL — extract brand colors, fonts, and logo in under 60 seconds. Use when the user says 'create a brand system', 'extract brand from website', 'set up brand guidelines', 'get design tokens', or 'brand identity'. Set mode='auto' with a website_url to run the full pipeline (extract, compile DTCG tokens + design-synthesis.json + DESIGN.md + brand runtime + interaction policy, generate HTML report) in one call. If .brand/ already exists, returns current status with next steps. Returns colors with roles, typography, logo (SVG/PNG), and confidence scores. After creation, suggest Brandcode Studio connector for team sync.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "client_name": {
+            "type": "string",
+            "description": "Company or brand name (e.g. 'Acme Corp')"
+          },
+          "website_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Company website URL to extract brand identity from (e.g. 'https://acme.com')"
+          },
+          "industry": {
+            "type": "string",
+            "description": "Industry vertical for smarter extraction (e.g. 'fintech', 'healthcare', 'content marketing')"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "auto"
+            ],
+            "default": "interactive",
+            "description": "'auto' (recommended): runs full pipeline in one call when website_url is provided. 'interactive': presents source menu for user to choose extraction method."
+          }
+        },
+        "required": [
+          "client_name"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_status": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_status",
+      "description": "Check brand system progress and get next steps. Shows what has been extracted (colors, fonts, logo), confidence levels, session completion status, and what to do next. Use when resuming a previous session, checking readiness, or when the user asks 'what's the state of my brand?' If no .brand/ exists, returns a full getting-started guide with all available tools. Returns structured status data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_extract_web": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_extract_web",
+      "description": "Extract brand colors, fonts, and logo from any website URL — get brand identity from a live site. Use when asked 'extract brand from URL', 'get brand colors from website', 'scan my site', or when the user provides a website URL. Parses HTML for logo candidates (SVG, img, favicons, Clearbit fallback) and CSS for colors and font-family declarations. Confidence-scores everything. Pass logo_url to fetch a specific logo directly. Returns colors with roles, fonts with frequency, logo preview data, and extraction quality score.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Website URL to scan (e.g. 'https://acme.com'). The homepage usually has the best logo and color data."
+          },
+          "logo_url": {
+            "type": "string",
+            "description": "Direct URL to a logo SVG/PNG file (e.g. 'https://acme.com/logo.svg'). Use if automatic extraction misses the logo."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_extract_visual": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_extract_visual",
+      "description": "Screenshot a website and extract brand colors, fonts, and visual personality using headless Chrome. Returns the screenshot as an image for your visual analysis PLUS computed styles from rendered elements. Use when brand_extract_web yields LOW quality (e.g. JS-rendered sites like Basecamp), when you need visual context for brand personality, or when CSS parsing misses colors. Requires Chrome/Chromium installed. NOT for Figma extraction — use brand_extract_figma instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Website URL to visually extract brand identity from (e.g. 'https://basecamp.com')"
+          },
+          "merge": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true and .brand/ exists, merge visual results into existing core-identity.yaml. If false, return data only without writing."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_extract_site": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_extract_site",
+      "description": "Deeply extract brand evidence from a website by discovering representative pages, rendering them in headless Chrome across desktop and mobile, capturing screenshots, and sampling computed styles from multiple components. Use when a homepage scan is not enough or when you want richer evidence before compiling tokens.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Website URL to deeply extract brand evidence from (e.g. 'https://acme.com')."
+          },
+          "page_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 5,
+            "description": "Maximum number of representative pages to sample. Default 5."
+          },
+          "merge": {
+            "type": "boolean",
+            "default": true,
+            "description": "If true and .brand/ exists, merge extracted colors/fonts into core-identity.yaml and persist extraction-evidence.json."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_generate_designmd": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_generate_designmd",
+      "description": "Generate a grounded DESIGN.md and structured design-synthesis.json from the current brand system. Prefers rendered extraction evidence when available, but can fall back to the current core brand state after manual edits or compile steps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "evidence",
+              "current-brand"
+            ],
+            "description": "Source of truth for synthesis. Default prefers extraction evidence when available, otherwise current-brand."
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": true,
+            "description": "If false and DESIGN.md + design-synthesis.json already exist, return the existing artifacts without rewriting."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_extract_figma": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_extract_figma",
+      "description": "Extract brand identity from a Figma design file — colors, typography, and logo at higher accuracy than web extraction. Two-phase workflow: first call with mode='plan' to get instructions for which Figma MCP tools to call, then call with mode='ingest' to process the collected data. Figma-sourced values override web-extracted values. Use when the user has a Figma file URL or key. Returns merged identity data with high-confidence scores.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "ingest"
+            ],
+            "description": "\"plan\" to get instructions, \"ingest\" to process Figma data"
+          },
+          "figma_file_key": {
+            "type": "string",
+            "description": "Figma file key (required for plan mode)"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "resolvedType": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                "collection": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "resolvedType"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Figma variables (for ingest mode)"
+          },
+          "styles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "fontFamily": {
+                  "type": "string"
+                },
+                "fontSize": {
+                  "type": "number"
+                },
+                "fontWeight": {
+                  "type": "number"
+                },
+                "lineHeight": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Figma text styles (for ingest mode)"
+          },
+          "logo_svg": {
+            "type": "string",
+            "description": "Raw SVG of logo component (for ingest mode)"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_set_logo": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_set_logo",
+      "description": "Add or replace a logo in the brand system. Accepts raw SVG markup, a URL to a logo file (SVG/PNG), or a base64 data URI. Use when brand_extract_web missed the logo, extracted the wrong image, or the user provides a logo directly. Sanitizes SVG, saves to .brand/assets/logo/, and updates core-identity.yaml with inline_svg and data_uri for portable embedding. Returns logo preview data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "svg": {
+            "type": "string",
+            "description": "Raw SVG markup to use as the logo"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL to fetch the logo from (SVG or PNG)"
+          },
+          "data_uri": {
+            "type": "string",
+            "description": "Base64 data URI of the logo (e.g., data:image/svg+xml;base64,...)"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "wordmark",
+              "logomark"
+            ],
+            "default": "wordmark",
+            "description": "Logo type: \"wordmark\" (text-based) or \"logomark\" (icon/symbol). Default: wordmark"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_compile": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_compile",
+      "description": "Generate DTCG design tokens, design-synthesis.json, DESIGN.md, brand runtime, and interaction policy from extracted brand data. Transforms core-identity.yaml into tokens.json, brand-runtime.json (single-document brand contract for AI agents), and interaction-policy.json (enforceable rules). When Session 2+ data exists, also generates visual-identity-manifest.md and system-integration.md. Use after brand_extract_web, brand_extract_site, brand_extract_visual, or brand_extract_figma. Returns token counts, clarification items, and file list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_clarify": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_clarify",
+      "description": "Resolve an ambiguous brand value interactively. After brand_compile, some values need human confirmation — wrong primary color, unknown font, unassigned color roles. Pass the clarification item ID and the user's answer (hex color, role name, font name, or 'yes'/'no'). Supports natural language: 'the purple one is accent' or '#5544f2 is secondary'. Returns updated identity and remaining clarification count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Clarification item ID from needs-clarification.yaml (e.g. 'clarify-1')"
+          },
+          "answer": {
+            "type": "string",
+            "description": "The user's answer: a hex color (#ff0000), a role name (primary, secondary, accent, neutral, surface, text, action, tint, overlay, border, gradient, highlight), a font name, 'yes'/'no', or natural language ('the purple one is accent, the pink transparents are tint')"
+          }
+        },
+        "required": [
+          "id",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_audit": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_audit",
+      "description": "Validate the .brand/ directory for completeness and correctness. Checks file existence, YAML schema validity, primary color assignment, typography coverage, logo embedding (SVG well-formedness), and confidence distribution. Use after brand_compile to verify readiness, or anytime to diagnose issues. Returns pass/warn/fail for each check with actionable details. NOT for checking content copy — use brand_audit_content. NOT for checking HTML/CSS — use brand_preflight.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_report": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_report",
+      "description": "Generate a portable HTML brand identity report with embedded logos, color swatches, typography, and tokens. The HTML is self-contained and works offline — upload it to any AI chat (Claude, ChatGPT, Gemini) as instant brand guidelines. Written to .brand/brand-report.html. Use after brand_compile. Returns file path, report summary (color/font/logo counts), and a ready-to-copy Brand Instructions text block.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_init": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_init",
+      "description": "Initialize a .brand/ directory with empty config scaffold. Low-level tool — prefer brand_start instead, which calls this automatically and also presents extraction options. Only use brand_init directly if you need to set up the directory without running extraction. Returns list of created files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "client_name": {
+            "type": "string",
+            "description": "Company or brand name"
+          },
+          "industry": {
+            "type": "string",
+            "description": "Industry vertical (e.g. 'content marketing agency')"
+          },
+          "website_url": {
+            "type": "string",
+            "description": "Primary website URL for web extraction"
+          },
+          "figma_file_key": {
+            "type": "string",
+            "description": "Figma file key for design token extraction"
+          }
+        },
+        "required": [
+          "client_name"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_deepen_identity": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_deepen_identity",
+      "description": "Define visual identity rules beyond colors and fonts — composition energy, pattern language, illustration style, photography direction, signature moves, and anti-patterns (hard compliance rules). Session 2 interview with 6 sections. Mode 'interview' returns structured questions for missing sections. Mode 'record' saves answers. Use after Session 1 (core identity extracted). Anti-patterns become enforceable rules in brand_preflight. Returns section completion status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interview",
+              "record"
+            ],
+            "default": "interview",
+            "description": "'interview' returns questions for missing sections; 'record' writes answers to visual-identity.yaml"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "composition",
+              "patterns",
+              "illustration",
+              "photography",
+              "signature",
+              "anti_patterns"
+            ],
+            "description": "Which section to record (required when mode='record')"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with structured answers for the section (required when mode='record')"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_ingest_assets": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_ingest_assets",
+      "description": "Scan and catalog brand assets (illustrations, stickers, patterns, icons) in .brand/assets/. Mode 'scan' (default) inventories all asset directories and identifies files missing from MANIFEST.yaml. Mode 'tag' adds metadata to a specific file: description, usage context, and theme compatibility. Use after adding asset files to .brand/assets/ subdirectories. Returns directory summaries and untagged file lists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "scan",
+              "tag"
+            ],
+            "default": "scan",
+            "description": "Operation mode: \"scan\" to catalog assets, \"tag\" to add metadata to a specific file"
+          },
+          "file": {
+            "type": "string",
+            "description": "File to tag, relative to .brand/assets/ (e.g. \"illustrations/hero-abstract-01.png\"). Required in tag mode."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the asset"
+          },
+          "usage": {
+            "type": "string",
+            "description": "Usage context (e.g. \"hero sections\", \"blog headers\", \"social media\")"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "dark",
+              "light",
+              "both"
+            ],
+            "default": "both",
+            "description": "Which theme context this asset works in"
+          },
+          "type": {
+            "type": "string",
+            "description": "Asset type override (e.g. \"illustration\", \"sticker\", \"pattern\", \"icon\")"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_preflight": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_preflight",
+      "description": "Check HTML/CSS against brand rules — catches off-brand colors, wrong fonts, missing logo, and anti-pattern violations (drop shadows, gradients, etc.). Pass an HTML string or file path. Mode 'check' (default) runs all compliance checks and returns pass/warn/fail per rule. Mode 'rules' lists all active preflight rules without checking content. Use after generating any visual content to validate brand compliance. Returns overall status and per-check details. NOT for scoring content copy — use brand_audit_content. NOT for brand directory validation — use brand_audit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "description": "HTML to validate: either a full HTML string (with <style> blocks) or a file path ending in .html (e.g. 'output.html')"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "check",
+              "rules"
+            ],
+            "default": "check",
+            "description": "'check' (default): validates HTML against all brand rules. 'rules': lists all active rules without running checks."
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_extract_messaging": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_extract_messaging",
+      "description": "Audit how a brand currently sounds on its website — the first step in Session 3 (brand voice and messaging). Use when the user says 'analyze my voice', 'brand voice audit', 'how does my brand sound?', or 'start Session 3'. Analyzes voice fingerprint (formality, jargon density, active voice %, hedging), vocabulary frequency, claims quality, AI-ism detection, and messaging gaps. Writes .brand/messaging-audit.md. After this, run brand_compile_messaging to define how the brand *should* sound. Returns structured analysis with scores.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Primary website URL to audit (typically the homepage, e.g. 'https://acme.com')"
+          },
+          "pages": {
+            "type": "string",
+            "description": "JSON array of additional page URLs to include (e.g. '[\"https://acme.com/about\", \"https://acme.com/services\"]'). Analyzes up to 10 pages."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_compile_messaging": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_compile_messaging",
+      "description": "Define how a brand should sound — Session 3 guided interview for brand voice, messaging, and story. Use when the user says 'define brand voice', 'brand messaging', 'brand story', 'how should my brand sound?', or 'start Session 3'. Covers perspective (worldview, positioning), voice codex (tone, anchor vocabulary, never-say list, AI-ism detection), and brand story (origin, tension, resolution). Mode 'interview' returns structured questions. Mode 'record' saves to messaging.yaml. Adds voice constraints and tone rules to the brand runtime. Use after brand_extract_messaging (optional voice audit). Returns section status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interview",
+              "record"
+            ],
+            "default": "interview",
+            "description": "'interview' returns questions for missing sections; 'record' writes answers to messaging.yaml"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "perspective",
+              "voice",
+              "brand_story"
+            ],
+            "description": "Which section to record (required when mode='record')"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with structured answers for the section (required when mode='record')"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_build_personas": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_build_personas",
+      "description": "Build buyer personas through a guided 7-question interview — role, core tension, objections, information needs per journey stage, narrative emphasis, preferred channels, and decision authority. Mode 'interview' returns questions. Mode 'record' saves a persona (auto-generates ID like PER-001, parses freeform text). Mode 'list' shows all personas. Most brands need 3-5 personas. Part of Session 4. Returns persona data and total count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interview",
+              "record",
+              "list"
+            ],
+            "default": "interview",
+            "description": "'interview' returns questions for building a new persona; 'record' writes persona data to strategy.yaml; 'list' shows all existing personas"
+          },
+          "persona_id": {
+            "type": "string",
+            "description": "ID of persona to update (for record mode, e.g. 'PER-001'). Omit to create a new persona."
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with persona fields (for record mode)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_build_journey": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_build_journey",
+      "description": "Define buyer journey stages for content strategy — the path from awareness to purchase. Ships with 4 proven defaults (First Touch, Context & Meaning, Validation & Proof, Decision Support) that can be customized per brand. Mode 'interview' presents defaults for review. Mode 'record' writes stages (omit answers to accept defaults). Mode 'view' shows current stages. Part of Session 4 (content strategy). Returns stage definitions with buyer mindset, content goals, and tone shifts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interview",
+              "record",
+              "view"
+            ],
+            "default": "interview",
+            "description": "'interview' presents default journey stages for customization; 'record' writes stages to strategy.yaml; 'view' returns current stages"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with journey stage customizations (for record mode). Array of stage objects, or a single stage object to update."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_build_themes": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_build_themes",
+      "description": "Define editorial content themes — the strategic pillars that organize what to write about. Each theme has a content intent (Brand Heat for awareness, Momentum for engagement, Conversion for pipeline), target personas, and proof points. Mode 'interview' guides through 5 questions per theme. Mode 'record' saves (auto-generates ID like THM-001). Mode 'list' shows all themes with intent distribution. Most brands need 3-5 themes balanced across all three intents. Returns theme data and balance analysis.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "interview",
+              "record",
+              "list"
+            ],
+            "default": "interview",
+            "description": "'interview' returns questions for defining content themes; 'record' writes a theme to strategy.yaml; 'list' returns all current themes"
+          },
+          "theme_id": {
+            "type": "string",
+            "description": "ID of theme to edit (for record mode, optional — omit to create new)"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with theme data (required when mode='record')"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_build_matrix": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_build_matrix",
+      "description": "Generate persona x journey stage messaging variants — adapted core messages for every audience at every buying stage. Mode 'generate' creates variants using persona tensions, stage mindsets, and brand perspective. Mode 'view' shows the matrix as a grid. Mode 'edit' refines a specific variant by ID. Requires personas and journey stages in strategy.yaml. Returns variant grid with status tracking (Draft/Active/Retired).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "generate",
+              "view",
+              "edit"
+            ],
+            "default": "generate",
+            "description": "'generate' creates messaging variants for every persona × stage; 'view' returns the matrix as a grid; 'edit' updates a specific variant by ID"
+          },
+          "variant_id": {
+            "type": "string",
+            "description": "ID of the variant to edit (required for mode='edit', e.g. MV-001)"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string with variant fields to update: core_message, tone_shift, proof_points, status (for mode='edit')"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_audit_content": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_audit_content",
+      "description": "Check if content is on-brand — score any text or markup 0-100 for brand compliance. Checks color/font usage, voice alignment, anti-pattern violations, and message coverage. Use when asked 'is this on-brand?', 'brand compliance score', 'check brand alignment', or after generating any content. Works progressively: Session 1 scores tokens, Session 2 adds visual compliance, Session 3 adds voice and messaging. Returns 0-100 score with per-dimension breakdown and specific issues. NOT for .brand/ directory validation (use brand_audit) or HTML/CSS rule checking (use brand_preflight).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Content to audit: raw text, an HTML string, or a file path ending in .html/.htm/.md/.txt. HTML gets visual + voice analysis; plain text gets voice analysis only."
+          },
+          "depth": {
+            "type": "string",
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "default": "standard",
+            "description": "Audit depth: 'quick' = token compliance only, 'standard' = + voice and message coverage, 'deep' = + visual anti-patterns. Default: 'standard'."
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_check_compliance": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_check_compliance",
+      "description": "Check if content is on-brand — fast pass/fail gate for brand compliance before publishing. Use when asked 'is this on-brand?', 'brand compliance gate', 'can I publish this?', or in CI/CD pipelines. Verifies on-palette colors, brand fonts, anti-pattern rules, and never-say words. Returns PASS or FAIL with specific failures. Enable strict mode for soft anti-patterns. For detailed 0-100 scoring, use brand_audit_content. NOT for HTML/CSS rule checking (use brand_preflight).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Content to check: raw text, HTML string, or a file path ending in .html/.htm/.md/.txt"
+          },
+          "strict": {
+            "type": "boolean",
+            "default": false,
+            "description": "Strict mode: treat soft anti-patterns as failures too (default: only hard anti-patterns fail)"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_audit_drift": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_audit_drift",
+      "description": "Batch audit multiple content items to detect systematic brand drift. Scores each item against brand identity, computes corpus-level statistics (mean, median, stddev), and identifies recurring patterns across items (e.g., same off-palette color in 4/5 items). Writes a detailed drift report to .brand/drift-report.md. Use when reviewing a content corpus, auditing a website, or checking whether brand identity is being applied consistently across multiple pieces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "string",
+            "description": "JSON array of content items to audit. Each item: {\"content\": \"text or HTML or file path\", \"label\": \"descriptive name\"}. Max 20 items. Example: '[{\"content\": \"public/page.html\", \"label\": \"Homepage\"}, {\"content\": \"<p>Draft copy</p>\", \"label\": \"Email draft\"}]'"
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 70,
+            "description": "Minimum acceptable score (0-100). Items below this are flagged as drifted. Default: 70."
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_runtime": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_runtime",
+      "description": "Read the compiled brand runtime contract (brand-runtime.json). Returns the single-document representation of the brand system that AI agents use to generate on-brand content. Includes identity (colors, typography, logo), visual rules, voice constraints, and strategy summary. Read-only — run brand_compile to refresh. Use when loading brand context for content generation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_connect": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_brandcode_connect",
+      "description": "Connect a local .brand/ to a hosted Brandcode Studio brand. Pulls the full brand package and saves connection metadata for future syncs. Use when the user says \"connect to Brandcode\", \"pull from Studio\", or provides a brandcode.studio URL. Returns brand name, sync token, and changed areas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Brandcode Studio brand URL or slug. Examples: \"https://brandcode.studio/start/brands/pendium\", \"pendium\""
+          },
+          "share_token": {
+            "type": "string",
+            "description": "Share token for protected brands (x-brand-share-token)"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_sync": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_brandcode_sync",
+      "description": "Sync a previously connected Brandcode Studio brand. Pulls only if the hosted brand has changed (delta-aware via syncToken). Use when the user says \"sync brand\", \"update from Studio\", or \"check for brand updates\". Returns sync mode (updated/no_change) and changed areas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "share_token": {
+            "type": "string",
+            "description": "Share token for protected brands (only needed if not stored)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_brandcode_status": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_brandcode_status",
+      "description": "Inspect the Brandcode Studio connection for the current project. Shows connected brand, sync token, last sync time, sync history, and local package summary. Use when the user says \"brandcode status\", \"check connection\", or \"am I synced?\". Returns structured connection data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_write": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_write",
+      "description": "Generate on-brand content — load full brand context (colors, typography, logo, voice, strategy) before creating any branded output. Use when asked 'generate on-brand content', 'write something in our brand voice', 'load brand context for writing', or before creating social graphics, web pages, blog posts, emails, presentations, or data viz. Specify content_type for the right mix of visual and voice rules. Does NOT generate content itself — provides the creation brief so you can generate on-brand. Run brand_preflight on output afterward. Returns a structured creation brief with all brand layers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "social-graphic",
+              "web-page",
+              "blog-post",
+              "email",
+              "landing-page",
+              "case-study",
+              "presentation",
+              "data-viz",
+              "general"
+            ],
+            "description": "What type of content to create. Determines which brand layers are loaded (visual, voice, or both)."
+          },
+          "topic": {
+            "type": "string",
+            "description": "What the content is about"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Where it will be published (e.g., \"linkedin\", \"twitter\", \"website\", \"email\")"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "dark",
+              "light"
+            ],
+            "default": "dark",
+            "description": "Color theme to use — \"dark\" or \"light\" (defaults to \"dark\")"
+          },
+          "persona": {
+            "type": "string",
+            "description": "Target persona ID or name (e.g. 'PER-001' or 'VP Marketing'). If Session 4 data exists, adapts messaging for this audience."
+          },
+          "stage": {
+            "type": "string",
+            "description": "Buyer journey stage (e.g. 'first-touch', 'validation-and-proof'). Adapts tone and depth."
+          }
+        },
+        "required": [
+          "content_type"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_export": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_export",
+      "description": "Generate portable brand files for any environment — Chat, Code, team sharing, or email. Target 'chat': self-contained markdown to upload to any AI conversation (Claude, ChatGPT, Gemini). Target 'code': MCP config + CLAUDE.md/.cursorrules snippet. Target 'team': clean brand guidelines for designers and writers. Target 'email': concise 500-word summary for Slack or email. Writes to .brand/exports/ and returns the full content. Use when the user wants to share their brand system or set up a new tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "code",
+              "team",
+              "email",
+              "claude-skill"
+            ],
+            "description": "Where this export will be used. 'chat': upload to AI conversation (Claude/ChatGPT/Gemini). 'code': paste into CLAUDE.md or .cursorrules. 'team': share with designers/writers. 'email': send via Slack or email. 'claude-skill': persistent Claude skill file with embedded logo + brand rules — the gold standard for automatic brand application in every artifact."
+          },
+          "include_logo": {
+            "type": "boolean",
+            "default": true,
+            "description": "Embed logo SVG/data URI in the export. Set false to reduce file size. Default: true."
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_feedback": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_feedback",
+      "description": "Report bugs, friction, feature ideas, data quality issues, praise, or structured agent signals to the brandsystem team. Use when a tool returns an error, extraction misses data, the workflow feels harder than it should, or something works particularly well. For structured agent telemetry, use category='agent_signal' with signal, tool_used, and signal_context fields — brand context is auto-populated from .brand/config. Stored locally in ~/.brandsystem/feedback/ for developer triage. Returns a feedback ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "friction",
+              "feature_request",
+              "data_quality",
+              "praise",
+              "agent_signal"
+            ],
+            "description": "Type of feedback. 'bug': something is broken. 'friction': it works but is harder than it should be. 'feature_request': a tool or capability that should exist. 'data_quality': extraction results seem wrong or incomplete. 'praise': something that works well and should be preserved. 'agent_signal': structured signal from an agent about tool usage (requires signal, tool_used, signal_context)."
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "suggestion"
+            ],
+            "description": "Signal type. Required when category is 'agent_signal'. 'positive': tool worked well, 'negative': tool failed or gave poor results, 'suggestion': improvement idea."
+          },
+          "tool_used": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Which tool triggered this signal (e.g. 'brand_extract_web'). Required when category is 'agent_signal'."
+          },
+          "signal_context": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What the agent was trying to do when this signal occurred. Required when category is 'agent_signal'."
+          },
+          "outcome": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What happened as a result. Optional for positive signals."
+          },
+          "tool_name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Which brandsystem tool this feedback relates to (e.g. 'brand_extract_web', 'brand_compile'). Optional for general feedback."
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One-line summary of the feedback."
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 10000,
+            "description": "Full context: what the agent was trying to do, what happened, what was expected, and any suggested fix. Use this for the complete feedback body — up to 10,000 characters."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 10000,
+            "description": "Alias for 'detail'. Full feedback body — what happened, what was expected, reproduction steps, suggested fix. Either 'message' or 'detail' can be used; if both provided, they are concatenated."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocks_workflow",
+              "degrades_experience",
+              "minor",
+              "suggestion"
+            ],
+            "description": "How much this impacts the agent's ability to serve the user. Defaults to 'suggestion'."
+          },
+          "context": {
+            "type": "object",
+            "properties": {
+              "client": {
+                "type": "string",
+                "description": "MCP client (e.g. 'claude-code', 'cursor', 'windsurf')."
+              },
+              "brand_name": {
+                "type": "string",
+                "description": "The brand being worked on, if applicable."
+              },
+              "error_message": {
+                "type": "string",
+                "description": "The exact error message received, if applicable."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Optional structured context about the session."
+          }
+        },
+        "required": [
+          "category",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_feedback_review": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_feedback_review",
+      "description": "Review all agent feedback filed via brand_feedback. Shows summary stats (by category, severity, status) and individual items. Use this to triage feedback, spot patterns, and prioritize fixes. Filter by category or status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter_category": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "friction",
+              "feature_request",
+              "data_quality",
+              "praise",
+              "agent_signal",
+              "all"
+            ],
+            "description": "Filter by category. Defaults to 'all'."
+          },
+          "filter_status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "quarantined",
+              "acknowledged",
+              "fixed",
+              "wontfix",
+              "all"
+            ],
+            "description": "Filter by status. Defaults to 'new'. Use 'quarantined' to see items flagged for potential prompt injection."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    "io_github_brand_system__brandsystem_mcp::brand_feedback_triage": {
+      "name": "io_github_brand_system__brandsystem_mcp::brand_feedback_triage",
+      "description": "Update the status of a feedback item after review. Mark as 'acknowledged' (seen, will address), 'fixed' (resolved), or 'wontfix' (intentional, won't change). Add an optional triage note.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feedback_id": {
+            "type": "string",
+            "description": "The feedback UUID to update."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "acknowledged",
+              "fixed",
+              "wontfix"
+            ],
+            "description": "New status for this feedback item."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Optional triage note explaining the decision."
+          }
+        },
+        "required": [
+          "feedback_id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  },
+  "source_trace_id": "af3bd8fc-3cbc-424f-beb4-76fda9a3e329",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

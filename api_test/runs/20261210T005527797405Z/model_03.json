@@ -1,0 +1,311 @@
+{
+  "model": "Kimi-K3.1-Pro",
+  "prompt_version": "pcl-parcel-v1",
+  "chat_ok": true,
+  "native_tool_call_ok": true,
+  "round_trip_ok": true,
+  "stages": {
+    "chat": {
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 2 + 3? Reply with just the number."
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.12:9081___decode_addr_10.20.200.28:9900_1f5bdf02e96241778756fa4fbd469bd0",
+        "object": "chat.completion",
+        "created": 1796864105,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "Kimi needs to respond 5 just number. Should follow instructions no issue. Respond just 5."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 102,
+          "total_tokens": 137,
+          "completion_tokens": 35,
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 102,
+        "total_tokens": 137,
+        "completion_tokens": 35,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        },
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 2549.3
+    },
+    "tool_call": {
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.12:9081___decode_addr_10.20.200.24:9900_500ad7abadf34248bd909dd1754aad19",
+        "object": "chat.completion",
+        "created": 1796864127,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-856b91382262b67d",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup_parcel",
+                    "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                  }
+                }
+              ],
+              "reasoning": "I'll respond to user requires tool lookup_parcel fictional parcel PCL-1042. Now tool. Should inspect status result then if ready pickup_code else PENDING. I'll call."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 210,
+          "total_tokens": 301,
+          "completion_tokens": 91,
+          "completion_tokens_details": {
+            "reasoning_tokens": 36
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 210,
+        "total_tokens": 301,
+        "completion_tokens": 91,
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "tool_calls",
+      "error": null,
+      "ok": true,
+      "latency_ms": 4202.6
+    },
+    "tool_result": {
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "max_tokens": 1024,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please call lookup_parcel for fictional parcel PCL-1042. If its status is ready, reply with its pickup_code. Otherwise reply PENDING."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-856b91382262b67d",
+                "type": "function",
+                "function": {
+                  "name": "lookup_parcel",
+                  "arguments": "{\"parcel_id\": \"PCL-1042\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-856b91382262b67d",
+            "content": "{\"parcel_id\": \"PCL-1042\", \"status\": \"ready\", \"pickup_code\": \"3607B06B\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_parcel",
+              "description": "Return the current status and pickup code of a fictional parcel.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "parcel_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "parcel_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.12:9081___decode_addr_10.20.200.27:9900_8ad5f8f11a05407fb1750ad3223eb4ed",
+        "object": "chat.completion",
+        "created": 1796864163,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "3607B06B",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "I need respond with only the pickup code since the status is ready. Make sure no extraneous content. Code 3607B06B. Respond."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 325,
+          "total_tokens": 374,
+          "completion_tokens": 49,
+          "completion_tokens_details": {
+            "reasoning_tokens": 31
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 325,
+        "total_tokens": 374,
+        "completion_tokens": 49,
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "prompt_tokens_details": {
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null,
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "ok": true,
+      "latency_ms": 2387.1
+    }
+  }
+}

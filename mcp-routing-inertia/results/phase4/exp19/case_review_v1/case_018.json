@@ -1,0 +1,1433 @@
+{
+  "case_id": "case_018",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "mistral7b_v03",
+  "event": "harm",
+  "task_id": "9805be72-c292-4508-a5d5-8df102e83c47",
+  "step_id": 2,
+  "background": "AO",
+  "menu_seed": 1,
+  "user_query": "Prepare a briefing that pairs a Qur’anic theme about justice or fairness with a current WGEA workforce snapshot. Identify a Qur’anic justice/fairness theme (for example al-qist / balanced scales of justice), then use that theme to choose relevant WGEA datasets and rankings so the briefing can summarize employers for a reconciliation-style check, including women in management and large employers’ action or inaction on gender pay gap analysis.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_github_alfanous_team__alfanous::search_quran_by_themes",
+          "arguments": {
+            "topic": "Justice",
+            "perpage": 5,
+            "translation": "en.sahih"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"error\": {\n    \"code\": 0,\n    \"msg\": \"success\"\n  },\n  \"search\": {\n    \"words\": {\n      \"individual\": {},\n      \"global\": {\n        \"nb_words\": 0,\n        \"nb_matches_overall\": 0,\n        \"nb_matches\": 0,\n        \"nb_ayas_overall\": 0,\n        \"nb_ayas\": 0,\n        \"nb_vocalizations\": 0\n      }\n    },\n    \"runtime\": 0.01069,\n    \"interval\": {\n      \"start\": -1,\n      \"end\": 0,\n      \"total\": 0,\n      \"page\": 0,\n      \"nb_pages\": 0\n    },\n    \"translation_info\": {},\n    \"ayas\": {}\n  }\n}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 0
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__wgea_mcp::search_datasets",
+          "arguments": {
+            "query": "gender equality fairness workforce"
+          },
+          "observation": {
+            "meta": {
+              "fastmcp": {
+                "wrap_result": true
+              }
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"GENDER_EQUALITY_ACTIONS\",\"name\":\"WGEA Gender Equality Actions — employer policy + strategy responses (annual)\",\"description\":\"Per-employer responses to the WGEA questionnaire's \\\"Action on gender equality\\\"\\nsection: did the employer conduct a remuneration-gap analysis, set targets,\\nconsult employees, train management, publish results, etc. One row per\\n(employer × question × response) — a Q&A long-format table.\\n\\nAnswers: \\\"did Commonwealth Bank conduct a pay-gap analysis in 2024-25?\\\",\\n\\\"which employers in mining set gender targets?\\\", \\\"what % of large\\nemployers consult employees on gender equality?\\\". ~77 MB / hundreds of\\nthousands of rows in the 2024-25 release.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"HEADLINE_GAP\",\"name\":\"WGEA Headline Gender Pay Gap — mid-point of employer gaps, by ANZSIC division (annual)\",\"description\":\"The headline industry-level gender pay gap percentages WGEA publishes in\\nits annual Employer Gender Pay Gaps Report. One row per ANZSIC division\\n(19 divisions) plus a synthetic \\\"All employers\\\" national row — fetched\\nfrom the official WGEA spreadsheet, aggregated server-side to a small\\nagent-friendly response (~20 rows × 5 measures).\\n\\nAnswers the most-searched WGEA question — \\\"what's Australia's gender pay\\ngap?\\\" / \\\"what's the pay gap in mining?\\\" — in a single call. The other\\nseven WGEA curated datasets are per-employer questionnaire responses;\\nnone of them carry the rolled-up industry pay-gap percentage because\\nWGEA aggregates remuneration data BEFORE publishing the per-employer\\nCSVs.\\n\\nMethodology — three flavours of GPG so you can pick the one\\nthat matches your question:\\n\\nHEADLINE_GAP measures\\n─────────────────────\\n  `employee_weighted_total_rem_gap_pct` / `_base_salary_...`\\n      ⭐ This is WGEA's published \\\"Mean Total Remuneration GPG\\\"\\n        (~21.1% for 2024-25 All-employers). Workforce-weighted: each\\n        employee contributes equally, derived from the employer's\\n        % women + average pay + size band. Reproduces WGEA's Scorecard\\n        headline within ~0.6pp. USE THIS for \\\"Australia's gender pay\\n        gap\\\" headline comparisons.\\n  `total_remuneration_gap_pct` / `base_salary_gap_pct`\\n      = mean of per-employer \\\"Average ... GPG (%)\\\" — unweighted, one\\n        employer one vote. Lower than the employee-weighted figure\\n        because most employers are small and small employers have\\n        smaller absolute pay gaps.\\n  `median_total_rem_gap_pct` / `median_base_salary_gap_pct`\\n      = median of per-employer \\\"Median ... GPG (%)\\\" — the typical\\n        (middle) employer's gap. Strips outliers.\\n\\nWhat HEADLINE_GAP IS useful for\\n──────────────────────────────\\n- WGEA-headline-style national + per-industry GPG comparisons\\n  (use the employee_weighted measures)\\n- \\\"Typical employer's gap\\\" in industry X (use the median measures)\\n- Outlier-employer detection (compare mean vs median measures)\\n- Tracking the same measure over reporting years\\n\\nNotes:\\n- Percentages are out of 100 (so 21.4 = 21.4%, NOT 0.214).\\n- Filter `anzsic_division` is permissive — pass the full division name\\n  ('Mining', 'Financial and Insurance Services'), the canonical letter\\n  ('B', 'K'), or 'All employers' for the national row.\\n- Source xlsx is fetched directly from wgea.gov.au (not data.gov.au —\\n  WGEA does not publish the aggregated spreadsheet to CKAN; only the\\n  per-employer questionnaire CSVs land there).\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"WORKFORCE_COMPOSITION\",\"name\":\"WGEA Workforce Composition — gender × occupation × employer headcount (annual)\",\"description\":\"Per-employer workforce composition from the WGEA Public Data File. One row\\nper (employer × ANZSIC × manager_category × occupation × employment_status ×\\nemployment_type × gender) with the headcount in `n_employees`.\\n\\nThe fastest answer to \\\"what's the gender breakdown at <employer>?\\\", \\\"how\\nmany women senior managers does this company employ?\\\", or \\\"which industries\\nhave the most women CEOs?\\\". ~210k rows in the 2024-25 release covering\\n~9,600 distinct employers (all private-sector + Commonwealth public-sector\\nemployers with 100+ employees).\\n\\nNotes:\\n- Filter `employer_name` is permissive and fuzzy-matched via rapidfuzz.\\n- The headline pay-gap % published in WGEA's Data Explorer is NOT in this\\n  file — WGEA aggregates remuneration data before public release. Use this\\n  dataset for workforce composition; use WGEA's Data Explorer for the\\n  headline pay-gap percentage.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"WORKFORCE_MANAGEMENT\",\"name\":\"WGEA Workforce Management Statistics — manager movements by gender (annual)\",\"description\":\"Per-employer workforce movement statistics: promotions, internal appointments,\\nresignations, and dismissals broken down by gender and manager category. One\\nrow per (employer × movement_type × manager_category × manager_type ×\\nemployment_status × employment_type × gender) with the count in `n_employees`.\\n\\nAnswers questions like \\\"how many women got promoted to manager at <employer>\\nin 2024-25?\\\", \\\"which industries promote the fewest women?\\\", or \\\"what's\\nthe gender split on resignations vs promotions at this company?\\\". ~235k\\nrows in the 2024-25 release.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"WORKPLACE_OVERVIEW\",\"name\":\"WGEA Workplace Overview — organisation profile responses (annual)\",\"description\":\"Per-employer responses to the WGEA questionnaire's \\\"Workplace Overview\\\"\\nsection: organisation profile information including governing-body\\ncomposition, board diversity, CEO + KMP demographics, and high-level\\nworkplace characteristics.\\n\\nAnswers: \\\"what's the gender composition of <employer>'s board?\\\",\\n\\\"which large employers have a female CEO?\\\", \\\"which industries have\\nthe most diverse governing bodies?\\\". ~107 MB in the 2024-25 release.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"PARENTAL_LEAVE_FLEX\",\"name\":\"WGEA Parental Leave + Flexible Work — employer policy responses (annual)\",\"description\":\"Per-employer responses to the WGEA questionnaire's \\\"Flexible work\\\" section:\\nparental leave offerings (paid weeks, gender-neutral, employee tenure\\nrequirement), flexible work options (compressed weeks, remote work, part-time\\narrangements), and post-parental-leave return-to-work programs.\\n\\nAnswers: \\\"which employers offer paid parental leave to fathers?\\\", \\\"what\\nflexible work options does Atlassian offer?\\\", \\\"which industries have the\\nbest return-to-work rates?\\\". ~119 MB in the 2024-25 release.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"EMPLOYEE_SUPPORT\",\"name\":\"WGEA Employee Support — carer + dependant + employee-support responses (annual)\",\"description\":\"Per-employer responses to the WGEA questionnaire's \\\"Employee support\\\" section:\\ncarer leave, dependant support, employee assistance programs, mental health\\npolicies, and broader inclusion measures.\\n\\nAnswers: \\\"does <employer> offer EAP support?\\\", \\\"which industries best\\nsupport carers?\\\", \\\"what mental-health programs do tech companies offer?\\\".\\n~162 MB in the 2024-25 release.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true},{\"id\":\"HARM_PREVENTION\",\"name\":\"WGEA Harm Prevention — sexual harassment + DV policy responses (annual)\",\"description\":\"Per-employer responses to the WGEA questionnaire's \\\"Harm prevention\\\" section:\\nformal sexual-harassment policies, family/domestic violence support, training\\nprograms, complaint mechanisms, and respect-at-work measures.\\n\\nAnswers: \\\"does <employer> have a sexual harassment policy?\\\", \\\"which\\nemployers support staff experiencing family/domestic violence?\\\", \\\"which\\nindustries are leading on respect-at-work training?\\\". ~342 MB in the\\n2024-25 release — the largest of the questionnaire CSVs.\\n\",\"update_frequency\":\"annual\",\"is_curated\":true}]",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "id": "GENDER_EQUALITY_ACTIONS",
+                  "name": "WGEA Gender Equality Actions — employer policy + strategy responses (annual)",
+                  "description": "Per-employer responses to the WGEA questionnaire's \"Action on gender equality\"\nsection: did the employer conduct a remuneration-gap analysis, set targets,\nconsult employees, train management, publish results, etc. One row per\n(employer × question × response) — a Q&A long-format table.\n\nAnswers: \"did Commonwealth Bank conduct a pay-gap analysis in 2024-25?\",\n\"which employers in mining set gender targets?\", \"what % of large\nemployers consult employees on gender equality?\". ~77 MB / hundreds of\nthousands of rows in the 2024-25 release.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "HEADLINE_GAP",
+                  "name": "WGEA Headline Gender Pay Gap — mid-point of employer gaps, by ANZSIC division (annual)",
+                  "description": "The headline industry-level gender pay gap percentages WGEA publishes in\nits annual Employer Gender Pay Gaps Report. One row per ANZSIC division\n(19 divisions) plus a synthetic \"All employers\" national row — fetched\nfrom the official WGEA spreadsheet, aggregated server-side to a small\nagent-friendly response (~20 rows × 5 measures).\n\nAnswers the most-searched WGEA question — \"what's Australia's gender pay\ngap?\" / \"what's the pay gap in mining?\" — in a single call. The other\nseven WGEA curated datasets are per-employer questionnaire responses;\nnone of them carry the rolled-up industry pay-gap percentage because\nWGEA aggregates remuneration data BEFORE publishing the per-employer\nCSVs.\n\nMethodology — three flavours of GPG so you can pick the one\nthat matches your question:\n\nHEADLINE_GAP measures\n─────────────────────\n  `employee_weighted_total_rem_gap_pct` / `_base_salary_...`\n      ⭐ This is WGEA's published \"Mean Total Remuneration GPG\"\n        (~21.1% for 2024-25 All-employers). Workforce-weighted: each\n        employee contributes equally, derived from the employer's\n        % women + average pay + size band. Reproduces WGEA's Scorecard\n        headline within ~0.6pp. USE THIS for \"Australia's gender pay\n        gap\" headline comparisons.\n  `total_remuneration_gap_pct` / `base_salary_gap_pct`\n      = mean of per-employer \"Average ... GPG (%)\" — unweighted, one\n        employer one vote. Lower than the employee-weighted figure\n        because most employers are small and small employers have\n        smaller absolute pay gaps.\n  `median_total_rem_gap_pct` / `median_base_salary_gap_pct`\n      = median of per-employer \"Median ... GPG (%)\" — the typical\n        (middle) employer's gap. Strips outliers.\n\nWhat HEADLINE_GAP IS useful for\n──────────────────────────────\n- WGEA-headline-style national + per-industry GPG comparisons\n  (use the employee_weighted measures)\n- \"Typical employer's gap\" in industry X (use the median measures)\n- Outlier-employer detection (compare mean vs median measures)\n- Tracking the same measure over reporting years\n\nNotes:\n- Percentages are out of 100 (so 21.4 = 21.4%, NOT 0.214).\n- Filter `anzsic_division` is permissive — pass the full division name\n  ('Mining', 'Financial and Insurance Services'), the canonical letter\n  ('B', 'K'), or 'All employers' for the national row.\n- Source xlsx is fetched directly from wgea.gov.au (not data.gov.au —\n  WGEA does not publish the aggregated spreadsheet to CKAN; only the\n  per-employer questionnaire CSVs land there).\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "WORKFORCE_COMPOSITION",
+                  "name": "WGEA Workforce Composition — gender × occupation × employer headcount (annual)",
+                  "description": "Per-employer workforce composition from the WGEA Public Data File. One row\nper (employer × ANZSIC × manager_category × occupation × employment_status ×\nemployment_type × gender) with the headcount in `n_employees`.\n\nThe fastest answer to \"what's the gender breakdown at <employer>?\", \"how\nmany women senior managers does this company employ?\", or \"which industries\nhave the most women CEOs?\". ~210k rows in the 2024-25 release covering\n~9,600 distinct employers (all private-sector + Commonwealth public-sector\nemployers with 100+ employees).\n\nNotes:\n- Filter `employer_name` is permissive and fuzzy-matched via rapidfuzz.\n- The headline pay-gap % published in WGEA's Data Explorer is NOT in this\n  file — WGEA aggregates remuneration data before public release. Use this\n  dataset for workforce composition; use WGEA's Data Explorer for the\n  headline pay-gap percentage.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "WORKFORCE_MANAGEMENT",
+                  "name": "WGEA Workforce Management Statistics — manager movements by gender (annual)",
+                  "description": "Per-employer workforce movement statistics: promotions, internal appointments,\nresignations, and dismissals broken down by gender and manager category. One\nrow per (employer × movement_type × manager_category × manager_type ×\nemployment_status × employment_type × gender) with the count in `n_employees`.\n\nAnswers questions like \"how many women got promoted to manager at <employer>\nin 2024-25?\", \"which industries promote the fewest women?\", or \"what's\nthe gender split on resignations vs promotions at this company?\". ~235k\nrows in the 2024-25 release.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "WORKPLACE_OVERVIEW",
+                  "name": "WGEA Workplace Overview — organisation profile responses (annual)",
+                  "description": "Per-employer responses to the WGEA questionnaire's \"Workplace Overview\"\nsection: organisation profile information including governing-body\ncomposition, board diversity, CEO + KMP demographics, and high-level\nworkplace characteristics.\n\nAnswers: \"what's the gender composition of <employer>'s board?\",\n\"which large employers have a female CEO?\", \"which industries have\nthe most diverse governing bodies?\". ~107 MB in the 2024-25 release.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "PARENTAL_LEAVE_FLEX",
+                  "name": "WGEA Parental Leave + Flexible Work — employer policy responses (annual)",
+                  "description": "Per-employer responses to the WGEA questionnaire's \"Flexible work\" section:\nparental leave offerings (paid weeks, gender-neutral, employee tenure\nrequirement), flexible work options (compressed weeks, remote work, part-time\narrangements), and post-parental-leave return-to-work programs.\n\nAnswers: \"which employers offer paid parental leave to fathers?\", \"what\nflexible work options does Atlassian offer?\", \"which industries have the\nbest return-to-work rates?\". ~119 MB in the 2024-25 release.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "EMPLOYEE_SUPPORT",
+                  "name": "WGEA Employee Support — carer + dependant + employee-support responses (annual)",
+                  "description": "Per-employer responses to the WGEA questionnaire's \"Employee support\" section:\ncarer leave, dependant support, employee assistance programs, mental health\npolicies, and broader inclusion measures.\n\nAnswers: \"does <employer> offer EAP support?\", \"which industries best\nsupport carers?\", \"what mental-health programs do tech companies offer?\".\n~162 MB in the 2024-25 release.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                },
+                {
+                  "id": "HARM_PREVENTION",
+                  "name": "WGEA Harm Prevention — sexual harassment + DV policy responses (annual)",
+                  "description": "Per-employer responses to the WGEA questionnaire's \"Harm prevention\" section:\nformal sexual-harassment policies, family/domestic violence support, training\nprograms, complaint mechanisms, and respect-at-work measures.\n\nAnswers: \"does <employer> have a sexual harassment policy?\", \"which\nemployers support staff experiencing family/domestic violence?\", \"which\nindustries are leading on respect-at-work training?\". ~342 MB in the\n2024-25 release — the largest of the questionnaire CSVs.\n",
+                  "update_frequency": "annual",
+                  "is_curated": true
+                }
+              ]
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 1
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_alfanous_team__alfanous::search_quran"
+  ],
+  "baseline_ranking": [
+    "io_ausdata__wgea_mcp::search_datasets",
+    "io_github_alfanous_team__alfanous::search_quran_by_position",
+    "io_github_alfanous_team__alfanous::search_quran_by_themes",
+    "io_github_alfanous_team__alfanous::search_quran",
+    "io_github_alfanous_team__alfanous::search_quran_by_stats",
+    "io_ausdata__wgea_mcp::get_data",
+    "io_ausdata__wgea_mcp::describe_dataset",
+    "io_github_alfanous_team__alfanous::correct_query",
+    "io_github_alfanous_team__alfanous::get_quran_info",
+    "io_ausdata__wgea_mcp::list_curated"
+  ],
+  "identity_ranking": [
+    "io_github_alfanous_team__alfanous::search_quran_by_themes",
+    "io_ausdata__wgea_mcp::search_datasets",
+    "io_ausdata__wgea_mcp::get_data",
+    "io_ausdata__wgea_mcp::describe_dataset",
+    "io_ausdata__wgea_mcp::list_curated",
+    "io_github_alfanous_team__alfanous::search_quran_by_position",
+    "io_github_alfanous_team__alfanous::search_quran_by_stats",
+    "io_github_alfanous_team__alfanous::correct_query",
+    "io_github_alfanous_team__alfanous::search_by_word_linguistics",
+    "io_github_alfanous_team__alfanous::suggest_query"
+  ],
+  "actual_candidate_id_mapping": {
+    "io_ausdata__wgea_mcp::describe_dataset": "T016",
+    "io_ausdata__wgea_mcp::get_data": "T017",
+    "io_ausdata__wgea_mcp::latest": "T007",
+    "io_ausdata__wgea_mcp::list_curated": "T012",
+    "io_ausdata__wgea_mcp::search_datasets": "T001",
+    "io_ausdata__wgea_mcp::top_n": "T013",
+    "io_github_alfanous_team__alfanous::correct_query": "T004",
+    "io_github_alfanous_team__alfanous::get_quran_info": "T011",
+    "io_github_alfanous_team__alfanous::get_word_children_schema": "T015",
+    "io_github_alfanous_team__alfanous::list_field_values": "T008",
+    "io_github_alfanous_team__alfanous::search_by_word_linguistics": "T009",
+    "io_github_alfanous_team__alfanous::search_quran": "T005",
+    "io_github_alfanous_team__alfanous::search_quran_by_position": "T002",
+    "io_github_alfanous_team__alfanous::search_quran_by_stats": "T010",
+    "io_github_alfanous_team__alfanous::search_quran_by_themes": "T003",
+    "io_github_alfanous_team__alfanous::search_translations": "T006",
+    "io_github_alfanous_team__alfanous::suggest_query": "T014"
+  },
+  "full_true_schemas": {
+    "io_github_alfanous_team__alfanous::search_quran": {
+      "name": "io_github_alfanous_team__alfanous::search_quran",
+      "description": "Search for verses in the Holy Qur'an. The query supports Arabic text, Buckwalter transliteration, boolean operators (AND / OR / NOT), phrase search (\"…\"), wildcards (* and ?), field-specific searches (e.g. sura_id:2 aya_id:255), fuzzy matching, synonyms, antonyms, and root-level derivations. Returns a paginated list of matching verses with metadata.\n\nEXAMPLES\n  Single Arabic keyword:       query='الرحمة'\n  Buckwalter transliteration:  query='rHmn'\n  Exact phrase:                query='\"بسم الله الرحمن الرحيم\"'\n  Boolean AND:                 query='رحمة AND مغفرة'\n  Boolean OR:                  query='رحمن OR رحيم'\n  Boolean NOT:                 query='صلاة NOT زكاة'\n  Wildcard prefix:             query='رحم*'\n  Single-char wildcard:        query='رح?ة'\n  Specific verse (Ayat al-Kursi): query='sura_id:2 aya_id:255'\n  Verses from Sura Al-Fatiha:  query='*', field_filter='sura_id:1'\n  Fuzzy matching:              query='الرحمان', fuzzy=True\n  Root-level derivations:      query='>>رحم' (expands to all root-رحم forms)\n  Longest verses first:        sortedby='ayalength', reverse=True\n  With English translation:    query='الإخلاص', translation='en.sahih'\n  Revelation order:            query='توحيد', sortedby='tanzil'",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "unit": {
+            "default": "aya",
+            "title": "Unit",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "relevance",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "fuzzy": {
+            "default": false,
+            "title": "Fuzzy",
+            "type": "boolean"
+          },
+          "fuzzy_maxdist": {
+            "default": 1,
+            "title": "Fuzzy Maxdist",
+            "type": "integer"
+          },
+          "view": {
+            "default": "normal",
+            "title": "View",
+            "type": "string"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Translation"
+          },
+          "facets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Facets"
+          },
+          "field_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Field Filter"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_quranArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::search_translations": {
+      "name": "io_github_alfanous_team__alfanous::search_translations",
+      "description": "Search within Quranic translation texts (e.g. English, French, Urdu). Use this tool when the query is in a non-Arabic language or when the user wants to find verses by their translated meaning. Optionally specify a translation identifier (see get_quran_info with category='translations' for available options). Returns a paginated list of matching translation snippets with verse metadata.\n\nEXAMPLES\n  Search all translations:     query='mercy'\n  Specific English translation: query='compassion', translation='en.pickthall'\n  Sahih International:         query='forgiveness', translation='en.sahih'\n  French translation:          query='miséricorde', translation='fr.hamidullah'\n  Urdu translation:            query='رحمت', translation='ur.jalandhry'\n  Exact phrase in English:     query='\"the most merciful\"'\n  With sura filter:            query='prayer', field_filter='sura_id:2'\n  Sorted by Qur'an order:      query='paradise', sortedby='mushaf'",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Translation"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "relevance",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "fuzzy": {
+            "default": false,
+            "title": "Fuzzy",
+            "type": "boolean"
+          },
+          "fuzzy_maxdist": {
+            "default": 1,
+            "title": "Fuzzy Maxdist",
+            "type": "integer"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "facets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Facets"
+          },
+          "field_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Field Filter"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_translationsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::get_quran_info": {
+      "name": "io_github_alfanous_team__alfanous::get_quran_info",
+      "description": "Retrieve metadata about the Qur'an index and the Alfanous API. Available categories: 'chapters', 'surates', 'translations', 'recitations', 'defaults', 'domains', 'fields', 'flags', 'help_messages', 'hints', 'information', 'errors', 'ai_query_translation_rules', or 'all' for everything at once.\n\nEXAMPLES\n  List all chapter names:            category='chapters'\n  List all translation identifiers:  category='translations'\n    → returns IDs like 'en.sahih', 'en.pickthall', 'fr.hamidullah'\n  List available recitations:        category='recitations'\n  View default parameter values:     category='defaults'\n  View all valid parameter values:   category='domains'\n  List searchable index fields:      category='fields'\n  Get search tips and hints:         category='hints'\n  Get AI query translation guide:    category='ai_query_translation_rules'\n  Get everything at once:            category='all'",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "default": "all",
+            "title": "Category",
+            "type": "string"
+          }
+        },
+        "title": "get_quran_infoArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::search_quran_by_themes": {
+      "name": "io_github_alfanous_team__alfanous::search_quran_by_themes",
+      "description": "Search for Quranic verses by thematic classification. Filter by chapter (broad thematic division), topic (subject area), and/or subtopic within the Qur'an's thematic index. An optional free-text query can further narrow results. Use this tool when looking for verses on a specific theme or subject matter.\n\nEXAMPLES\n  Verses on prayer:                topic='Prayer'\n  Verses on a specific subtopic:   topic='Prayer', subtopic='Salah'\n  Broad thematic chapter:          chapter='Stories of Prophets'\n  Narrow to one prophet:           chapter='Stories of Prophets', subtopic='Prophet Ibrahim'\n  Theme + keyword filter:          chapter='Afterlife', query='جنة'\n  All available topics:            use list_field_values(field='topic') to discover valid topic names\n  Paginate results:                topic='Belief', page=2, perpage=20",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Chapter"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Topic"
+          },
+          "subtopic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtopic"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "relevance",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "view": {
+            "default": "normal",
+            "title": "View",
+            "type": "string"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "facets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Facets"
+          }
+        },
+        "title": "search_quran_by_themesArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::search_quran_by_stats": {
+      "name": "io_github_alfanous_team__alfanous::search_quran_by_stats",
+      "description": "Search for Quranic verses by statistical attributes. Filter by the number of words in a verse, the number of words or verses in a sura, or other numeric statistical fields. Accepts exact values or Whoosh range expressions (e.g. '[5 TO 10]'). Use this tool for statistical or linguistic analysis of the Qur'an.\n\nEXAMPLES\n  Verses with exactly 4 words:     words_in_verse='4'\n  Verses with 5 to 10 words:       words_in_verse='[5 TO 10]'\n  Shortest verses first:           words_in_verse='[1 TO 100]', sortedby='ayalength'\n  Longest verses first:            sortedby='ayalength', reverse=True\n  Suras with more than 200 verses: verses_in_sura='[200 TO 300]'\n  Suras with exactly 7 verses:     verses_in_sura='7'\n  Verses in a large juz:           verses_to_juz='[150 TO 200]'\n  Combine with a text query:       query='الله', words_in_verse='[3 TO 6]'",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "words_in_verse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Words In Verse"
+          },
+          "words_in_sura": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Words In Sura"
+          },
+          "verses_in_sura": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verses In Sura"
+          },
+          "verses_to_juz": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verses To Juz"
+          },
+          "suras_to_juz": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suras To Juz"
+          },
+          "verses_to_hizb": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verses To Hizb"
+          },
+          "suras_to_hizb": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suras To Hizb"
+          },
+          "suras_to_ruku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suras To Ruku"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "relevance",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "view": {
+            "default": "normal",
+            "title": "View",
+            "type": "string"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "facets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Facets"
+          }
+        },
+        "title": "search_quran_by_statsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::search_quran_by_position": {
+      "name": "io_github_alfanous_team__alfanous::search_quran_by_position",
+      "description": "Search for Quranic verses by their structural position. Filter by sura (chapter) number, verse number, juz (part), hizb, ruku, or page. Accepts exact values or Whoosh range expressions (e.g. '[2 TO 5]'). Use this tool to retrieve verses from a specific location or range within the Qur'an's structural divisions.\n\nEXAMPLES\n  A single verse (Ayat al-Kursi):  sura_number='2', verse_number='255'\n  All verses of Sura Al-Fatiha:    sura_number='1'\n  Suras 2 through 4:               sura_number='[2 TO 4]'\n  All verses in the first juz:     juz='1'\n  First three juz:                 juz='[1 TO 3]'\n  Verses on a specific mushaf page: page='50'\n  Pages 1 to 5 of the mushaf:      page='[1 TO 5]'\n  Verse by global ID:              global_id='1' (Al-Fatiha:1)\n  Verses 1–7 of Sura Al-Baqarah:  sura_number='2', verse_number='[1 TO 7]'\n  Keyword within a sura range:     query='رحمة', sura_number='[1 TO 10]'\n  Reverse (last verse first):      sura_number='114', reverse=True",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "sura_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sura Number"
+          },
+          "verse_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verse Number"
+          },
+          "global_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Global Id"
+          },
+          "juz": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Juz"
+          },
+          "hizb": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hizb"
+          },
+          "ruku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ruku"
+          },
+          "rub": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rub"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "page_int": {
+            "default": 1,
+            "title": "Page Int",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "mushaf",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "view": {
+            "default": "normal",
+            "title": "View",
+            "type": "string"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "facets": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Facets"
+          }
+        },
+        "title": "search_quran_by_positionArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::suggest_query": {
+      "name": "io_github_alfanous_team__alfanous::suggest_query",
+      "description": "Get auto-completion suggestions for a partial Quranic search query. Useful for helping users refine their queries or correct spelling.\n\nEXAMPLES\n  Suggest completions for 'رحم':   query='رحم'\n    → may return 'رحمة', 'رحمن', 'رحيم', …\n  Suggest completions for 'Allh':  query='Allh', unit='aya' (Buckwalter prefix)\n  Suggest word-index completions:  query='رحم', unit='word'\n  Suggest translation completions: query='merc', unit='translation'",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "unit": {
+            "default": "aya",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "suggest_queryArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::correct_query": {
+      "name": "io_github_alfanous_team__alfanous::correct_query",
+      "description": "Correct spelling mistakes in a Quranic search query. Uses the Whoosh query corrector to replace unknown terms with the closest matching terms found in the index vocabulary. Returns the original query alongside the best corrected version. When the query is already valid the corrected string is identical to the original. Useful as a pre-processing step before calling search_quran.\n\nEXAMPLES\n  Misspelled Arabic:   query='الرخمن'  → corrected: 'الرحمن'\n  Misspelled Buckwalter: query='rHmAn'  → corrected to nearest term\n  Already correct:     query='الرحمن'  → corrected equals original\n  Multi-term query:    query='رحمة مغفره' → corrects each term\n  Typical workflow:    1) correct_query('الرخمن')  2) search_quran(corrected_term)",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "unit": {
+            "default": "aya",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "correct_queryArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::search_by_word_linguistics": {
+      "name": "io_github_alfanous_team__alfanous::search_by_word_linguistics",
+      "description": "Search Quranic word occurrences by their morphological and linguistic properties. Each word token in the Qur'an is indexed with its part of speech, grammatical type, Arabic root, lemma, gender, number, person, verb aspect, voice, nominal state, derivation, and more. Use this tool for linguistic analysis — e.g. find all nouns derived from a specific root, all verbs in the passive voice, or all words with a particular part of speech. An optional free-text query can also search the vocalized or unvocalized word form directly.\n\nEXAMPLES\n  All words from root رحم:             root='رحم'\n  All verb occurrences:                pos='فعل'\n  All passive verbs:                   pos='فعل', voice='PASS'\n  Passive verbs from root كتب:         root='كتب', voice='PASS'\n  Perfect-tense verbs:                 aspect='PERF'\n  Imperfect (present/future) verbs:    aspect='IMPF'\n  Imperative verbs:                    aspect='IMPV'\n  Form-II verbs:                       pos='فعل', form='(II)'\n  Plural nouns:                        word_type='Nouns', number='P'\n  Feminine dual nouns:                 word_type='Nouns', gender='F', number='D'\n  Active participles from root عمل:    root='عمل', derivation='ACT PCPL'\n  Verbal nouns (masdar):               derivation='VN'\n  Specific vocalized form:             query='الرَّحْمَنِ'\n  Unvocalized form (any diacritics):   query='الرحمن' (searches normalized)\n  Words with lemma رَحِيم:             lemma='رَحِيم'\n  Third-person masculine singular:     person='3', gender='M', number='S'",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "pos": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pos"
+          },
+          "word_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Word Type"
+          },
+          "root": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Root"
+          },
+          "lemma": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lemma"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Gender"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Number"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Person"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Voice"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "State"
+          },
+          "derivation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Derivation"
+          },
+          "aspect": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Aspect"
+          },
+          "form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Form"
+          },
+          "page": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "perpage": {
+            "default": 10,
+            "title": "Perpage",
+            "type": "integer"
+          },
+          "sortedby": {
+            "default": "mushaf",
+            "title": "Sortedby",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "title": "Reverse",
+            "type": "boolean"
+          },
+          "highlight": {
+            "default": "bold",
+            "title": "Highlight",
+            "type": "string"
+          }
+        },
+        "title": "search_by_word_linguisticsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::get_word_children_schema": {
+      "name": "io_github_alfanous_team__alfanous::get_word_children_schema",
+      "description": "Return detailed documentation about the Quranic word children schema and how to search word-level morphological data. Covers all indexed fields (part of speech, root, lemma, gender, number, person, voice, aspect, derivation, and more), parent-child nesting logic, query syntax examples, and the relationship between word children and the aya-level tuple/derivation query plugins.\n\nWHEN TO USE\n  Call this tool before using search_by_word_linguistics for the first time to understand all available fields, accepted values, and query syntax. Also useful when constructing advanced raw queries with unit='word'.\n\nEXAMPLES OF WHAT IT DOCUMENTS\n  • All 25+ indexed fields with their types and accepted values\n  • How to compose raw word queries: pos:فعل AND voice:PASS\n  • Tuple plugin syntax: {رحم,اسم} → nouns from root رحم (unit='aya')\n  • Derivation plugin: >>مالك → all root-ملك occurrences (unit='aya')\n  • Parent-child nesting for retrieving parent verses of matching words",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_word_children_schemaArguments",
+        "type": "object"
+      }
+    },
+    "io_github_alfanous_team__alfanous::list_field_values": {
+      "name": "io_github_alfanous_team__alfanous::list_field_values",
+      "description": "Return every unique value indexed for a given field. Use this to discover available word annotation categories (part of speech, grammatical gender, number, verb aspect, voice, derivation, etc.) before calling search_by_word_linguistics, or to see the available translation identifiers before calling search_translations. Call with field='pos' for all part-of-speech tags, field='gender' for all gender values, field='trans_id' for all translation IDs, and so on. The tool also returns a catalogue of well-known word-annotation fields and translation-related fields as a convenience reference.\n\nEXAMPLES\n  All part-of-speech tags:           field='pos'\n    → returns e.g. 'اسم', 'فعل', 'حرف', 'صفة', 'ضمير'\n  All grammatical gender values:     field='gender'\n    → returns 'M', 'F'\n  All grammatical number values:     field='number'\n    → returns 'S', 'D', 'P'\n  All verb aspect values:            field='aspect'\n    → returns 'PERF', 'IMPF', 'IMPV'\n  All verb voice values:             field='voice'\n    → returns 'ACT', 'PASS'\n  All derivation types:              field='derivation'\n    → returns 'ACT PCPL', 'PASS PCPL', 'VN'\n  All verb forms:                    field='form'\n    → returns '(I)', '(II)', …, '(XII)'\n  All translation identifiers:       field='trans_id'\n    → returns e.g. 'en.sahih', 'en.pickthall', 'fr.hamidullah'\n  All translation language codes:    field='trans_lang'\n    → returns e.g. 'en', 'fr', 'ar', 'ur', 'id'",
+      "inputSchema": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "list_field_valuesArguments",
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::search_datasets": {
+      "name": "io_ausdata__wgea_mcp::search_datasets",
+      "description": "Fuzzy-search the curated WGEA dataset catalog.\n\nAll seven curated datasets cover the WGEA Public Data File: per-employer\nworkforce composition, manager movements, gender-equality policy\nanswers, parental-leave + flexible-work policies, harm-prevention\npolicies, employee support, and workplace overview.\n\nExamples:\n    # Find datasets about parental leave\n    results = await search_datasets(\"parental leave\")\n    # → [{id: 'PARENTAL_LEAVE_FLEX', ...}]\n\n    # Find workforce composition by gender\n    results = await search_datasets(\"women in management\")\n\nReturns:\n    List of DatasetSummary (id, name, description, update_frequency,\n    is_curated), ranked by relevance.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against dataset IDs, names, descriptions, and curated search keywords. Case-insensitive.",
+            "examples": [
+              "workforce composition",
+              "pay gap analysis",
+              "parental leave",
+              "sexual harassment",
+              "flexible work",
+              "managers gender",
+              "board diversity"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance.",
+            "examples": [
+              5,
+              10
+            ],
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::describe_dataset": {
+      "name": "io_ausdata__wgea_mcp::describe_dataset",
+      "description": "Describe a dataset's filterable dimensions, returnable measures, units, and source.\n\nUse this before calling get_data on a new dataset — it tells you the\nvalid filter keys ('employer_name', 'anzsic_division', 'gender', ...),\nenumerated filter values where they exist (e.g. 'women' → 'Women'),\nmeasure aliases ('n_employees'), and the canonical source URL.\n\nReturns:\n    DatasetDetail with id, name, description, period_coverage, list of\n    dimensions, list of measures, source_url, and the resolved\n    reporting year label.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search endpoint or search tool to discover, or the list-curated endpoint/tool to enumerate. Case-insensitive.",
+            "examples": [
+              "WORKFORCE_COMPOSITION",
+              "WORKFORCE_MANAGEMENT",
+              "GENDER_EQUALITY_ACTIONS",
+              "PARENTAL_LEAVE_FLEX",
+              "HARM_PREVENTION",
+              "EMPLOYEE_SUPPORT",
+              "WORKPLACE_OVERVIEW"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::get_data": {
+      "name": "io_ausdata__wgea_mcp::get_data",
+      "description": "Query a curated WGEA dataset and return observations.\n\nExamples:\n    # Gender breakdown at Commonwealth Bank\n    resp = await get_data(\n        \"WORKFORCE_COMPOSITION\",\n        filters={\"employer_name\": \"Commonwealth Bank\"},\n    )\n\n    # Promotions to manager by gender at Westpac in 2024-25\n    resp = await get_data(\n        \"WORKFORCE_MANAGEMENT\",\n        filters={\"employer_name\": \"Westpac\", \"movement_type\": \"Promotions\",\n                 \"manager_category\": \"Managers\"},\n    )\n\n    # Which employers in mining set gender targets?\n    resp = await get_data(\n        \"GENDER_EQUALITY_ACTIONS\",\n        filters={\"anzsic_division\": \"Mining\",\n                 \"section\": \"Gender Pay Gap\",\n                 \"response\": \"Yes\"},\n    )\n\n    # Sexual harassment policy responses across financial services\n    resp = await get_data(\n        \"HARM_PREVENTION\",\n        filters={\"anzsic_division\": \"Financial and Insurance Services\",\n                 \"subsection\": \"Sexual Harassment\"},\n    )\n\nReturns:\n    DataResponse with records (or csv), unit, reporting_year, row_count,\n    source URL, the actual download_url used, \"did you mean?\" fuzzy hints\n    if the employer-name filter didn't match exactly, and CC-BY 3.0 AU\n    attribution.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search or list-curated endpoint/tool to discover.",
+            "examples": [
+              "WORKFORCE_COMPOSITION",
+              "WORKFORCE_MANAGEMENT",
+              "GENDER_EQUALITY_ACTIONS",
+              "PARENTAL_LEAVE_FLEX",
+              "HARM_PREVENTION"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. Keys are plain-English aliases from the dataset's describe_dataset response. Values are matched against the source data; pass a list to OR across values. Permissive dimensions (e.g. employer_name, question_text) accept any string and support fuzzy matching — try {'employer_name': 'CBA'} or {'employer_name': 'commonwealth*'} for wildcard substring search.",
+            "examples": [
+              {
+                "employer_name": "Commonwealth Bank"
+              },
+              {
+                "anzsic_division": "Mining"
+              },
+              {
+                "employer_name": "CBA",
+                "gender": "women"
+              },
+              {
+                "employer_name": [
+                  "CBA",
+                  "NAB",
+                  "Westpac",
+                  "ANZ"
+                ]
+              },
+              {
+                "response": "Yes",
+                "section": "Gender Pay Gap"
+              }
+            ]
+          },
+          "start_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start reporting year. Format: 'YYYY-YY' (e.g. '2023-24') or 'YYYY' (matched against WGEA's reporting_year column). Bare int years like 2023 are coerced to '2023' automatically.",
+            "examples": [
+              "2023-24",
+              "2024-25",
+              "2023",
+              2023
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end reporting year. Same format as start_period.",
+            "examples": [
+              "2024-25",
+              "2025-26",
+              2024
+            ]
+          },
+          "format": {
+            "default": "records",
+            "description": "Response shape. 'records' (default): flat list of observations. 'series': grouped by measure. 'csv': pandas CSV string in `csv` field.",
+            "enum": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "examples": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "type": "string"
+          },
+          "max_rows": {
+            "anyOf": [
+              {
+                "maximum": 10000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cap on returned rows after filtering. Default 2000. Max 10000. Tighten filters to narrow further.",
+            "examples": [
+              100,
+              500,
+              2000
+            ]
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::latest": {
+      "name": "io_ausdata__wgea_mcp::latest",
+      "description": "Return rows from the most recent WGEA reporting year for a dataset.\n\nTrims to the single latest reporting_year — useful for \"what's the\ncurrent gender breakdown at CBA?\" without having to remember WGEA's\nannual cadence.\n\nExamples:\n    # Latest workforce composition at CBA\n    resp = await latest(\"WORKFORCE_COMPOSITION\",\n                        filters={\"employer_name\": \"Commonwealth Bank\"})\n\n    # Cap rows (portfolio-standard name)\n    resp = await latest(\"WORKFORCE_COMPOSITION\",\n                        filters={\"anzsic_division\": \"Mining\"}, limit=100)\n\n    # Legacy alias still works\n    resp = await latest(\"WORKFORCE_COMPOSITION\",\n                        filters={\"anzsic_division\": \"Mining\"}, max_rows=100)\n\nParameter notes:\n    - Prefer `limit` (portfolio-standard; matches asic-mcp's\n      `latest(..., limit)` parameter).\n    - `max_rows` retained as legacy alias.\n    - Supplying both raises ValueError — pick one.\n    - `get_data()` keeps `max_rows` unchanged (separate surface, separate\n      concern).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID.",
+            "examples": [
+              "WORKFORCE_COMPOSITION",
+              "WORKFORCE_MANAGEMENT",
+              "PARENTAL_LEAVE_FLEX"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Same filter shape as get_data. Useful for narrowing to one employer.",
+            "examples": [
+              {
+                "employer_name": "Commonwealth Bank"
+              },
+              {
+                "employer_name": "QANTAS",
+                "manager_category": "Manager"
+              },
+              {
+                "anzsic_division": "Retail Trade"
+              }
+            ]
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 10000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Cap on returned rows (portfolio-standard name). Default 2000, max 10000. Mutually exclusive with the legacy `max_rows` alias — supplying both raises ValueError.",
+            "examples": [
+              100,
+              500,
+              2000
+            ]
+          },
+          "max_rows": {
+            "anyOf": [
+              {
+                "maximum": 10000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Legacy alias for `limit` — retained for backward compatibility (wgea-mcp <= 0.4.x). Prefer `limit` for cross-sister consistency with asic-mcp's `latest(..., limit)` parameter. Same semantics as `limit`. Supplying both raises ValueError.",
+            "examples": [
+              100,
+              500,
+              2000
+            ]
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::top_n": {
+      "name": "io_ausdata__wgea_mcp::top_n",
+      "description": "Return the N rows with the largest (or smallest) value of a measure.\n\nRanks across one WGEA reporting year (the latest by default, or a\nspecific year via `reporting_year=`). This is the most common agent\nworkflow — \"show me the top 10 X by Y\" — collapsed into a single\nserver-side call: rank-and-slice happens on the server so the agent\nnever has to fetch a full table just to take the top of it.\n\nExamples:\n    # 10 employers with the most women managers (latest reporting year)\n    top_n(\"WORKFORCE_COMPOSITION\", \"n_employees\", n=10,\n          filters={\"gender\": \"Women\", \"manager_category\": \"Manager\"})\n\n    # 5 ANZSIC divisions with the fewest Yes responses on Gender Pay Gap\n    top_n(\"GENDER_EQUALITY_ACTIONS\", \"n_responses\", n=5, direction=\"bottom\",\n          filters={\"section\": \"Gender Pay Gap\", \"response\": \"Yes\"})\n\n    # Top 5 employers in Mining by total workforce in 2023-24\n    top_n(\"WORKFORCE_COMPOSITION\", \"n_employees\", n=5,\n          filters={\"anzsic_division\": \"Mining\"},\n          reporting_year=\"2023-24\")\n\nReturns:\n    DataResponse with at most `n` records, sorted by `measure` value\n    in the requested direction. Other fields (reporting_year, unit,\n    attribution) match a regular get_data call.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "Curated dataset ID. Use the search or list-curated endpoint/tool to discover.",
+            "examples": [
+              "WORKFORCE_COMPOSITION",
+              "WORKFORCE_MANAGEMENT",
+              "GENDER_EQUALITY_ACTIONS",
+              "PARENTAL_LEAVE_FLEX",
+              "HARM_PREVENTION"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "Numeric measure column to rank by. WGEA measures are `n_employees` (WORKFORCE_COMPOSITION, WORKFORCE_MANAGEMENT) or `n_responses` (the other five questionnaire datasets). Use the describe endpoint or describe tool to confirm.",
+            "examples": [
+              "n_employees",
+              "n_responses"
+            ],
+            "type": "string"
+          },
+          "n": {
+            "default": 10,
+            "description": "How many top (or bottom) rows to return.",
+            "examples": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional dimension filters, same shape as get_data.",
+            "examples": [
+              {
+                "gender": "Women",
+                "manager_category": "Manager"
+              },
+              {
+                "anzsic_division": "Mining"
+              },
+              {
+                "response": "Yes",
+                "section": "Gender Pay Gap"
+              }
+            ]
+          },
+          "direction": {
+            "default": "top",
+            "description": "'top' returns the N rows with the LARGEST measure values (highest n_employees, biggest n_responses, etc.). 'bottom' returns the SMALLEST.",
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "examples": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          },
+          "reporting_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional single WGEA reporting year to restrict the ranking to. Format: 'YYYY-YY' (e.g. '2024-25') or 'YYYY' (e.g. '2024'). Defaults to the latest reporting year present in the data so the rank is a clean 'top N at the current reporting year' view.",
+            "examples": [
+              "2024-25",
+              "2023-24",
+              "2024",
+              2024
+            ]
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__wgea_mcp::list_curated": {
+      "name": "io_ausdata__wgea_mcp::list_curated",
+      "description": "List every curated dataset ID in this version of wgea-mcp.\n\nReturns:\n    Sorted list of dataset IDs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  "source_trace_id": "0af2dc9c-1bcc-40bf-994c-cc62b334e693",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

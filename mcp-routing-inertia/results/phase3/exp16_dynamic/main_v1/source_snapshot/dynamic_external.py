@@ -1,0 +1,123 @@
+"""Independent recorded-world routing on pinned DynamicMCPBench public traces."""
+import collections
+from datetime import datetime
+import json
+import logging
+import numpy as np
+import pandas as pd
+from .common import ROOT,load,dump,start,estimate,holm,finish
+from .exp13 import pair_metrics
+from ..phase2.core import append_rows
+from ..phase2.history import Tokens,components,render,FACTORS
+from ..phase2.engine import CachedDense
+from ..retrieval import Library,tool_text,tokenize,INSTRUCTION,order,rrf
+
+CFG=ROOT/'configs/phase3_external_dynamic.json'
+RAW=ROOT/'data/raw/phase3/external_candidates/TokenWasteGroup__DynamicMCPBench'
+def stamp(text):return datetime.fromisoformat(text.replace('Z','+00:00'))
+def batch_trace(trace):
+    menu={};mapping={}
+    for server,tools in trace['tool_specs'].items():
+        for tool in tools:
+            name=server+'::'+tool['name'];assert name not in menu
+            menu[name]=dict(name=name,description=tool.get('description'),inputSchema=tool['input_schema']);mapping[name]=server
+    batches=[]
+    for step in sorted(trace['steps'],key=lambda x:(stamp(x['started_at']),x['step_id'])):
+        begin=stamp(step['started_at']);end=stamp(step['ended_at']);assert end>=begin
+        call=dict(name=step['server_id']+'::'+step['tool_name'],arguments=step['arguments'],observation=step['result'],
+            successful=step['status']=='success' and not (step['result'] or {}).get('isError',False),source_step_id=step['step_id'])
+        assert call['name'] in menu
+        if batches and begin<batches[-1]['end']:
+            batches[-1]['calls'].append(call);batches[-1]['end']=max(batches[-1]['end'],end)
+        else:batches.append(dict(begin=begin,end=end,calls=[call]))
+    return menu,mapping,batches
+
+def prepare():
+    specs={x['source_trace_id']:x for x in map(json.loads,(RAW/'specs.jsonl').read_text(encoding='utf8').splitlines())}
+    assert len(specs)==1845
+    tasks=[];exclusions=[];profile=collections.Counter()
+    for line in (RAW/'traces.jsonl').open(encoding='utf8'):
+        trace=json.loads(line)
+        if trace['trace_id'] not in specs:continue
+        spec=specs[trace['trace_id']]
+        try:menu,mapping,batches=batch_trace(trace)
+        except Exception as exc:
+            exclusions.append(dict(task_id=spec['task_id'],reason='unreliable_trace',error=repr(exc)));continue
+        task=dict(task_id=spec['task_id'],source_trace_id=trace['trace_id'],user_query=spec['prompt'],schemas=menu,mapping=mapping,
+                  batches=[dict(calls=b['calls']) for b in batches])
+        profile['tasks']+=1;profile['calls']+=sum(len(b['calls']) for b in batches);profile['parallel_batches']+=sum(len(b['calls'])>1 for b in batches)
+        tasks.append(task)
+    destination=ROOT/'data/processed/phase3/dynamic';destination.mkdir(parents=True,exist_ok=True)
+    dump(destination/'tasks.json',tasks);dump(destination/'parser_exclusions.json',exclusions)
+    dump(destination/'profile.json',dict(counts=dict(profile),raw_specs=len(specs),eligible_trace_tasks=len(tasks),parser_exclusions=len(exclusions),reference='Observed successful calls, not exclusive action correctness',
+        source_revision=load(ROOT/'data/metadata/phase3/external/TokenWasteGroup__DynamicMCPBench/info.json')['sha']))
+    return tasks,exclusions
+
+def run():
+    cfg=load(CFG);out=start('exp16_dynamic','main_v1',cfg);tasks,exclusions=prepare();tok=Tokens();dense=CachedDense(cfg)
+    raw_rows=[];summaries=[];input_audit=[]
+    for ti,task in enumerate(tasks):
+        menu=task['schemas'];mapping=task['mapping'];ids=sorted(menu)
+        plans=[];samples=[]
+        for index,batch in enumerate(task['batches']):
+            if index==0:continue
+            if not all(c['successful'] for c in batch['calls']):
+                exclusions.append(dict(task_id=task['task_id'],step_id=index,reason='failed_reference_target_batch'));continue
+            history=task['batches'][:index];old={c['name'] for c in history[-1]['calls']};seen={c['name'] for b in history for c in b['calls']};refs={c['name'] for c in batch['calls']}
+            oldservers={mapping[t] for t in old};targets={mapping[t] for t in refs}
+            group='repeat_tool' if refs & old else 'switch_same_server' if targets & oldservers else 'switch_across_servers'
+            values,audit=components(history,cfg['budgets'],tok)
+            inputs={condition:render(task['user_query'],values,condition) for condition in FACTORS}
+            if max(tok.n(INSTRUCTION+text,special=True) for text in inputs.values())>512:
+                exclusions.append(dict(task_id=task['task_id'],step_id=index,reason='fixed_budget_context_overflow'));continue
+            input_audit.extend(dict(task_id=task['task_id'],step_id=index,**a) for a in audit)
+            sample=dict(task_id=task['task_id'],step_id=index,subgroup=group,old=old,seen=seen,refs=refs,oldservers=oldservers,targetservers=targets,inputs=inputs)
+            samples.append(sample);plans.extend(inputs.values())
+        if not samples:continue
+        library=Library(ids,[tool_text(menu[name]) for name in ids],dense,cfg)
+        vectors=dict(zip(plans,dense.query(plans)));task_rows=[];rankings=[]
+        docs_truncated=sum(tok.n(tool_text(menu[name]),special=True)>512 for name in ids)
+        for sample in samples:
+            ranks={router:{} for router in ['bm25','bge','hybrid']}
+            for condition,text in sample['inputs'].items():
+                bge_bm,emb=library.score(text,vectors[text]);scores=dict(bm25=bge_bm,bge=emb,hybrid=rrf([bge_bm,emb],cfg['rrf_k']))
+                for router,score in scores.items():
+                    ranks[router][condition]=[ids[i] for i in order(score)]
+                    rankings.append(dict(task_id=task['task_id'],step_id=sample['step_id'],router=router,condition=condition,
+                        ranking=ranks[router][condition],scores=np.asarray(score).tolist(),actual_input=text,input_tokens=tok.n(INSTRUCTION+text,special=True),
+                        reference_tools=sorted(sample['refs']),previous_tools=sorted(sample['old']),seen_tools=sorted(sample['seen']),mapping=mapping))
+            for router,conditions in ranks.items():
+                for low,high in cfg['identity_pairs']:
+                    before=conditions[low];after=conditions[high]
+                    rb={t:i+1 for i,t in enumerate(before)};rh={t:i+1 for i,t in enumerate(after)}
+                    unused_old=[t for t in ids if t not in sample['seen'] and mapping[t] in sample['oldservers']]
+                    unused_other=[t for t in ids if t not in sample['seen'] and mapping[t] not in sample['oldservers']]
+                    old_prom=np.mean([rb[t]-rh[t] for t in unused_old]) if unused_old else np.nan
+                    other_prom=np.mean([rb[t]-rh[t] for t in unused_other]) if unused_other else np.nan
+                    for kval in cfg['ks']:
+                        k=len(ids) if kval=='All' else min(kval,len(ids))
+                        task_rows.append(dict(task_id=task['task_id'],step_id=sample['step_id'],router=router,pair=low+'->'+high,k=str(kval),effective_k=k,
+                            subgroup=sample['subgroup'],menu_size=len(ids),document_truncated_count=docs_truncated,old_unused_count=len(unused_old),other_unused_count=len(unused_other),
+                            old_promotion=old_prom,other_promotion=other_prom,spillover_difference=old_prom-other_prom,
+                            **pair_metrics(before,after,k,sample,mapping)))
+        append_rows(out/'raw_rankings.jsonl',rankings);append_rows(out/'paired_rows.jsonl',task_rows);raw_rows.extend(task_rows)
+        if ti%50==0:logging.info('External task %s/%s; evaluated steps %s',ti+1,len(tasks),len(samples));dense.save()
+    dense.save();dump(out/'excluded_samples.json',exclusions);pd.DataFrame(input_audit).to_parquet(out/'input_length_audit.parquet',index=False)
+    frame=pd.DataFrame(raw_rows).groupby(['task_id','step_id','router','k','subgroup']).mean(numeric_only=True).reset_index()
+    metrics=[c for c in frame if c.startswith(('base_','history_','delta_')) or c in ['gain','harm','server_exclusion','unused_old_new_count','crowd_server','crowd_reference','old_promotion','other_promotion','spillover_difference']]
+    ci=[]
+    for (router,k,group),g in frame.groupby(['router','k','subgroup']):
+        for metric in metrics:ci.append(dict(router=router,k=k,subgroup=group,metric=metric,**estimate(g,g[metric],cfg)))
+    ci=pd.DataFrame(ci);summary=frame.groupby(['router','k','subgroup'])[metrics].mean().reset_index()
+    primary=ci[(ci.k=='5')&(ci.subgroup=='switch_across_servers')&ci.metric.isin(['delta_hit','delta_server_hit','unused_old_new_count','server_exclusion'])].copy()
+    within=[]
+    for router,g in frame[(frame.k=='5')&frame.subgroup.isin(['switch_same_server','switch_across_servers'])].groupby('router'):
+        wide=g.groupby(['task_id','subgroup']).delta_hit.mean().unstack().dropna();v=wide.switch_across_servers-wide.switch_same_server
+        within.append(dict(router=router,k='5',subgroup='within_task',metric='cross_minus_same_hit5',**estimate(pd.DataFrame({'task_id':v.index}),v.to_numpy(),cfg)))
+    primary=pd.concat([primary,pd.DataFrame(within)],ignore_index=True);primary['family']='external_dynamic_15';holm(primary).to_csv(out/'primary_holm.csv',index=False)
+    finish(out,frame,summary,ci,dict(status='completed',tasks=frame.task_id.nunique(),steps=len(frame[['task_id','step_id']].drop_duplicates()),
+        groups=frame[frame.router=='bge'][frame.k=='5'].subgroup.value_counts().to_dict(),exclusions=len(exclusions),external_source='DynamicMCPBench fixed revision',
+        causal_limit='Model-generated released reference paths; exploratory goal task rewritten after trace generation, not live execution replication; alternatives may be useful',
+        parallel='Only completed prior interval batches; overlapping target calls are one reference set',primary_family_size=15))
+    return out
+if __name__=='__main__':print(run())

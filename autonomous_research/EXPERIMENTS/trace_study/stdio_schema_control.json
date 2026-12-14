@@ -1,0 +1,350 @@
+{
+  "installed": {
+    "schemas": {
+      "read_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_text_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_media_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_multiple_files": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "write_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "edit_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "create_directory": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_directory": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_directory_with_sizes": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "directory_tree": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "move_file": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "search_files": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "get_file_info": {
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_allowed_directories": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "test_results": {
+      "write": {
+        "isError": false,
+        "text": "Successfully wrote to [temporary]\\example.txt"
+      },
+      "typed_read": {
+        "isError": false,
+        "text": "abc"
+      },
+      "bad_read": {
+        "isError": true,
+        "text": "Error: Invalid arguments for read_text_file: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"head\"\n    ],\n    \"message\": \"Invalid input: expected number, received string\"\n  }\n]"
+      },
+      "bad_edit": {
+        "isError": true,
+        "text": "Error: Invalid arguments for edit_file: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"edits\"\n    ],\n    \"message\": \"Invalid input: expected array, received string\"\n  }\n]"
+      },
+      "typed_edit": {
+        "isError": false,
+        "text": "```diff\nIndex: [temporary]\\example.txt\n===================================================================\n--- [temporary]\\example.txt\toriginal\n+++ [temporary]\\example.txt\tmodified\n@@ -1,2 +1,2 @@\n-abc\n+xyz\n def\n```\n\n"
+      }
+    },
+    "correct_final_file": true,
+    "lock_sha256": "23cb94f12bc92a9c06e129c4e46a059258043e35234d45ec7e3169e465842048"
+  },
+  "pinned": {
+    "schemas": {
+      "read_file": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "tail": {
+            "type": "number",
+            "description": "If provided, returns only the last N lines of the file"
+          },
+          "head": {
+            "type": "number",
+            "description": "If provided, returns only the first N lines of the file"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_text_file": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "tail": {
+            "type": "number",
+            "description": "If provided, returns only the last N lines of the file"
+          },
+          "head": {
+            "type": "number",
+            "description": "If provided, returns only the first N lines of the file"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_media_file": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "read_multiple_files": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "write_file": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "edit_file": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "oldText": {
+                  "type": "string",
+                  "description": "Text to search for - must match exactly"
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "Text to replace with"
+                }
+              },
+              "required": [
+                "oldText",
+                "newText"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": false,
+            "description": "Preview changes using git-style diff format"
+          }
+        },
+        "required": [
+          "path",
+          "edits"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "create_directory": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_directory": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_directory_with_sizes": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "name",
+              "size"
+            ],
+            "default": "name",
+            "description": "Sort entries by name or size"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "directory_tree": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "move_file": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "search_files": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "excludePatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "get_file_info": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "list_allowed_directories": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "test_results": {
+      "write": {
+        "isError": false,
+        "text": "Successfully wrote to [temporary]\\example.txt"
+      },
+      "typed_read": {
+        "isError": false,
+        "text": "abc"
+      },
+      "bad_read": {
+        "isError": true,
+        "text": "Error: Invalid arguments for read_text_file: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"string\",\n    \"path\": [\n      \"head\"\n    ],\n    \"message\": \"Expected number, received string\"\n  }\n]"
+      },
+      "bad_edit": {
+        "isError": true,
+        "text": "Error: Invalid arguments for edit_file: [\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"string\",\n    \"path\": [\n      \"edits\"\n    ],\n    \"message\": \"Expected array, received string\"\n  }\n]"
+      },
+      "typed_edit": {
+        "isError": false,
+        "text": "```diff\nIndex: [temporary]\\example.txt\n===================================================================\n--- [temporary]\\example.txt\toriginal\n+++ [temporary]\\example.txt\tmodified\n@@ -1,2 +1,2 @@\n-abc\n+xyz\n def\n```\n\n"
+      }
+    },
+    "correct_final_file": true,
+    "lock_sha256": "565fabc43743e486b3e24b69421f10c19c8e220366e8f7cef0a9b815f39572ef"
+  }
+}

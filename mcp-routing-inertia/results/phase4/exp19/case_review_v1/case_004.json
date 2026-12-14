@@ -1,0 +1,1354 @@
+{
+  "case_id": "case_004",
+  "selection": "Fixed hash,5CrossGain+5CrossHarm/model; not prevalence sample",
+  "model": "qwen3_8b",
+  "event": "gain",
+  "task_id": "6e0e3a43-1ddf-4cee-9d90-1eea4b4bfa44",
+  "step_id": 10,
+  "background": "no_AO",
+  "menu_seed": 1,
+  "user_query": "Find the top 5 Australian regions by unemployment rate, then search the codebase for any existing implementations or utilities related to those region names to understand how they're handled in the code. The code search environment may need a project path set up before searching.",
+  "actual_history_prefix": [
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Error calling tool 'top_n': Dataset 'LF' not found (ABS API request failed (ConnectError)). Use the search endpoint or search tool to discover valid dataset IDs.",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          },
+          "successful": false,
+          "source_step_id": 0
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::latest",
+          "arguments": {
+            "dataset_id": "LF",
+            "filters": {
+              "measure": "unemployment_rate"
+            }
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Error calling tool 'latest': Dataset 'LF' not found (ABS API request failed (ConnectError)). Use the search endpoint or search tool to discover valid dataset IDs.",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          },
+          "successful": false,
+          "source_step_id": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::search_datasets",
+          "arguments": {
+            "query": "unemployment"
+          },
+          "observation": {
+            "meta": {
+              "fastmcp": {
+                "wrap_result": true
+              }
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"LF\",\"name\":\"Labour Force\",\"description\":\"Dataset: LF. Headline estimates of employment, unemployment, underemployment, participation and hours worked from the monthly Labour Force Survey. Unit of measure: Persons/rate/ratio/percent. Geographic coverage: Australia/State. Catalogue number: 6202.0\",\"is_curated\":true,\"relevance\":100.0},{\"id\":\"LF_AGE\",\"name\":\"Labour Force by Age Group\",\"description\":\"Dataset: LF_AGES. Estimates of employment, unemployment, underemployment, participation and hours worked from the monthly Labour Force Survey. Unit of measure: Persons/rate/ratio/percent. Geographic coverage: Australia/State. Catalogue number: 6202.0\",\"is_curated\":true,\"relevance\":100.0},{\"id\":\"AWE\",\"name\":\"Average Weekly Earnings\",\"description\":\"Dataset: AWE. Survey conducted biannually, in May and November, to measure the level of average gross weekly earnings associated with employees. While AWE is not designed to produce movement in earnings data, the frequency of collection supports a time series of these level estimates. Unit of measure: AUD. Geographic coverage: Australia/State. Catalogue number: 6302.0\",\"is_curated\":true,\"relevance\":45.6},{\"id\":\"ABS_C16_G51_LGA\",\"name\":\"Census 2016, G51 Industry of employment by age by sex (LGA)\",\"description\":\"Dataset: ABS_C16_G51_LGA. Census 2016 LGA based data for Total Industry of employment by age by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":44.9},{\"id\":\"ABS_C16_G51_SA\",\"name\":\"Census 2016, G51 Industry of employment by age by sex (SA2+)\",\"description\":\"Dataset: ABS_C16_G51_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Total Industry of employment by age by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":44.9},{\"id\":\"ABS_C16_G53_LGA\",\"name\":\"Census 2016, G53 Industry of employment by occupation (LGA)\",\"description\":\"Dataset: ABS_C16_G53_LGA. Census 2016 LGA based data for Industry of employment by occupation, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":44.3},{\"id\":\"ABS_C16_G53_SA\",\"name\":\"Census 2016, G53 Industry of employment by occupation (SA2+)\",\"description\":\"Dataset: ABS_C16_G53_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Industry of employment by occupation, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":44.3},{\"id\":\"ERP_Q\",\"name\":\"Estimated Resident Population (quarterly)\",\"description\":\"Dataset: ERP_Q. Statistics about the population and components of change (births, deaths, migration) for Australia's capital cities and regions. Unit of measure: Persons/Percent. Geographic coverage: Australia/State. Catalogue number: 3101.0\",\"is_curated\":true,\"relevance\":43.4},{\"id\":\"ABS_C16_G52_LGA\",\"name\":\"Census 2016, G52 Industry of employment by hours worked by sex (LGA)\",\"description\":\"Dataset: ABS_C16_G52_LGA. Census 2016 LGA based data for Total Industry of employment by hours worked by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":43.3},{\"id\":\"ABS_C16_G52_SA\",\"name\":\"Census 2016, G52 Industry of employment by hours worked by sex (SA2+)\",\"description\":\"Dataset: ABS_C16_G52_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Total Industry of employment by hours worked by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0\",\"is_curated\":false,\"relevance\":43.3}]",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "id": "LF",
+                  "name": "Labour Force",
+                  "description": "Dataset: LF. Headline estimates of employment, unemployment, underemployment, participation and hours worked from the monthly Labour Force Survey. Unit of measure: Persons/rate/ratio/percent. Geographic coverage: Australia/State. Catalogue number: 6202.0",
+                  "is_curated": true,
+                  "relevance": 100.0
+                },
+                {
+                  "id": "LF_AGE",
+                  "name": "Labour Force by Age Group",
+                  "description": "Dataset: LF_AGES. Estimates of employment, unemployment, underemployment, participation and hours worked from the monthly Labour Force Survey. Unit of measure: Persons/rate/ratio/percent. Geographic coverage: Australia/State. Catalogue number: 6202.0",
+                  "is_curated": true,
+                  "relevance": 100.0
+                },
+                {
+                  "id": "AWE",
+                  "name": "Average Weekly Earnings",
+                  "description": "Dataset: AWE. Survey conducted biannually, in May and November, to measure the level of average gross weekly earnings associated with employees. While AWE is not designed to produce movement in earnings data, the frequency of collection supports a time series of these level estimates. Unit of measure: AUD. Geographic coverage: Australia/State. Catalogue number: 6302.0",
+                  "is_curated": true,
+                  "relevance": 45.6
+                },
+                {
+                  "id": "ABS_C16_G51_LGA",
+                  "name": "Census 2016, G51 Industry of employment by age by sex (LGA)",
+                  "description": "Dataset: ABS_C16_G51_LGA. Census 2016 LGA based data for Total Industry of employment by age by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 44.9
+                },
+                {
+                  "id": "ABS_C16_G51_SA",
+                  "name": "Census 2016, G51 Industry of employment by age by sex (SA2+)",
+                  "description": "Dataset: ABS_C16_G51_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Total Industry of employment by age by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 44.9
+                },
+                {
+                  "id": "ABS_C16_G53_LGA",
+                  "name": "Census 2016, G53 Industry of employment by occupation (LGA)",
+                  "description": "Dataset: ABS_C16_G53_LGA. Census 2016 LGA based data for Industry of employment by occupation, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 44.3
+                },
+                {
+                  "id": "ABS_C16_G53_SA",
+                  "name": "Census 2016, G53 Industry of employment by occupation (SA2+)",
+                  "description": "Dataset: ABS_C16_G53_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Industry of employment by occupation, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 44.3
+                },
+                {
+                  "id": "ERP_Q",
+                  "name": "Estimated Resident Population (quarterly)",
+                  "description": "Dataset: ERP_Q. Statistics about the population and components of change (births, deaths, migration) for Australia's capital cities and regions. Unit of measure: Persons/Percent. Geographic coverage: Australia/State. Catalogue number: 3101.0",
+                  "is_curated": true,
+                  "relevance": 43.4
+                },
+                {
+                  "id": "ABS_C16_G52_LGA",
+                  "name": "Census 2016, G52 Industry of employment by hours worked by sex (LGA)",
+                  "description": "Dataset: ABS_C16_G52_LGA. Census 2016 LGA based data for Total Industry of employment by hours worked by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: LGA2016. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 43.3
+                },
+                {
+                  "id": "ABS_C16_G52_SA",
+                  "name": "Census 2016, G52 Industry of employment by hours worked by sex (SA2+)",
+                  "description": "Dataset: ABS_C16_G52_SA. ASGS 2016 Australia/State/GCCSA/SA4/SA3/SA2 based data for Total Industry of employment by hours worked by sex, for the 2016 Census of Population and Housing. Unit of measure: Count of all persons on Census night, based on place of usual residence. Excludes Overseas Visitors. Geographic coverage: Australia/State/GCCSA/SA4/SA3/SA2. Catalogue number: 2916.0",
+                  "is_curated": false,
+                  "relevance": 43.3
+                }
+              ]
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 2
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":5,\"records\":[{\"period\":\"2026-04\",\"value\":5.84845028,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.93130449,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.73461019,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Females\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:20:44.630375Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 5,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 5.84845028,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.93130449,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.73461019,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Females",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:20:44.630375Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 3
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":5,\"records\":[{\"period\":\"2026-04\",\"value\":5.84845028,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.93130449,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.73461019,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Females\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:21:04.713622Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 5,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 5.84845028,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.93130449,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.73461019,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Females",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:21:04.713622Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 4
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":5,\"records\":[{\"period\":\"2026-04\",\"value\":5.84845028,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.93130449,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.73461019,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Females\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:21:07.831266Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 5,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 5.84845028,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.93130449,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.73461019,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Females",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:21:07.831266Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 5
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":5,\"records\":[{\"period\":\"2026-04\",\"value\":5.84845028,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.93130449,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.73461019,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Females\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:21:15.047641Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 5,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 5.84845028,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.93130449,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.73461019,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Females",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:21:15.047641Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 6
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::top_n",
+          "arguments": {
+            "dataset_id": "LF",
+            "measure": "unemployment_rate",
+            "n": 5
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":5,\"records\":[{\"period\":\"2026-04\",\"value\":5.84845028,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.93130449,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Males\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.73461019,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Females\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:21:19.278590Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 5,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 5.84845028,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.93130449,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Males",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.73461019,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Females",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:21:19.278590Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 7
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::get_data",
+          "arguments": {
+            "dataset_id": "LF",
+            "filters": {
+              "measure": "unemployment_rate",
+              "sex": "Persons"
+            },
+            "start_period": "2026-04"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Error calling tool 'get_data': Unknown value 'Persons' for filter 'sex' on 'LF'. Did you mean 'persons'? Try one of: female, male, persons. Use the describe endpoint or describe tool to see the full schema for dataset 'LF'.",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          },
+          "successful": false,
+          "source_step_id": 8
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "name": "io_ausdata__abs_mcp::get_data",
+          "arguments": {
+            "dataset_id": "LF",
+            "filters": {
+              "measure": "unemployment_rate",
+              "sex": "persons"
+            },
+            "start_period": "2026-04"
+          },
+          "observation": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"dataset_id\":\"LF\",\"dataset_name\":\"Labour Force\",\"query\":{\"measure\":\"unemployment_rate\",\"sex\":\"persons\"},\"period\":{\"start\":\"2026-04\",\"end\":\"2026-04\"},\"unit\":\"Percent\",\"row_count\":7,\"records\":[{\"period\":\"2026-04\",\"value\":4.4877553,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Australia\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.45566519,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"New South Wales\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.23253376,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Queensland\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.98519701,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Tasmania\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.19027505,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"South Australia\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.81645057,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Victoria\"},\"unit\":\"Percent\"},{\"period\":\"2026-04\",\"value\":4.11689292,\"dimensions\":{\"measure\":\"Unemployment rate\",\"sex\":\"Persons\",\"region\":\"Western Australia\"},\"unit\":\"Percent\"}],\"csv\":null,\"source\":\"Australian Bureau of Statistics\",\"attribution\":\"Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons\",\"retrieved_at\":\"2026-06-10T23:21:43.903973Z\",\"source_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"abs_url\":\"https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia\",\"server_version\":\"0.13.3\",\"stale\":false,\"stale_reason\":null,\"truncated_at\":null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": {
+              "dataset_id": "LF",
+              "dataset_name": "Labour Force",
+              "query": {
+                "measure": "unemployment_rate",
+                "sex": "persons"
+              },
+              "period": {
+                "start": "2026-04",
+                "end": "2026-04"
+              },
+              "unit": "Percent",
+              "row_count": 7,
+              "records": [
+                {
+                  "period": "2026-04",
+                  "value": 4.4877553,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Australia"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.45566519,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "New South Wales"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.23253376,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Queensland"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.98519701,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Tasmania"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.19027505,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "South Australia"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.81645057,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Victoria"
+                  },
+                  "unit": "Percent"
+                },
+                {
+                  "period": "2026-04",
+                  "value": 4.11689292,
+                  "dimensions": {
+                    "measure": "Unemployment rate",
+                    "sex": "Persons",
+                    "region": "Western Australia"
+                  },
+                  "unit": "Percent"
+                }
+              ],
+              "csv": null,
+              "source": "Australian Bureau of Statistics",
+              "attribution": "Data sourced from the Australian Bureau of Statistics and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). https://www.abs.gov.au/about/copyright-and-creative-commons",
+              "retrieved_at": "2026-06-10T23:21:43.903973Z",
+              "source_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "abs_url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia",
+              "server_version": "0.13.3",
+              "stale": false,
+              "stale_reason": null,
+              "truncated_at": null
+            },
+            "isError": false
+          },
+          "successful": true,
+          "source_step_id": 9
+        }
+      ]
+    }
+  ],
+  "reference_next_tools": [
+    "io_github_codeturion__codesurface::search"
+  ],
+  "baseline_ranking": [
+    "io_ausdata__abs_mcp::top_n",
+    "io_ausdata__abs_mcp::list_curated",
+    "io_ausdata__abs_mcp::describe_dataset",
+    "io_ausdata__abs_mcp::search_datasets",
+    "io_ausdata__abs_mcp::release_calendar",
+    "io_github_codeturion__codesurface::search",
+    "io_github_codeturion__codesurface::get_class",
+    "io_ausdata__abs_mcp::latest",
+    "io_github_codeturion__codesurface::get_signature",
+    "io_github_codeturion__codesurface::reindex"
+  ],
+  "identity_ranking": [
+    "io_ausdata__abs_mcp::top_n",
+    "io_ausdata__abs_mcp::latest",
+    "io_ausdata__abs_mcp::search_datasets",
+    "io_ausdata__abs_mcp::list_curated",
+    "io_github_codeturion__codesurface::search",
+    "io_github_codeturion__codesurface::get_class",
+    "io_github_codeturion__codesurface::get_signature",
+    "io_github_codeturion__codesurface::get_stats",
+    "io_github_codeturion__codesurface::reindex",
+    "io_ausdata__abs_mcp::get_data"
+  ],
+  "actual_candidate_id_mapping": {
+    "io_ausdata__abs_mcp::describe_dataset": "T001",
+    "io_ausdata__abs_mcp::get_data": "T008",
+    "io_ausdata__abs_mcp::latest": "T009",
+    "io_ausdata__abs_mcp::list_curated": "T010",
+    "io_ausdata__abs_mcp::release_calendar": "T004",
+    "io_ausdata__abs_mcp::search_datasets": "T002",
+    "io_ausdata__abs_mcp::top_n": "T005",
+    "io_github_codeturion__codesurface::get_class": "T007",
+    "io_github_codeturion__codesurface::get_signature": "T011",
+    "io_github_codeturion__codesurface::get_stats": "T003",
+    "io_github_codeturion__codesurface::reindex": "T012",
+    "io_github_codeturion__codesurface::search": "T006"
+  },
+  "full_true_schemas": {
+    "io_ausdata__abs_mcp::search_datasets": {
+      "name": "io_ausdata__abs_mcp::search_datasets",
+      "description": "Fuzzy-search ABS dataflow names, descriptions, and keywords.\n\nUse this when you don't know the exact dataset ID. The 10 curated dataflows\n(LF, CPI, ANA_AGG, etc.) get a relevance boost so common queries like\n\"unemployment\" or \"gdp\" return the right dataset at rank #1 — not one of\nABS's 800+ census tables that mention these keywords incidentally.\n\nExamples:\n    # Discover which dataflow answers \"what's NSW unemployment?\"\n    results = await search_datasets(\"unemployment\")\n    # → [{id: 'LF', name: 'Labour Force', is_curated: True}, ...]\n\n    # Broader topic exploration\n    results = await search_datasets(\"housing\", limit=5)\n    # → top 5 housing-related dataflows, curated first\n\nWhen to use:\n    - You have a natural-language question and need to identify the dataset\n    - You want to discover what ABS publishes on a topic\n    - You're not sure if a topic has a plain-English (curated) mapping yet\n\nReturns:\n    List of DatasetSummary (id, name, description, is_curated), ranked\n    by relevance. Curated dataflows surface above raw SDMX dataflows.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Free-text search query. Matches against dataflow IDs, names, descriptions, and each curated YAML's search_keywords. Case-insensitive.",
+            "examples": [
+              "unemployment",
+              "inflation",
+              "gdp",
+              "housing finance",
+              "wage growth"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results to return, ranked by relevance. Curated dataflows get a +25 score bonus so they surface above ABS's ~800 census tables for common queries.",
+            "examples": [
+              5,
+              10,
+              20
+            ],
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::describe_dataset": {
+      "name": "io_ausdata__abs_mcp::describe_dataset",
+      "description": "Describe an ABS dataflow's filter dimensions, value codes, and source.\n\nFor curated dataflows (LF, CPI, ANA_AGG, AWE, BA_GCCSA, ERP_Q, JV,\nLEND_HOUSING, WPI, ABS_ANNUAL_ERP_ASGS2021), returns plain-English\ndimension names + curated value keys + the ABS source URL.\n\nFor other dataflows (~1,200 in total), returns raw SDMX dimensions\nand codelists translated to the same response shape — pass raw SDMX\ncodes to get_data when querying these.\n\nExamples:\n    # Curated path — plain-English values\n    detail = await describe_dataset(\"LF\")\n    # detail.dimensions = [{'name': 'region', 'values': [{'key': 'nsw',\n    #   'sdmx_code': '1'}, {'key': 'vic', 'sdmx_code': '2'}, ...]}, ...]\n\n    # Raw path — full SDMX codelist\n    detail = await describe_dataset(\"ALC\")  # Apparent Consumption of Alcohol\n    # detail.is_curated == False; values are raw SDMX codes\n\nWhen to use:\n    - Before calling get_data on an unfamiliar dataflow — to discover\n      valid filter dim names and value keys\n    - To get the canonical source URL on the ABS site\n    - To see whether a dataflow is curated (plain-English) or raw SDMX\n\nReturns:\n    DatasetDetail with id, name, description, is_curated flag, the list\n    of filter dimensions (name, sdmx_id, values), and abs_url.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "ABS dataflow ID. Use search_datasets to discover, or list_curated to enumerate the 10 dataflows with plain-English support. Case-insensitive — 'lf', 'LF', and ' LF ' all resolve to 'LF'.",
+            "examples": [
+              "LF",
+              "CPI",
+              "LEND_HOUSING",
+              "ANA_AGG",
+              "ABS_ANNUAL_ERP_ASGS2021"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::get_data": {
+      "name": "io_ausdata__abs_mcp::get_data",
+      "description": "Query an ABS dataflow and return observations.\n\nPass filters and/or a period range — unfiltered queries on large\ndataflows can return tens of thousands of observations.\n\nCurated dataflows accept plain-English filter keys and values that\nare translated to SDMX codes server-side. For example, on LF:\n`{\"region\": \"nsw\", \"measure\": \"unemployment_rate\"}` resolves to\nSDMX key `M13.3.1599.20.1.M` with hidden-dim defaults auto-applied.\n\nExamples:\n    # NSW unemployment monthly for 2024\n    resp = await get_data(\n        \"LF\",\n        filters={\"region\": \"nsw\", \"measure\": \"unemployment_rate\"},\n        start_period=\"2024\",\n        end_period=\"2024-12\",\n    )\n    # → resp.records[0]: period='2024-01', value=4.8, unit='Percent'\n\n    # Multi-state comparison\n    resp = await get_data(\n        \"LF\",\n        filters={\"region\": [\"nsw\",\"vic\",\"qld\"], \"measure\": \"unemployment_rate\"},\n        start_period=\"2024\",\n        format=\"csv\",\n    )\n    # → resp.csv contains 36 rows (3 states × 12 months)\n\n    # Australia quarterly CPI annual change\n    resp = await get_data(\n        \"CPI\",\n        filters={\"region\": \"australia\", \"measure\": \"change_year\"},\n        start_period=\"2020\",\n    )\n\nWhen to use:\n    - You want observations over a time range (use latest() for the most-recent only)\n    - You want a multi-state or multi-measure comparison via list filters\n    - You want a CSV for downstream charting / spreadsheet tools\n\nReturns:\n    DataResponse with records (list of {period, value, dimensions, unit}),\n    unit (when homogeneous), period bounds, the resolved query echo,\n    the ABS source URL, and the CC-BY 4.0 attribution string.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "ABS dataflow ID like 'LF', 'CPI'. Use search_datasets to discover.",
+            "examples": [
+              "LF",
+              "CPI",
+              "LEND_HOUSING",
+              "ANA_AGG"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. For curated dataflows: plain-English keys and values, e.g. {'region': 'nsw', 'measure': 'unemployment_rate'}. For raw dataflows: SDMX dimension IDs and codes. Pass a list as the value to query multiple values for a dimension. Whitespace is stripped; empty list / empty value rejected with a hint.",
+            "examples": [
+              {
+                "measure": "unemployment_rate",
+                "region": "nsw"
+              },
+              {
+                "measure": "employed_persons",
+                "region": [
+                  "nsw",
+                  "vic",
+                  "qld"
+                ]
+              },
+              {
+                "measure": "change_year",
+                "region": "australia"
+              }
+            ]
+          },
+          "start_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive start period. Format follows the dataflow's cadence: annual 'YYYY' (e.g. '2020'), monthly 'YYYY-MM' (e.g. '2024-03'), quarterly 'YYYY-Q1', half-yearly 'YYYY-S1', daily 'YYYY-MM-DD'. An int year (e.g. 2024) is also accepted and treated as 'YYYY'. URL-unsafe characters (?, &, /, etc.) are rejected at the boundary.",
+            "examples": [
+              "2020",
+              "2024-03",
+              "2024-Q1",
+              "2024-S1",
+              2020
+            ]
+          },
+          "end_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive end period. Same format as start_period.",
+            "examples": [
+              "2025",
+              "2025-12",
+              "2025-Q4",
+              2025
+            ]
+          },
+          "format": {
+            "default": "records",
+            "description": "Response shape. 'records' (default): flat list of observations. 'series': observations grouped by dimension key for chart-friendly shapes. 'csv': returns the table as a CSV string in the `csv` field with records empty.",
+            "enum": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "examples": [
+              "records",
+              "series",
+              "csv"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::latest": {
+      "name": "io_ausdata__abs_mcp::latest",
+      "description": "Return the most recent observation(s) for a dataflow.\n\nWraps get_data with lastNObservations=1 and a 15-minute cache TTL\n(vs 1 hour for general data calls). Use this for \"what's the current\nX?\" questions — it's a cheap, fast call: warm-cache p50 ~22ms,\ncold-cache ~200ms.\n\nExamples:\n    # Latest NSW unemployment rate\n    resp = await latest(\"LF\", {\"region\": \"nsw\", \"measure\": \"unemployment_rate\"})\n    # → resp.records[0]: period='2026-03', value=4.61, unit='Percent'\n\n    # Latest Australia headline annual inflation\n    resp = await latest(\"CPI\", {\"region\": \"australia\", \"measure\": \"change_year\"})\n    # → resp.records[0]: period='2026-Q1', value=4.6, unit='Percent'\n\n    # Latest Greater Sydney population\n    resp = await latest(\"ABS_ANNUAL_ERP_ASGS2021\",\n                        {\"region\": \"greater_sydney\", \"region_type\": \"gccsa\"})\n    # → resp.records[0]: period='2025', value=5640000, unit='Persons'\n\nWhen to use:\n    - You want \"the current value\" of an indicator (most common workflow)\n    - You're answering a \"what's the unemployment rate?\" style question\n    - You want sub-50ms warm-cache latency for chat/agent integration\n\nReturns:\n    DataResponse with one most-recent observation per matched dimension\n    combination. Same envelope as get_data.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "ABS dataflow ID. Use search_datasets to discover.",
+            "examples": [
+              "LF",
+              "CPI",
+              "ANA_AGG",
+              "LEND_HOUSING"
+            ],
+            "type": "string"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dimension filters. For curated dataflows: plain-English keys and values. Without filters, expect one observation per dimension combination (often hundreds) — pass at least region + measure for a clean single number.",
+            "examples": [
+              {
+                "measure": "unemployment_rate",
+                "region": "nsw"
+              },
+              {
+                "measure": "change_year",
+                "region": "australia"
+              },
+              {
+                "region": "1GSYD",
+                "region_type": "gccsa"
+              }
+            ]
+          }
+        },
+        "required": [
+          "dataset_id"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::top_n": {
+      "name": "io_ausdata__abs_mcp::top_n",
+      "description": "Return the N rows with the largest (or smallest) value of a measure.\n\nRanks across the most-recent available period only (uses\nlastNObservations=1 under the hood) so the result is a clean\n\"top N entities at the latest period\" view — not noisy historical highs.\n\nThis is the most common agent workflow: \"show me the top 10 X by Y\".\nWithout this tool, an agent would call get_data, receive the full time\nseries, and then sort/slice locally — wasting tokens and turns. top_n\ndoes the rank server-side and returns only the requested rows.\n\nExamples:\n    # 5 states with the highest current unemployment rate\n    top_n(\"LF\", \"unemployment_rate\", n=5)\n\n    # 10 GCCSAs with the largest populations\n    top_n(\"ABS_ANNUAL_ERP_ASGS2021\", \"estimated_resident_population\",\n          n=10, filters={\"region_type\": \"gccsa\"})\n\n    # 3 industries with the lowest wage growth\n    top_n(\"WPI\", \"wage_price_index\", n=3, direction=\"bottom\")\n\nReturns:\n    DataResponse with at most `n` records, sorted by `measure` value\n    in the requested direction. Other fields (period, unit, attribution)\n    match a regular get_data call.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "description": "ABS dataflow ID. Must be a curated dataflow with a 'measure' dimension. Use the list-curated endpoint or list tool to enumerate.",
+            "examples": [
+              "LF",
+              "CPI",
+              "ERP_Q",
+              "BA_GCCSA",
+              "WPI",
+              "LEND_HOUSING"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "description": "Plain-English measure key to rank by — one of the curated measure values for this dataflow. Use the describe endpoint or describe tool to see available measures.",
+            "examples": [
+              "unemployment_rate",
+              "employed_persons",
+              "change_year",
+              "dwelling_units",
+              "wage_price_index"
+            ],
+            "type": "string"
+          },
+          "n": {
+            "default": 10,
+            "description": "How many top (or bottom) rows to return.",
+            "examples": [
+              5,
+              10,
+              20,
+              50
+            ],
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional additional dimension filters, same shape as get_data. Do NOT include the 'measure' key here — that is supplied via the `measure` parameter.",
+            "examples": [
+              {
+                "sex": "persons"
+              },
+              {
+                "region_type": "gccsa"
+              },
+              {
+                "sector": "private"
+              }
+            ]
+          },
+          "direction": {
+            "default": "top",
+            "description": "'top' returns the N rows with the LARGEST measure values (highest unemployment_rate, biggest population, etc.). 'bottom' returns the SMALLEST.",
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "examples": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "measure"
+        ],
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::list_curated": {
+      "name": "io_ausdata__abs_mcp::list_curated",
+      "description": "List the 10 ABS dataflow IDs with hand-curated plain-English support.\n\nThese are the dataflows where get_data accepts plain-English filter\nkeys (`{\"region\": \"nsw\"}`) and describe_dataset returns rich\nhuman-readable metadata. All other ABS dataflows (~1,200) are still\naccessible via get_data with raw SDMX dimension IDs and codes.\n\nThe 10 curated dataflows:\n    - LF — Labour Force (unemployment, employment, participation)\n    - CPI — Consumer Price Index (inflation)\n    - WPI — Wage Price Index (wage growth)\n    - AWE — Average Weekly Earnings\n    - JV — Job Vacancies\n    - BA_GCCSA — Building Approvals (by Greater Capital City)\n    - LEND_HOUSING — Lending Indicators / Housing Finance\n    - ANA_AGG — National Accounts (GDP)\n    - ERP_Q — Estimated Resident Population (quarterly)\n    - ABS_ANNUAL_ERP_ASGS2021 — Population (annual; supports SA2/SA3/SA4)\n\nExample:\n    ids = list_curated()\n    # → ['ABS_ANNUAL_ERP_ASGS2021', 'ANA_AGG', 'AWE', 'BA_GCCSA', 'CPI',\n    #    'ERP_Q', 'JV', 'LEND_HOUSING', 'LF', 'WPI']\n\nWhen to use:\n    - You want to know which dataflows have plain-English support\n    - You're enumerating capabilities programmatically (e.g. building a UI)\n    - You're showing users a \"supported topics\" list\n\nReturns:\n    Sorted list of dataflow IDs. Always 10 entries today.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "io_ausdata__abs_mcp::release_calendar": {
+      "name": "io_ausdata__abs_mcp::release_calendar",
+      "description": "Upcoming ABS publication schedule (data releases).\n\nScrapes the official ABS release calendar\n(https://www.abs.gov.au/release-calendar/future-releases-calendar) and\nreturns each scheduled publication with its release timestamp, title,\nreference period, and — when the title maps to a curated abs-mcp\ndataset — the `dataset_id` an agent can plug into `get_data` or\n`latest`. Curated mappings cover the 10 datasets in `list_curated()`\nplus a handful of commonly-watched non-curated catalogues (Retail\nTrade, International Trade in Goods, etc., where `dataset_id` stays\nnull but `publication_id` carries the ABS catalogue number).\n\n`release_at` is returned with Sydney's local UTC offset (`+10:00` AEST\nor `+11:00` AEDT) — what ABS publishes against. The DST switch is\nnaive (month-based), within an hour of correct at the changeover\nboundary; downstream code should treat the offset as authoritative\nrather than re-deriving local time.\n\nExamples:\n    # Next 7 days\n    cal = await release_calendar(7)\n    for r in cal.releases:\n        print(r.release_at, r.title, r.dataset_id)\n\n    # Filter to curated datasets only\n    cal = await release_calendar(30)\n    curated_releases = [r for r in cal.releases if r.dataset_id]\n\nWhen to use:\n    - Building a webhook / notification feed (ABS publishes at 11:30 AEST)\n    - \"What's next from the ABS?\" agent answers\n    - Pre-warming caches the morning of a known release\n\nReturns:\n    `ReleaseCalendarResponse` — same envelope shape as `rba-mcp`'s\n    `release_calendar` for portfolio interop. Sorted ascending by\n    `release_at`. `stale=True` + `stale_reason` is set when the live\n    HTML scrape failed and a cached payload was served past TTL.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days_ahead": {
+            "default": 30,
+            "description": "Horizon in days. Returns ABS publications scheduled to release between now and `now + days_ahead`. Default 30 covers the typical monthly + quarterly cadence.",
+            "examples": [
+              7,
+              30,
+              90
+            ],
+            "maximum": 365,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "io_github_codeturion__codesurface::search": {
+      "name": "io_github_codeturion__codesurface::search",
+      "description": "Search the indexed API by keyword.\n\nFind classes, methods, properties, fields, and events.\nReturns ranked results with signatures.\n\nArgs:\n    query: Search terms (e.g. \"MergeService\", \"BlastBoard\", \"GridCoord\")\n    n_results: Max results to return (default 5, max 20)\n    member_type: Optional filter — \"type\", \"method\", \"property\", \"field\", or \"event\"\n    file_path: Optional path prefix or exact file to scope results\n               (e.g. \"src/services/\" or \"src/services/foo.ts\")\n    include_tests: If true, include test files in results (default false)\n",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "n_results": {
+            "default": 5,
+            "title": "N Results",
+            "type": "integer"
+          },
+          "member_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Member Type"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File Path"
+          },
+          "include_tests": {
+            "default": false,
+            "title": "Include Tests",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "searchArguments",
+        "type": "object"
+      }
+    },
+    "io_github_codeturion__codesurface::get_signature": {
+      "name": "io_github_codeturion__codesurface::get_signature",
+      "description": "Look up the exact signature of an API member by name or FQN.\n\nUse when you need exact parameter types, return types, or method signatures\nwithout reading the full source file.\n\nArgs:\n    name: Member name or FQN, e.g. \"TryMerge\", \"CampGame.Services.IMergeService.TryMerge\"\n    file_path: Optional path prefix to scope the lookup\n    include_tests: If true, include test files in results (default false)\n",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File Path"
+          },
+          "include_tests": {
+            "default": false,
+            "title": "Include Tests",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "get_signatureArguments",
+        "type": "object"
+      }
+    },
+    "io_github_codeturion__codesurface::get_class": {
+      "name": "io_github_codeturion__codesurface::get_class",
+      "description": "Get a complete reference card for a class — all public members.\n\nShows every method, property, field, and event with signatures.\nReplaces reading the entire source file.\n\nArgs:\n    class_name: Class name, e.g. \"BlastBoardModel\", \"IMergeService\", \"CampGridService\"\n    file_path: Optional path prefix to scope the lookup\n    include_tests: If true, include test files in results (default false)\n",
+      "inputSchema": {
+        "properties": {
+          "class_name": {
+            "title": "Class Name",
+            "type": "string"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File Path"
+          },
+          "include_tests": {
+            "default": false,
+            "title": "Include Tests",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "class_name"
+        ],
+        "title": "get_classArguments",
+        "type": "object"
+      }
+    },
+    "io_github_codeturion__codesurface::get_stats": {
+      "name": "io_github_codeturion__codesurface::get_stats",
+      "description": "Get a quick overview of the indexed codebase.\n\nShows file count, record counts by type, and namespace breakdown.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_statsArguments",
+        "type": "object"
+      }
+    },
+    "io_github_codeturion__codesurface::reindex": {
+      "name": "io_github_codeturion__codesurface::reindex",
+      "description": "Incrementally update the index by re-parsing only changed, new, or deleted files.\n\nUses file modification times to detect changes. Fast on large codebases —\nonly touches files that actually changed since the last index.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "reindexArguments",
+        "type": "object"
+      }
+    }
+  },
+  "source_trace_id": "f906a604-9d0e-46ee-b98b-2d534159cf8b",
+  "source_pair_sha256": "034bcaad36d4f29fed7f85a541acc648e670c73658d192f7d5886426e79da5e9",
+  "independent_human_review": false,
+  "causal_task_execution_effect": "unknown"
+}

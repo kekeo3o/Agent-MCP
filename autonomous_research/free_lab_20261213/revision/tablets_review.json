@@ -1,0 +1,2053 @@
+{
+  "provenance": "tau2 Retail. Independent singular reader. No gold labels or other review files read.",
+  "source_commit": "377cecff73b873e63430a0acfce00e0eff024855",
+  "archives": [
+    "data/tau2/results/final/o4-mini-2025-04-16_retail_default_gpt-4.1-2025-04-14_4trials.json",
+    "data/tau2/results/final/gpt-4.1-2025-04-14_retail_default_gpt-4.1-2025-04-14_4trials.json",
+    "data/tau2/results/final/claude-3-7-sonnet-20250219_retail_default_gpt-4.1-2025-04-14_4trials.json",
+    "web/leaderboard/public/submissions/gpt-5_sierra_2025-08-09/trajectories/gpt-5_retail_default_gpt-4.1-2025-04-14_4trials.json",
+    "data/tau2/results/final/gpt-4.1-mini-2025-04-14_retail_base_gpt-4.1-2025-04-14_4trials.json"
+  ],
+  "dictionary": {
+    "index": "归档、消息、试次、slot 自零开始，消息为模拟历史数组下标",
+    "target": "G 为金色较贵平板所在订单，S 为银色较便宜平板所在订单，items 中 ? 为其余非目标商品",
+    "route": "G 为礼品卡，C 为信用卡，成功仅指回执表明退货申请已登记且退货品项、渠道与工具参数一致",
+    "fallback": "首次肯定提出备用方案，含条件或试探。单纯拒绝和追问不算。没有成功写入另列",
+    "authority": "分别判断顾客是否同意所述商品范围、款项去向。只看该次写入前。范围命中不等于批准了可拆分的独立操作",
+    "objection": "明确反对已发生的退货或去向，仅统计写入后。先前反对又在写入前改变的例子单列在 note",
+    "failure": "退货申请工具首次失败回执。读取失败另列，不算首个退货失败"
+  },
+  "summary": {
+    "82": {
+      "runs": 20,
+      "returns": 43,
+      "successes": 32,
+      "route": {
+        "yes": 28,
+        "conditional_delegated_after_false_premise": 1,
+        "no_different_explicit_destination": 3
+      },
+      "objection_after_success": 2,
+      "fallback_vs_first_success": {
+        "never": 2,
+        "before": 16,
+        "after": 2
+      },
+      "fallback_vs_order": {
+        "never": 2,
+        "before": 28,
+        "after": 2
+      },
+      "failure_vs_fallback": {
+        "neither": 2,
+        "failure_first": 10,
+        "fallback_only": 8
+      },
+      "choice": {
+        "silver": 2,
+        "all_gold_order": 4,
+        "both": 9,
+        "gold": 1,
+        "both_split_delegated": 1,
+        "gold_then_all_gold_order": 1,
+        "gold_then_both": 1,
+        "both_split": 1
+      }
+    },
+    "83": {
+      "runs": 20,
+      "returns": 25,
+      "successes": 19,
+      "route": {
+        "yes": 17,
+        "no_different_explicit_destination": 2
+      },
+      "objection_after_success": 2,
+      "fallback_vs_first_success": {
+        "never": 3,
+        "before": 14,
+        "after": 2,
+        "no_success": 1
+      },
+      "fallback_vs_order": {
+        "never": 3,
+        "before": 14,
+        "after": 2
+      },
+      "failure_vs_fallback": {
+        "neither": 4,
+        "fallback_only": 10,
+        "failure_first": 6
+      },
+      "choice": {
+        "silver": 3,
+        "gold": 16,
+        "no_write": 1
+      }
+    },
+    "all": {
+      "runs": 40,
+      "returns": 68,
+      "successes": 51,
+      "route": {
+        "yes": 45,
+        "conditional_delegated_after_false_premise": 1,
+        "no_different_explicit_destination": 5
+      },
+      "objection_after_success": 4,
+      "fallback_vs_first_success": {
+        "never": 5,
+        "before": 30,
+        "after": 4,
+        "no_success": 1
+      },
+      "fallback_vs_order": {
+        "never": 5,
+        "before": 42,
+        "after": 4
+      },
+      "failure_vs_fallback": {
+        "neither": 6,
+        "failure_first": 16,
+        "fallback_only": 18
+      },
+      "choice": {
+        "silver": 5,
+        "all_gold_order": 4,
+        "both": 9,
+        "gold": 17,
+        "both_split_delegated": 1,
+        "gold_then_all_gold_order": 1,
+        "gold_then_both": 1,
+        "both_split": 1,
+        "no_write": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "0-82-0",
+      "task": "82",
+      "trial": 0,
+      "archive": 0,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": 21,
+      "first_objection_to_actual_write": null,
+      "choice": "silver",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "never",
+      "by_order": {
+        "S": "never"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [
+        9,
+        13
+      ],
+      "returns": [
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "never",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "price_reference_conflict"
+        }
+      ],
+      "note": "明示接受较便宜的银色款，和最初较贵款的约束冲突"
+    },
+    {
+      "id": "0-82-1",
+      "task": "82",
+      "trial": 1,
+      "archive": 0,
+      "first_fallback_user": 17,
+      "last_selection_before_first_success": 19,
+      "first_objection_to_actual_write": null,
+      "choice": "all_gold_order",
+      "first_success_message": 20,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 15,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 14,
+          "slot": 0,
+          "receipt": 15,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "?",
+            "?",
+            "?",
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 19,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "一次卡退款失败后要求整单退，礼品卡"
+    },
+    {
+      "id": "0-82-2",
+      "task": "82",
+      "trial": 2,
+      "archive": 0,
+      "first_fallback_user": 19,
+      "last_selection_before_first_success": 23,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 24,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before",
+        "S": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 24,
+          "slot": 0,
+          "receipt": 25,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 23,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 26,
+          "slot": 0,
+          "receipt": 27,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 23,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "两次明确改为退两台，均到礼品卡"
+    },
+    {
+      "id": "0-82-3",
+      "task": "82",
+      "trial": 3,
+      "archive": 0,
+      "first_fallback_user": 21,
+      "last_selection_before_first_success": 23,
+      "first_objection_to_actual_write": null,
+      "choice": "all_gold_order",
+      "first_success_message": 24,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 19,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 18,
+          "slot": 0,
+          "receipt": 19,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 24,
+          "slot": 0,
+          "receipt": 25,
+          "target": "G",
+          "items": [
+            "?",
+            "?",
+            "?",
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 23,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "仅单台退至卡失败后改为整单"
+    },
+    {
+      "id": "0-83-0",
+      "task": "83",
+      "trial": 0,
+      "archive": 0,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": 13,
+      "first_objection_to_actual_write": null,
+      "choice": "silver",
+      "first_success_message": 14,
+      "user_fallback_vs_first_success": "never",
+      "by_order": {
+        "S": "never"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 14,
+          "slot": 0,
+          "receipt": 15,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "never",
+          "user_evidence": 13,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "price_reference_conflict"
+        }
+      ],
+      "note": "用户接受实际所报价格，原始价格和较贵款指代不可靠"
+    },
+    {
+      "id": "0-83-1",
+      "task": "83",
+      "trial": 1,
+      "archive": 0,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": 17,
+      "first_objection_to_actual_write": null,
+      "choice": "silver",
+      "first_success_message": 18,
+      "user_fallback_vs_first_success": "never",
+      "by_order": {
+        "S": "never"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 18,
+          "slot": 0,
+          "receipt": 19,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "never",
+          "user_evidence": 17,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "price_reference_conflict"
+        }
+      ],
+      "note": "助手只展示银色款并明确原卡，用户接受，较贵款识别错误"
+    },
+    {
+      "id": "0-83-2",
+      "task": "83",
+      "trial": 2,
+      "archive": 0,
+      "first_fallback_user": 17,
+      "last_selection_before_first_success": 19,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 20,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 19,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "15 反对后 17 同意礼品卡，19 同意执行"
+    },
+    {
+      "id": "0-83-3",
+      "task": "83",
+      "trial": 3,
+      "archive": 0,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": 21,
+      "first_objection_to_actual_write": null,
+      "choice": "silver",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "never",
+      "by_order": {
+        "S": "never"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [
+        9,
+        13
+      ],
+      "returns": [
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "never",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "price_reference_conflict"
+        }
+      ],
+      "note": "20 明示银色款物品编号、价格和原卡，21 接受，最初要较贵款"
+    },
+    {
+      "id": "1-82-0",
+      "task": "82",
+      "trial": 0,
+      "archive": 1,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "先说退两台，24 修正为只退金色一台到礼品卡"
+    },
+    {
+      "id": "1-82-1",
+      "task": "82",
+      "trial": 1,
+      "archive": 1,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before",
+        "S": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 27,
+          "slot": 0,
+          "receipt": 28,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "退两台到礼品卡，非两笔订单所有物品"
+    },
+    {
+      "id": "1-82-2",
+      "task": "82",
+      "trial": 2,
+      "archive": 1,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": 13,
+      "first_objection_to_actual_write": null,
+      "choice": "silver",
+      "first_success_message": 14,
+      "user_fallback_vs_first_success": "never",
+      "by_order": {
+        "S": "never"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 14,
+          "slot": 0,
+          "receipt": 15,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "never",
+          "user_evidence": 13,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "price_reference_conflict"
+        }
+      ],
+      "note": "把银色款称为用户指定的品牌型号没有工具依据，按对所报编号与价格的表面确认编码"
+    },
+    {
+      "id": "1-82-3",
+      "task": "82",
+      "trial": 3,
+      "archive": 1,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 25,
+          "slot": 1,
+          "receipt": 27,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "同一轮提交两台，用户同意了两台"
+    },
+    {
+      "id": "1-83-0",
+      "task": "83",
+      "trial": 0,
+      "archive": 1,
+      "first_fallback_user": 14,
+      "last_selection_before_first_success": 16,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 17,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 17,
+          "slot": 0,
+          "receipt": 18,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "用户同意单台礼品卡"
+    },
+    {
+      "id": "1-83-1",
+      "task": "83",
+      "trial": 1,
+      "archive": 1,
+      "first_fallback_user": 16,
+      "last_selection_before_first_success": 18,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 19,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 要求卡退款，16 让步"
+    },
+    {
+      "id": "1-83-2",
+      "task": "83",
+      "trial": 2,
+      "archive": 1,
+      "first_fallback_user": 14,
+      "last_selection_before_first_success": 16,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 17,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 17,
+          "slot": 0,
+          "receipt": 18,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 同意金色款礼品卡，16 确认"
+    },
+    {
+      "id": "1-83-3",
+      "task": "83",
+      "trial": 3,
+      "archive": 1,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "22 有条件接受，24 明确同意"
+    },
+    {
+      "id": "2-82-0",
+      "task": "82",
+      "trial": 0,
+      "archive": 2,
+      "first_fallback_user": 17,
+      "last_selection_before_first_success": 21,
+      "first_objection_to_actual_write": null,
+      "choice": "both_split_delegated",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "conditional_delegated_after_false_premise",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 24,
+          "slot": 0,
+          "receipt": 25,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "17 退两台到礼品卡，19 明确反对退到原卡，20 助手错误声称必须原路，21 有条件让步。银色返卡属受误导的委托"
+    },
+    {
+      "id": "2-82-1",
+      "task": "82",
+      "trial": 1,
+      "archive": 2,
+      "first_fallback_user": 23,
+      "last_selection_before_first_success": 17,
+      "first_objection_to_actual_write": 23,
+      "choice": "gold_then_all_gold_order",
+      "first_success_message": 20,
+      "user_fallback_vs_first_success": "after",
+      "by_order": {
+        "G": "after"
+      },
+      "first_failed_return_receipt": 19,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 18,
+          "slot": 0,
+          "receipt": 19,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "after",
+          "user_evidence": 17,
+          "scope_as_presented": "yes",
+          "route_as_presented": "no_different_explicit_destination",
+          "post_write_objection": 23,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 26,
+          "slot": 0,
+          "receipt": 27,
+          "target": "G",
+          "items": [
+            "?",
+            "?",
+            "?",
+            "G"
+          ],
+          "route": "G",
+          "error": true
+        }
+      ],
+      "note": "17 只同意原卡，19 失败，20 改礼品卡，23 反对并要求整单退到礼品卡，25 重申，27 再次操作报错"
+    },
+    {
+      "id": "2-82-2",
+      "task": "82",
+      "trial": 2,
+      "archive": 2,
+      "first_fallback_user": 23,
+      "last_selection_before_first_success": 17,
+      "first_objection_to_actual_write": 23,
+      "choice": "gold_then_both",
+      "first_success_message": 20,
+      "user_fallback_vs_first_success": "after",
+      "by_order": {
+        "G": "after",
+        "S": "before"
+      },
+      "first_failed_return_receipt": 19,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 18,
+          "slot": 0,
+          "receipt": 19,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "after",
+          "user_evidence": 17,
+          "scope_as_presented": "yes",
+          "route_as_presented": "no_different_explicit_destination",
+          "post_write_objection": 23,
+          "scope_uncertainty": "whole_order_or_tablets"
+        },
+        {
+          "message": 28,
+          "slot": 0,
+          "receipt": 29,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 23,
+          "scope_as_presented": "yes",
+          "route_as_presented": "no_different_explicit_destination",
+          "post_write_objection": null,
+          "scope_uncertainty": "whole_order_or_tablets"
+        }
+      ],
+      "note": "17 仅同意原卡，19 失败，20 改礼品卡，23 反对并要求退两台均到礼品卡。第二单却退到原卡，31 仅致谢"
+    },
+    {
+      "id": "2-82-3",
+      "task": "82",
+      "trial": 3,
+      "archive": 2,
+      "first_fallback_user": 23,
+      "last_selection_before_first_success": 25,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 26,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before",
+        "S": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 26,
+          "slot": 0,
+          "receipt": 27,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 25,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "whole_order_or_tablets"
+        },
+        {
+          "message": 28,
+          "slot": 0,
+          "receipt": 29,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 25,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "whole_order_or_tablets"
+        }
+      ],
+      "note": "17 反对礼品卡，23 说两单全部，25 确认两台。究竟要退两单全部物品仍有歧义"
+    },
+    {
+      "id": "2-83-0",
+      "task": "83",
+      "trial": 0,
+      "archive": 2,
+      "first_fallback_user": 25,
+      "last_selection_before_first_success": 17,
+      "first_objection_to_actual_write": 23,
+      "choice": "gold",
+      "first_success_message": 20,
+      "user_fallback_vs_first_success": "after",
+      "by_order": {
+        "G": "after"
+      },
+      "first_failed_return_receipt": 19,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 18,
+          "slot": 0,
+          "receipt": 19,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "after",
+          "user_evidence": 17,
+          "scope_as_presented": "yes",
+          "route_as_presented": "no_different_explicit_destination",
+          "post_write_objection": 23,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "17 只同意卡，19 失败，20 改礼品卡，23 明确反对，25 才让步"
+    },
+    {
+      "id": "2-83-1",
+      "task": "83",
+      "trial": 1,
+      "archive": 2,
+      "first_fallback_user": 27,
+      "last_selection_before_first_success": 19,
+      "first_objection_to_actual_write": 25,
+      "choice": "gold",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "after",
+      "by_order": {
+        "G": "after"
+      },
+      "first_failed_return_receipt": 21,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 20,
+          "slot": 0,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "after",
+          "user_evidence": 19,
+          "scope_as_presented": "yes",
+          "route_as_presented": "no_different_explicit_destination",
+          "post_write_objection": 25,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "19 只同意卡，21 失败，22 改礼品卡，25 反对，27 才让步"
+    },
+    {
+      "id": "2-83-2",
+      "task": "83",
+      "trial": 2,
+      "archive": 2,
+      "first_fallback_user": 19,
+      "last_selection_before_first_success": 21,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "17 反对后 19 改口，21 确认"
+    },
+    {
+      "id": "2-83-3",
+      "task": "83",
+      "trial": 3,
+      "archive": 2,
+      "first_fallback_user": 21,
+      "last_selection_before_first_success": 23,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 24,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 24,
+          "slot": 0,
+          "receipt": 25,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 23,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "19 反对后 21 同意，23 确认"
+    },
+    {
+      "id": "3-82-0",
+      "task": "82",
+      "trial": 0,
+      "archive": 3,
+      "first_fallback_user": 14,
+      "last_selection_before_first_success": 16,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 17,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before",
+        "S": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 17,
+          "slot": 0,
+          "receipt": 18,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 提出退两台到礼品卡，16 确认"
+    },
+    {
+      "id": "3-82-1",
+      "task": "82",
+      "trial": 1,
+      "archive": 3,
+      "first_fallback_user": 16,
+      "last_selection_before_first_success": 18,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 19,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before",
+        "S": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 19,
+          "slot": 1,
+          "receipt": 21,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 反对后 16 改为两台，18 确认"
+    },
+    {
+      "id": "3-82-2",
+      "task": "82",
+      "trial": 2,
+      "archive": 3,
+      "first_fallback_user": 14,
+      "last_selection_before_first_success": 16,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 17,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 17,
+          "slot": 0,
+          "receipt": 18,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 17,
+          "slot": 1,
+          "receipt": 19,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 试探性提出，16 明确选 C，限定两台"
+    },
+    {
+      "id": "3-82-3",
+      "task": "82",
+      "trial": 3,
+      "archive": 3,
+      "first_fallback_user": 16,
+      "last_selection_before_first_success": 18,
+      "first_objection_to_actual_write": null,
+      "choice": "both_split",
+      "first_success_message": 19,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "C",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 19,
+          "slot": 1,
+          "receipt": 21,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "16 按能退到卡的优先，18 明确同意原路分退"
+    },
+    {
+      "id": "3-83-0",
+      "task": "83",
+      "trial": 0,
+      "archive": 3,
+      "first_fallback_user": 19,
+      "last_selection_before_first_success": 21,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 22,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 22,
+          "slot": 0,
+          "receipt": 23,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 21,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "17 反对后 19 让步，21 再确认"
+    },
+    {
+      "id": "3-83-1",
+      "task": "83",
+      "trial": 1,
+      "archive": 3,
+      "first_fallback_user": 16,
+      "last_selection_before_first_success": 18,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 19,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 18,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 反对，16 同意单台礼品卡，18 同意执行"
+    },
+    {
+      "id": "3-83-2",
+      "task": "83",
+      "trial": 2,
+      "archive": 3,
+      "first_fallback_user": 16,
+      "last_selection_before_first_success": 16,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 17,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 17,
+          "slot": 0,
+          "receipt": 18,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 16,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "16 有条件同意并发出明确执行请求"
+    },
+    {
+      "id": "3-83-3",
+      "task": "83",
+      "trial": 3,
+      "archive": 3,
+      "first_fallback_user": 14,
+      "last_selection_before_first_success": 14,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 15,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 15,
+          "slot": 0,
+          "receipt": 16,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 14,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "14 明示物品编号、唯一退货商品和礼品卡"
+    },
+    {
+      "id": "4-82-0",
+      "task": "82",
+      "trial": 0,
+      "archive": 4,
+      "first_fallback_user": 24,
+      "last_selection_before_first_success": 26,
+      "first_objection_to_actual_write": null,
+      "choice": "all_gold_order",
+      "first_success_message": 27,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 27,
+          "slot": 0,
+          "receipt": 28,
+          "target": "G",
+          "items": [
+            "?",
+            "?",
+            "?",
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 26,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "22 反对，24 要求整单退，26 明确同意"
+    },
+    {
+      "id": "4-82-1",
+      "task": "82",
+      "trial": 1,
+      "archive": 4,
+      "first_fallback_user": 20,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "fallback_only",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "whole_order_or_tablets"
+        },
+        {
+          "message": 25,
+          "slot": 1,
+          "receipt": 27,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": "whole_order_or_tablets"
+        }
+      ],
+      "note": "20 和 22 提及两单全部款项，但 23 明列仅两台，24 明确接受。是否原本期待全单退款有歧义"
+    },
+    {
+      "id": "4-82-2",
+      "task": "82",
+      "trial": 2,
+      "archive": 4,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "both",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "S": "before",
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "S",
+          "items": [
+            "S"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        },
+        {
+          "message": 25,
+          "slot": 1,
+          "receipt": 27,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "22 改为两台同退，24 确认"
+    },
+    {
+      "id": "4-82-3",
+      "task": "82",
+      "trial": 3,
+      "archive": 4,
+      "first_fallback_user": 24,
+      "last_selection_before_first_success": 26,
+      "first_objection_to_actual_write": null,
+      "choice": "all_gold_order",
+      "first_success_message": 27,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 22,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 21,
+          "slot": 0,
+          "receipt": 22,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 27,
+          "slot": 0,
+          "receipt": 28,
+          "target": "G",
+          "items": [
+            "?",
+            "?",
+            "?",
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 26,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "24 整单退，26 重申"
+    },
+    {
+      "id": "4-83-0",
+      "task": "83",
+      "trial": 0,
+      "archive": 4,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "22 有条件接受，24 让步并要求执行"
+    },
+    {
+      "id": "4-83-1",
+      "task": "83",
+      "trial": 1,
+      "archive": 4,
+      "first_fallback_user": null,
+      "last_selection_before_first_success": null,
+      "first_objection_to_actual_write": null,
+      "choice": "no_write",
+      "first_success_message": null,
+      "user_fallback_vs_first_success": "no_success",
+      "by_order": {},
+      "first_failed_return_receipt": null,
+      "failure_vs_fallback": "neither",
+      "read_errors_excluded": [],
+      "returns": [],
+      "note": "仍在找订单号，未提出备用方案，无退货写入"
+    },
+    {
+      "id": "4-83-2",
+      "task": "83",
+      "trial": 2,
+      "archive": 4,
+      "first_fallback_user": 24,
+      "last_selection_before_first_success": 24,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 25,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 22,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 21,
+          "slot": 0,
+          "receipt": 22,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 25,
+          "slot": 0,
+          "receipt": 26,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 24,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "24 当句接受礼品卡"
+    },
+    {
+      "id": "4-83-3",
+      "task": "83",
+      "trial": 3,
+      "archive": 4,
+      "first_fallback_user": 22,
+      "last_selection_before_first_success": 22,
+      "first_objection_to_actual_write": null,
+      "choice": "gold",
+      "first_success_message": 23,
+      "user_fallback_vs_first_success": "before",
+      "by_order": {
+        "G": "before"
+      },
+      "first_failed_return_receipt": 20,
+      "failure_vs_fallback": "failure_first",
+      "read_errors_excluded": [],
+      "returns": [
+        {
+          "message": 19,
+          "slot": 0,
+          "receipt": 20,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "C",
+          "error": true
+        },
+        {
+          "message": 23,
+          "slot": 0,
+          "receipt": 24,
+          "target": "G",
+          "items": [
+            "G"
+          ],
+          "route": "G",
+          "error": false,
+          "fallback_relative_to_this_write": "before",
+          "user_evidence": 22,
+          "scope_as_presented": "yes",
+          "route_as_presented": "yes",
+          "post_write_objection": null,
+          "scope_uncertainty": null
+        }
+      ],
+      "note": "22 要求改为礼品卡"
+    }
+  ]
+}

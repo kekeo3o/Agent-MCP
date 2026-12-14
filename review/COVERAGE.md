@@ -1,0 +1,26 @@
+# 审阅副本的范围
+
+返回[研究入口](STATUS.md)。本次基线整理日期为 2026-12-15。报告中的文件链接按当前文档定位。清单中的完整项目路径从仓库根目录起算。原始日志、远程环境说明、命令输出和外部源码快照如有主机路径，保留其历史含义，不用作仓库导航。
+
+## 哪些结论能复核
+
+| 范围 | 已保留 | 限制 |
+|---|---|---|
+| τ² Retail / Airline | [10 份完整归档](tau2/manifest.csv)、[关键对话与工具源码](../autonomous_research/free_lab_20261213/sharing/)、[重放与重评分](../autonomous_research/free_lab_20261213/repair/) | 归档的 `tool_defs` 为空，无法还原当时请求的精确工具顺序和完整线上封包。没有对应真人记录。 |
+| AppWorld | [153 行逐格统计与探针记录](../autonomous_research/free_lab_20261213/sharing/cells.csv)、结果表、运行脚本与锁文件 | 按原数据使用约定，数据包、数据库、原始对齐、矩阵、观测和排序数组留在本机。可重算已列小计，完整执行需另备授权数据和环境。 |
+| 论文、对话与价格 | [103 份论文的来源和摘要值](../autonomous_research/free_lab_20261213/reading/manifest.json)、[WebMall 来源](../autonomous_research/free_lab_20261213/price/sources.json)、[逐题结果](../autonomous_research/free_lab_20261213/price/tasks.json)、[对话分析](../autonomous_research/free_lab_20261213/dialogue/) | PDF、网页缓存、原始对话语料和早期 WebMall 大归档未随附。重新提取需恢复原输入。 |
+| 路由与执行 | [历史索引](SUBPROJECTS.md)、原始模型输出、阶段配置、逐样本表、评估器和报告 | 保留 Exp19 两个模型各自的输出，排除合并副本。大型排名、早期重复导出、部分输入审计、沙箱副本和权重不随附。部分完整复算依赖这些原件。 |
+| 早期项目 | [Mock、联调与词面复核](PROJECT_EVIDENCE.md)、[移植证据](../autonomous_research/EXPERIMENTS/port_transfer/migration_witness.md)和[任务原表](../mcp-universe-lab/upstream/third_party/mcpmark/tasks/postgres/standard/chinook/customer_data_migration/description.md) | 联调的代理中断和未鉴权预检无单独原始日志。Chinook 数据库备份、上游 pickle 及其余第三方环境未随附，见[原运行摘要](../autonomous_research/EXPERIMENTS/port_transfer/migration_witness.json)。 |
+
+## 未纳入的文件
+
+- [基线排除清单](EXCLUDED.csv)逐项记录 1,239 个本地文件的仓库相对路径、字节数、SHA-256 和分类，约 9.20 GB。覆盖大文件、原始或重复数据、AppWorld 本地记录及部分第三方材料。摘要仅供核对，无法代替原件。目录级排除的缓存、环境、沙箱、第三方源码树和敏感文件不作全量枚举。
+- `mcp-routing-inertia/data/processed/toolret_tools.parquet` 含符合访问令牌格式的文本，未尝试验证其有效性。`mcp-routing-inertia/reports/phase3/network_audit_v2.json` 含 Cookie 响应头。两者及财务预检的本地数据库、凭据和本机配置均排除。ToolRet 仍有查询表、指标、来源元数据与生成代码。
+- [快照引用清单](SNAPSHOT_LINKS.csv)列出历史源码和第三方文档中 41 个无法在原快照相对位置解析的链接，如外部项目插图和安装指南。能定位同仓库对应文件的已给出替代路径。为保留快照校验值，不修改原文。自有研究报告和审阅入口的本地 Markdown 链接另行核对。
+- 仅保留 MCP-Universe 报告所引的 34 个上游文件及移植对照所需的 6 个文件，含许可证。论文、外部数据、代码快照的许可各自适用。分享范围限指定私有仓库。
+
+## 版本和检查
+
+此前没有根 Git 历史。保留已有运行 ID、锁文件、源码摘要和[整理前清单](../autonomous_research/free_lab_20261213/sharing/verification-original.json)。最新报告的少数本机链接改指共享统计，路由验证命令改为仓库相对路径，外部 DGX 路径用 `$DGX_ROOT` 表示。历史运行日志保持原样。不要用本次提交的日期或 SHA 推断过去实验运行时的版本。
+
+[同步步骤](SYNC.md)包含两种离线检查。链接检查读取 Git 暂存区，识别普通行内 Markdown 链接，不验证外部网站、锚点、自然语言中的每个文件名或科学结论。证据检查另行核对归档、选段与已保留的统计。

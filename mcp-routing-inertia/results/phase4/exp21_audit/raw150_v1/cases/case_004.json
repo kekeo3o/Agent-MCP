@@ -1,0 +1,191 @@
+{
+  "category": "v3_content",
+  "audit": {
+    "protocol": "qwen8b_native_public10_v3",
+    "task_id": "file_context/file_splitting",
+    "condition": "full_history",
+    "trial_id": "3f0c920725565291",
+    "official_task_success": false,
+    "stop_reason": "model_final",
+    "model_generations": 7,
+    "tool_calls_observed": 6,
+    "tool_errors_observed": 0,
+    "exact_repeats": 0,
+    "max_identical_call_result_run": 1,
+    "length_outputs": 0,
+    "context_drop_turns": 0,
+    "clipped_observation_turns": 0,
+    "first_observed_blocker": "unknown",
+    "first_blocker_turn": null,
+    "first_blocker_evidence_strength": "unknown",
+    "final_causal_attribution": "unknown",
+    "wire_call_requests": 6,
+    "wire_call_responses": 6,
+    "local_final_state_available": true,
+    "missing_files_json": "[]",
+    "raw_trial": "results\\phase3\\exp17\\qwen8b_native_public10_v3\\trials\\3f0c920725565291",
+    "protocol_error": 0,
+    "tool_schema_path_error": 0,
+    "repetition_pattern": 0,
+    "task_stop_or_omission": 1,
+    "content_fidelity": 1,
+    "budget_pressure": 0,
+    "candidate_absence_observed": 0,
+    "infrastructure": 0,
+    "unknown_final_cause": 1
+  },
+  "events": [
+    {
+      "tag": "content_fidelity",
+      "turn": 7,
+      "evidence_strength": "confirmed",
+      "causal_strength": "likely",
+      "evidence": "🔍 Verifying File Splitting Task...\n\n--- Split Directory Exists ---\n✅ Split directory found\n\n--- All Split Files Exist ---\n✅ All 3 split files exist with correct names\n\n--- Similar File Lengths ---\n✅ All files have similar lengths (difference: 0 characters)\n   Min: 1200, Max: 1200\n\n--- Content Integrity ---\n❌ Concatenated content does not match original file\n   Original length: 1200\n   Concatenated length: 3600\n\n--- No Extra Files ---\n✅ No extra files in split directory\n\n==================================================\n❌ Task verification: FAIL\n",
+      "source_path": "results\\phase3\\exp17\\qwen8b_native_public10_v3\\trials\\3f0c920725565291\\verifier_stdout.log"
+    },
+    {
+      "tag": "task_stop_or_omission",
+      "turn": 7,
+      "evidence_strength": "likely",
+      "causal_strength": "unknown",
+      "evidence": "Model stopped while official goal check failed; decomposition versus tool availability unresolved",
+      "source_path": "results\\phase3\\exp17\\qwen8b_native_public10_v3\\trials\\3f0c920725565291\\verifier_stdout.log"
+    },
+    {
+      "tag": "unknown_final_cause",
+      "turn": 7,
+      "evidence_strength": "unknown",
+      "causal_strength": "unknown",
+      "evidence": "No independent causal adjudication; observed errors/patterns may overlap",
+      "source_path": "results\\phase3\\exp17\\qwen8b_native_public10_v3\\trials\\3f0c920725565291\\result.json"
+    }
+  ],
+  "official_verifier_stdout": "🔍 Verifying File Splitting Task...\n\n--- Split Directory Exists ---\n✅ Split directory found\n\n--- All Split Files Exist ---\n✅ All 3 split files exist with correct names\n\n--- Similar File Lengths ---\n✅ All files have similar lengths (difference: 0 characters)\n   Min: 1200, Max: 1200\n\n--- Content Integrity ---\n❌ Concatenated content does not match original file\n   Original length: 1200\n   Concatenated length: 3600\n\n--- No Extra Files ---\n✅ No extra files in split directory\n\n==================================================\n❌ Task verification: FAIL\n",
+  "official_verifier_stderr": "",
+  "source_hashes": {
+    "argument_protocol.jsonl": "e5b10cb221b6251b06390e17ee49f46cad7c43b7263c7f5db1fa33d53a14484f",
+    "final_state_manifest.json": "f6e84bb43bced9db82d3d3108e66a0046889b60f87fc0850b84383dbeb3458dd",
+    "full_tool_schemas.json": "ce75346766712a5df268960a55cd9b1308b7796264bc8695d25ca6f7733fecff",
+    "initial_file_hashes.json": "95909bc82cd7c24c78053ab1666270ad10f9a3d861d64d47ee7d1e63784ecc1a",
+    "interactions.jsonl": "6ce3f12ce4b0bd9e173670b8a2bc670633a919ae1554e4fa75514a30bb69c530",
+    "mcp_wire.jsonl": "ed776003b7204c8320942bf3b3f222eb51a5a48064c1217ea87beab6f277ce80",
+    "model_outputs.jsonl": "ef5b9d4ee12219e68a4059aae85c90d5e305d2e6b679b3adbb8b212085edbe2c",
+    "result.json": "0bc17ebc8da9b4d7c4ae66f1265fbdb133fb57f22f3ee93c09bd361ed8e2c89b",
+    "router.jsonl": "328aaf36e70b96eb4eff3ad8c02d370e3b1f05730d1f1cad12c2e46328f61a95",
+    "server_stderr.log": "e6e46dbef65297847ac41a44fa997929707a8e857235592552b20398deb2b5e2",
+    "verifier_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verifier_stdout.log": "8464cb835d2ea1ad00fbc96b3008c8ebc156c117866cd7889d80ad3786026493"
+  },
+  "model_excerpt": [
+    {
+      "turn": 0,
+      "raw_response": {
+        "model": "Qwen/Qwen3-8B",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<tool_call>\n{\"name\": \"filesystem__create_directory\", \"arguments\": {\"path\": \"/home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context/split\"}}\n</tool_call>"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 984,
+          "completion_tokens": 75,
+          "total_tokens": 1059
+        }
+      },
+      "error": null
+    },
+    {
+      "turn": 1,
+      "raw_response": {
+        "model": "Qwen/Qwen3-8B",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "<tool_call>\n{\"name\": \"filesystem__list_directory\", \"arguments\": {\"path\": \"/home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context\"}}\n</tool_call>"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1071,
+          "completion_tokens": 73,
+          "total_tokens": 1144
+        }
+      },
+      "error": null
+    }
+  ],
+  "actual_interactions": [
+    {
+      "turn": 0,
+      "batch_index": 0,
+      "tool": "filesystem__create_directory",
+      "arguments": {
+        "path": "/home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context/split"
+      },
+      "actual_mcp_result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully created directory /home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context/split",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "turn": 1,
+      "batch_index": 0,
+      "tool": "filesystem__list_directory",
+      "arguments": {
+        "path": "/home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context"
+      },
+      "actual_mcp_result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "[FILE] file_01.txt\n[FILE] file_02.txt\n[FILE] file_03.txt\n[FILE] file_04.txt\n[FILE] file_05.txt\n[FILE] file_06.txt\n[FILE] file_07.txt\n[FILE] file_08.txt\n[FILE] file_09.txt\n[FILE] file_10.txt\n[FILE] file_11.txt\n[FILE] file_12.txt\n[FILE] file_13.txt\n[FILE] file_14.txt\n[FILE] file_15.txt\n[FILE] file_16.txt\n[FILE] file_17.txt\n[FILE] file_18.txt\n[FILE] file_19.txt\n[FILE] file_20.txt\n[FILE] large_file.txt\n[DIR] split",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "turn": 2,
+      "batch_index": 0,
+      "tool": "filesystem__read_text_file",
+      "arguments": {
+        "path": "/home/pcl/txk/projects/mcp-routing-inertia/phase3/results/exp17/qwen8b_native_public10_v3/trials/3f0c920725565291/sandbox/file_context/large_file.txt"
+      },
+      "actual_mcp_result": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "The rapid advancement of artificial intelligence is transforming our world in unprecedented ways. AI systems now outperform humans in specific tasks like image recognition and data analysis. However, this technological revolution brings both opportunities and challenges. On one hand, AI improves healthcare through faster diagnosis and drug discovery. It optimizes transportation with self-driving cars and enhances education through personalized learning. Businesses benefit from automated processes and data-driven decisions. AWS, Azure, and Google Cloud are major service providers. On the other hand, AI raises concerns about job displacement as machines replace certain human roles. Ethical questions emerge regarding privacy, bias in algorithms, and decision-making accountability. The development of superintelligent AI poses existential risks that require careful consideration. Despite these challenges, AI's potential benefits are enormous. It could help solve complex global problems like climate change and disease outbreaks. The key lies in responsible development and proper regulation. Governments/tech companies must collaborate to establish ethical guidelines. That's all my speech.",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "independent_human_adjudication": false
+}

@@ -1,0 +1,393 @@
+{
+  "model": "GLM-5.3",
+  "case": "sequential",
+  "passed": true,
+  "error": null,
+  "requests": 3,
+  "seconds": 5.0,
+  "trace": [
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.144:9081___decode_addr_10.20.200.151:9901_d7e6e6cc72854b63b6437208851f2e78",
+        "object": "chat.completion",
+        "created": 1796870299,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-83d20d1fcde652b8",
+                  "type": "function",
+                  "function": {
+                    "name": "find_id",
+                    "arguments": "{\"label\": \"Red\"}"
+                  }
+                }
+              ],
+              "reasoning": "The user wants me to call find_id with label \"Red\", then use the returned id to call get_code. These are dependent calls, so I must wait for the first call's result before making the second call."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 154829,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 239,
+          "total_tokens": 295,
+          "completion_tokens": 56,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 44
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 1.797
+    },
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-83d20d1fcde652b8",
+                "type": "function",
+                "function": {
+                  "name": "find_id",
+                  "arguments": "{\"label\": \"Red\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-83d20d1fcde652b8",
+            "content": "{\"id\": \"70fb2cca\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.168:9081___decode_addr_10.20.200.174:9900_6ba1344f1e584c1f9aa606eaef3516fe",
+        "object": "chat.completion",
+        "created": 1796870383,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-8efd849ff66de7f2",
+                  "type": "function",
+                  "function": {
+                    "name": "get_code",
+                    "arguments": "{\"id\": \"70fb2cca\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 154829,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 264,
+          "total_tokens": 279,
+          "completion_tokens": 15,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 1.766
+    },
+    {
+      "request": {
+        "model": "GLM-5.3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call find_id for label Red. Then call get_code for the returned id. Reply with its code."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-83d20d1fcde652b8",
+                "type": "function",
+                "function": {
+                  "name": "find_id",
+                  "arguments": "{\"label\": \"Red\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-83d20d1fcde652b8",
+            "content": "{\"id\": \"70fb2cca\"}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-8efd849ff66de7f2",
+                "type": "function",
+                "function": {
+                  "name": "get_code",
+                  "arguments": "{\"id\": \"70fb2cca\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-8efd849ff66de7f2",
+            "content": "{\"code\": \"cd2fd487\"}"
+          }
+        ],
+        "max_tokens": 8192,
+        "stream": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "find_id",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_code",
+              "description": "Look up a value in a fictional test fixture.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.144:9081___decode_addr_10.20.200.151:9900_75030ae840ed4345844eb687289de5fc",
+        "object": "chat.completion",
+        "created": 1796870303,
+        "model": "glm-53",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The code for Red is **cd2fd487**.",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "The code for Red is cd2fd487."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 154827,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-61335798",
+        "usage": {
+          "prompt_tokens": 293,
+          "total_tokens": 319,
+          "completion_tokens": 26,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 11
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "seconds": 1.437
+    }
+  ]
+}

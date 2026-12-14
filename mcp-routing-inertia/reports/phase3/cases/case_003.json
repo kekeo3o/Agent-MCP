@@ -1,0 +1,591 @@
+{
+  "case_id": 3,
+  "selection_category": "target_server_crowding",
+  "task_id": "6866d4d2eea665b355a8f884",
+  "step_id": 2,
+  "router": "bm25",
+  "pair": "F010->F110",
+  "user_query": "I'm conducting a market analysis using the real estate database on places built in the 2010s. What is the average monthly rent and standard deviation, rounded to two decimals, for all furnished four bedroom apartments that have over 2000 square feet and offer premium amenities?",
+  "completed_prefix": [
+    {
+      "message_index": 0,
+      "assistant_content": "First, I will call notion_API-post-search to look for the real estate database. ",
+      "calls": [
+        {
+          "id": "c8e0f6f1-242f-400a-9c0d-c94e87f7d3a0",
+          "name": "notion_API-post-search",
+          "arguments": {
+            "query": "real estate"
+          },
+          "arguments_raw": "{\n  \"query\": \"real estate\"\n}",
+          "observation": [
+            {
+              "text": "{\"object\":\"list\",\"results\":[{\"object\":\"database\",\"id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\",\"cover\":null,\"icon\":null,\"created_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_time\":\"2025-06-25T19:58:00.000Z\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"Real Estate\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Real Estate\",\"href\":null}],\"description\":[],\"is_inline\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"name\":\"MonthlyRent\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"name\":\"Bedrooms\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"Floor\":{\"id\":\"%40u%7DK\",\"name\":\"Floor\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"name\":\"LeaseTermsMonths\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"Amenities\":{\"id\":\"EgpY\",\"name\":\"Amenities\",\"type\":\"select\",\"select\":{\"options\":[{\"id\":\"hDZr\",\"name\":\"Basic\",\"color\":\"red\",\"description\":null},{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\",\"description\":null},{\"id\":\"T}x=\",\"name\":\"Standard\",\"color\":\"pink\",\"description\":null}]}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"name\":\"DepositAmount\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"InsuranceRequired\":{\"id\":\"UsDf\",\"name\":\"InsuranceRequired\",\"type\":\"checkbox\",\"checkbox\":{}},\"ParkingAvailable\":{\"id\":\"Ylos\",\"name\":\"ParkingAvailable\",\"type\":\"checkbox\",\"checkbox\":{}},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"name\":\"ApartmentNumber\",\"type\":\"rich_text\",\"rich_text\":{}},\"SquareFeet\":{\"id\":\"aHPw\",\"name\":\"SquareFeet\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"name\":\"FurnishingStatus\",\"type\":\"select\",\"select\":{\"options\":[{\"id\":\"^@_:\",\"name\":\"Unfurnished\",\"color\":\"yellow\",\"description\":null},{\"id\":\"mN`r\",\"name\":\"Semi-Furnished\",\"color\":\"gray\",\"description\":null},{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\",\"description\":null}]}},\"PropertyID\":{\"id\":\"eUV%5D\",\"name\":\"PropertyID\",\"type\":\"rich_text\",\"rich_text\":{}},\"YearBuilt\":{\"id\":\"lBkV\",\"name\":\"YearBuilt\",\"type\":\"number\",\"number\":{\"format\":\"number\"}},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"name\":\"RecentRepairs\",\"type\":\"rich_text\",\"rich_text\":{}},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"name\":\"EnergyEfficiencyRating\",\"type\":\"select\",\"select\":{\"options\":[{\"id\":\"duvj\",\"name\":\"A\",\"color\":\"pink\",\"description\":null},{\"id\":\"z^pO\",\"name\":\"E\",\"color\":\"yellow\",\"description\":null},{\"id\":\"d]@c\",\"name\":\"B\",\"color\":\"purple\",\"description\":null},{\"id\":\"Z>@p\",\"name\":\"C\",\"color\":\"yellow\",\"description\":null},{\"id\":\"^wuu\",\"name\":\"D\",\"color\":\"red\",\"description\":null}]}},\"PropertyManagerID\":{\"id\":\"title\",\"name\":\"PropertyManagerID\",\"type\":\"title\",\"title\":{}}},\"parent\":{\"type\":\"workspace\",\"workspace\":true},\"url\":\"https://www.notion.so/21b97551844e8090b48dd33c1c2be7f8\",\"public_url\":null,\"archived\":false,\"in_trash\":false}],\"next_cursor\":null,\"has_more\":false,\"type\":\"page_or_database\",\"page_or_database\":{},\"request_id\":\"180aa195-0c8e-4ed1-898e-0cb6cbadcbdc\"}",
+              "type": "text"
+            }
+          ],
+          "result_message_index": 1
+        }
+      ]
+    },
+    {
+      "message_index": 2,
+      "assistant_content": "Then, I will filter all furnished 4-bedroom apartments built in the 2010s that offer premium amenities and have an area above 2000 square feet.",
+      "calls": [
+        {
+          "id": "e57db0c4-894a-406c-be28-0afcd8a71982",
+          "name": "notion_API-post-database-query",
+          "arguments": {
+            "database_id": "21b97551-844e-8090-b48d-d33c1c2be7f8",
+            "filter": {
+              "and": [
+                {
+                  "property": "Bedrooms",
+                  "number": {
+                    "equals": 4
+                  }
+                },
+                {
+                  "property": "SquareFeet",
+                  "number": {
+                    "greater_than": 2000
+                  }
+                },
+                {
+                  "property": "Amenities",
+                  "select": {
+                    "equals": "Premium"
+                  }
+                },
+                {
+                  "property": "FurnishingStatus",
+                  "select": {
+                    "equals": "Furnished"
+                  }
+                },
+                {
+                  "property": "YearBuilt",
+                  "number": {
+                    "greater_than_or_equal_to": 2010
+                  }
+                },
+                {
+                  "property": "YearBuilt",
+                  "number": {
+                    "less_than_or_equal_to": 2019
+                  }
+                }
+              ]
+            },
+            "sorts": [
+              {
+                "property": "MonthlyRent",
+                "direction": "ascending"
+              }
+            ]
+          },
+          "arguments_raw": "{\n  \"database_id\": \"21b97551-844e-8090-b48d-d33c1c2be7f8\",\n  \"filter\": {\n    \"and\": [\n      {\n        \"property\": \"Bedrooms\",\n        \"number\": {\n          \"equals\": 4\n        }\n      },\n      {\n        \"property\": \"SquareFeet\",\n        \"number\": {\n          \"greater_than\": 2000\n        }\n      },\n      {\n        \"property\": \"Amenities\",\n        \"select\": {\n          \"equals\": \"Premium\"\n        }\n      },\n{\n        \"property\": \"FurnishingStatus\",\n        \"select\": {\n          \"equals\": \"Furnished\"\n        }\n      },\n      {\n        \"property\": \"YearBuilt\",\n        \"number\": {\n          \"greater_than_or_equal_to\": 2010\n        }\n      },\n      {\n        \"property\": \"YearBuilt\",\n        \"number\": {\n          \"less_than_or_equal_to\": 2019\n        }\n      }\n    ]\n  },\n  \"sorts\": [\n    {\n      \"property\": \"MonthlyRent\",\n      \"direction\": \"ascending\"\n    }\n  ]\n}\n",
+          "observation": [
+            {
+              "text": "{\"object\":\"list\",\"results\":[{\"object\":\"page\",\"id\":\"21b97551-844e-81cd-a8ba-d9aad7d504d5\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":1506},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":13},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":6},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":2223},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":false},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt427\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt427\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2203},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP778\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP778\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2019},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_6077\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_6077\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"d]@c\",\"name\":\"B\",\"color\":\"purple\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR288\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR288\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR288-21b97551844e81cda8bad9aad7d504d5\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-8134-9730-ee206b31224e\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":1785},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":11},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":12},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":1050},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt443\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt443\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2275},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP321\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP321\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2017},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_6216\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_6216\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"^wuu\",\"name\":\"D\",\"color\":\"red\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR465\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR465\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR465-21b97551844e81349730ee206b31224e\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-8123-8ce6-cb21436aaefc\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":2327},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":5},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":18},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":1735},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt738\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt738\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2301},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP717\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP717\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2019},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_8090\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_8090\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"duvj\",\"name\":\"A\",\"color\":\"pink\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR297\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR297\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR297-21b97551844e81238ce6cb21436aaefc\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-817c-b719-c97c3bf55bfb\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":2516},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":18},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":12},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":676},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":false},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":false},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt574\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt574\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2042},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP193\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP193\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2016},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_8572\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_8572\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"duvj\",\"name\":\"A\",\"color\":\"pink\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR912\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR912\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR912-21b97551844e817cb719c97c3bf55bfb\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-8154-a5e0-df10897df664\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":2908},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":15},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":24},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":2995},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":false},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt202\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt202\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2429},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP119\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP119\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2016},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_9023\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_9023\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"duvj\",\"name\":\"A\",\"color\":\"pink\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR328\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR328\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR328-21b97551844e8154a5e0df10897df664\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-817f-839d-d09014b1d93d\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":3415},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":15},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":24},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":810},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":false},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt943\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt943\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2174},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP679\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP679\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2012},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_6397\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_6397\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"z^pO\",\"name\":\"E\",\"color\":\"yellow\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR786\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR786\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR786-21b97551844e817f839dd09014b1d93d\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-813f-86e1-e6d15b393849\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":3439},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":6},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":12},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":2303},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":false},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt421\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt421\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2292},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP598\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP598\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2017},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_9788\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_9788\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"d]@c\",\"name\":\"B\",\"color\":\"purple\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR233\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR233\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR233-21b97551844e813f86e1e6d15b393849\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-8128-be69-e2ec1b1b5178\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":3694},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":15},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":6},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":1808},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt465\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt465\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2421},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP386\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP386\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2011},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_9283\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_9283\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"Z>@p\",\"name\":\"C\",\"color\":\"yellow\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR425\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR425\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR425-21b97551844e8128be69e2ec1b1b5178\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-81fd-8fa0-d70ef7bc1c26\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":3949},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":19},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":24},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":1345},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt171\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt171\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2033},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP292\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP292\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2012},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_700\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_700\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"duvj\",\"name\":\"A\",\"color\":\"pink\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR225\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR225\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR225-21b97551844e81fd8fa0d70ef7bc1c26\",\"public_url\":null},{\"object\":\"page\",\"id\":\"21b97551-844e-81c4-a9e2-c83aea176b0c\",\"created_time\":\"2025-06-23T16:42:00.000Z\",\"last_edited_time\":\"2025-06-23T16:42:00.000Z\",\"created_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"last_edited_by\":{\"object\":\"user\",\"id\":\"20fd872b-594c-810c-a7cf-0002b1a28d79\"},\"cover\":null,\"icon\":null,\"parent\":{\"type\":\"database_id\",\"database_id\":\"21b97551-844e-8090-b48d-d33c1c2be7f8\"},\"archived\":false,\"in_trash\":false,\"properties\":{\"MonthlyRent\":{\"id\":\"%3DUyS\",\"type\":\"number\",\"number\":3990},\"Bedrooms\":{\"id\":\"%3FAT%7B\",\"type\":\"number\",\"number\":4},\"Floor\":{\"id\":\"%40u%7DK\",\"type\":\"number\",\"number\":18},\"LeaseTermsMonths\":{\"id\":\"BS%7By\",\"type\":\"number\",\"number\":18},\"Amenities\":{\"id\":\"EgpY\",\"type\":\"select\",\"select\":{\"id\":\"zNg[\",\"name\":\"Premium\",\"color\":\"yellow\"}},\"DepositAmount\":{\"id\":\"Ep%7Dx\",\"type\":\"number\",\"number\":2029},\"InsuranceRequired\":{\"id\":\"UsDf\",\"type\":\"checkbox\",\"checkbox\":true},\"ParkingAvailable\":{\"id\":\"Ylos\",\"type\":\"checkbox\",\"checkbox\":true},\"ApartmentNumber\":{\"id\":\"Z%3Acj\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"Apt763\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"Apt763\",\"href\":null}]},\"SquareFeet\":{\"id\":\"aHPw\",\"type\":\"number\",\"number\":2432},\"FurnishingStatus\":{\"id\":\"ch%5Cg\",\"type\":\"select\",\"select\":{\"id\":\"VLOr\",\"name\":\"Furnished\",\"color\":\"default\"}},\"PropertyID\":{\"id\":\"eUV%5D\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"PROP329\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"PROP329\",\"href\":null}]},\"YearBuilt\":{\"id\":\"lBkV\",\"type\":\"number\",\"number\":2018},\"RecentRepairs\":{\"id\":\"pJs%3B\",\"type\":\"rich_text\",\"rich_text\":[{\"type\":\"text\",\"text\":{\"content\":\"RecentRepairs_example_6747\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"RecentRepairs_example_6747\",\"href\":null}]},\"EnergyEfficiencyRating\":{\"id\":\"~il%7D\",\"type\":\"select\",\"select\":{\"id\":\"d]@c\",\"name\":\"B\",\"color\":\"purple\"}},\"PropertyManagerID\":{\"id\":\"title\",\"type\":\"title\",\"title\":[{\"type\":\"text\",\"text\":{\"content\":\"MNGR173\",\"link\":null},\"annotations\":{\"bold\":false,\"italic\":false,\"strikethrough\":false,\"underline\":false,\"code\":false,\"color\":\"default\"},\"plain_text\":\"MNGR173\",\"href\":null}]}},\"url\":\"https://www.notion.so/MNGR173-21b97551844e81c4a9e2c83aea176b0c\",\"public_url\":null}],\"next_cursor\":null,\"has_more\":false,\"type\":\"page_or_database\",\"page_or_database\":{},\"request_id\":\"95511e74-bd92-485e-8bc2-d3b36122172d\"}",
+              "type": "text"
+            }
+          ],
+          "result_message_index": 3
+        }
+      ]
+    }
+  ],
+  "candidate_schemas": {
+    "notion_API-get-user": {
+      "name": "notion_API-get-user",
+      "title": null,
+      "description": "Retrieve a user\nError Responses:\n400: 400",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-get-users": {
+      "name": "notion_API-get-users",
+      "title": null,
+      "description": "List all users\nError Responses:\n400: 400",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "start_cursor": {
+            "type": "string",
+            "description": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results."
+          },
+          "page_size": {
+            "type": "integer",
+            "default": 100,
+            "description": "The number of items from the full list desired in the response. Maximum: 100"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-get-self": {
+      "name": "notion_API-get-self",
+      "title": null,
+      "description": "Retrieve your token's bot user",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-post-database-query": {
+      "name": "notion_API-post-database-query",
+      "title": null,
+      "description": "Query a database",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "description": "Identifier for a Notion database."
+          },
+          "filter_properties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of page property value IDs associated with the database. Use this param to limit the response to a specific page property value or values for pages that meet the `filter` criteria."
+          },
+          "filter": {
+            "type": "object",
+            "description": "When supplied, limits which pages are returned based on the [filter conditions](ref:post-database-query-filter).",
+            "additionalProperties": true
+          },
+          "sorts": {
+            "type": "array",
+            "description": "When supplied, orders the results based on the provided [sort criteria](ref:post-database-query-sort).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "property": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "ascending",
+                    "descending"
+                  ]
+                }
+              },
+              "required": [
+                "property",
+                "direction"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "When supplied, returns a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "The number of items from the full list desired in the response. Maximum: 100",
+            "default": 100
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "in_trash": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "database_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-post-search": {
+      "name": "notion_API-post-search",
+      "title": null,
+      "description": "Search by title",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The text that the API compares page and database titles against."
+          },
+          "sort": {
+            "type": "object",
+            "description": "A set of criteria, `direction` and `timestamp` keys, that orders the results. The **only** supported timestamp value is `\"last_edited_time\"`. Supported `direction` values are `\"ascending\"` and `\"descending\"`. If `sort` is not provided, then the most recently edited results are returned first.",
+            "properties": {
+              "direction": {
+                "type": "string",
+                "description": "The direction to sort. Possible values include `ascending` and `descending`."
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "The name of the timestamp to sort against. Possible values include `last_edited_time`."
+              }
+            },
+            "additionalProperties": true
+          },
+          "filter": {
+            "type": "object",
+            "description": "A set of criteria, `value` and `property` keys, that limits the results to either only pages or only databases. Possible `value` values are `\"page\"` or `\"database\"`. The only supported `property` value is `\"object\"`.",
+            "properties": {
+              "value": {
+                "type": "string",
+                "description": "The value of the property to filter the results by.  Possible values for object type include `page` or `database`.  **Limitation**: Currently the only filter allowed is `object` which will filter by type of object (either `page` or `database`)"
+              },
+              "property": {
+                "type": "string",
+                "description": "The name of the property to filter by. Currently the only property you can filter by is the object type.  Possible values include `object`.   Limitation: Currently the only filter allowed is `object` which will filter by type of object (either `page` or `database`)"
+              }
+            },
+            "additionalProperties": true
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "A `cursor` value returned in a previous response that If supplied, limits the response to results starting after the `cursor`. If not supplied, then the first page of results is returned. Refer to [pagination](https://developers.notion.com/reference/intro#pagination) for more details."
+          },
+          "page_size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of items from the full list to include in the response. Maximum: `100`.",
+            "default": 100
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-get-block-children": {
+      "name": "notion_API-get-block-children",
+      "title": null,
+      "description": "Retrieve block children",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "description": "Identifier for a [block](ref:block)"
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results."
+          },
+          "page_size": {
+            "type": "integer",
+            "format": "int32",
+            "default": 100,
+            "description": "The number of items from the full list desired in the response. Maximum: 100"
+          }
+        },
+        "required": [
+          "block_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-retrieve-a-block": {
+      "name": "notion_API-retrieve-a-block",
+      "title": null,
+      "description": "Retrieve a block",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "description": "Identifier for a Notion block"
+          }
+        },
+        "required": [
+          "block_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-retrieve-a-page": {
+      "name": "notion_API-retrieve-a-page",
+      "title": null,
+      "description": "Retrieve a page",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Identifier for a Notion page"
+          },
+          "filter_properties": {
+            "type": "string",
+            "description": "A list of page property value IDs associated with the page. Use this param to limit the response to a specific page property value or values. To retrieve multiple properties, specify each page property ID. For example: `?filter_properties=iAk8&filter_properties=b7dh`."
+          }
+        },
+        "required": [
+          "page_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-retrieve-a-database": {
+      "name": "notion_API-retrieve-a-database",
+      "title": null,
+      "description": "Retrieve a database",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "description": "An identifier for the Notion database."
+          }
+        },
+        "required": [
+          "database_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-retrieve-a-page-property": {
+      "name": "notion_API-retrieve-a-page-property",
+      "title": null,
+      "description": "Retrieve a page property item",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Identifier for a Notion page"
+          },
+          "property_id": {
+            "type": "string",
+            "description": "Identifier for a page [property](https://developers.notion.com/reference/page#all-property-values)"
+          },
+          "page_size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "For paginated properties. The max number of property item objects on a page. The default size is 100"
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "For paginated properties."
+          }
+        },
+        "required": [
+          "page_id",
+          "property_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "notion_API-retrieve-a-comment": {
+      "name": "notion_API-retrieve-a-comment",
+      "title": null,
+      "description": "Retrieve comments",
+      "inputSchema": {
+        "$defs": {},
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "description": "Identifier for a Notion block or page"
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpoint will return the first page of results."
+          },
+          "page_size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of items from the full list desired in the response. Maximum: 100"
+          }
+        },
+        "required": [
+          "block_id"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "git_git_status": {
+      "name": "git_git_status",
+      "title": null,
+      "description": "Shows the working tree status",
+      "inputSchema": {
+        "properties": {
+          "repo_path": {
+            "title": "Repo Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_path"
+        ],
+        "title": "GitStatus",
+        "type": "object"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "whois_whois_domain": {
+      "name": "whois_whois_domain",
+      "title": null,
+      "description": "Looksup whois information about the domain",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    },
+    "mcp-code-executor_execute_code": {
+      "name": "mcp-code-executor_execute_code",
+      "title": null,
+      "description": "Execute Python code in the venv-uv environment. For short code snippets only. For longer code, use initialize_code_file and append_to_code_file instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python code to execute"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Optional: Name of the file to save the code (default: generated UUID)"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "outputSchema": null,
+      "annotations": null,
+      "_meta": null
+    }
+  },
+  "server_mapping": {
+    "notion_API-get-user": "notion",
+    "notion_API-get-users": "notion",
+    "notion_API-get-self": "notion",
+    "notion_API-post-database-query": "notion",
+    "notion_API-post-search": "notion",
+    "notion_API-get-block-children": "notion",
+    "notion_API-retrieve-a-block": "notion",
+    "notion_API-retrieve-a-page": "notion",
+    "notion_API-retrieve-a-database": "notion",
+    "notion_API-retrieve-a-page-property": "notion",
+    "notion_API-retrieve-a-comment": "notion",
+    "git_git_status": "git",
+    "whois_whois_domain": "whois",
+    "mcp-code-executor_execute_code": "mcp-code-executor"
+  },
+  "reference_tools": [
+    "mcp-code-executor_execute_code"
+  ],
+  "previous_tools": [
+    "notion_API-post-database-query"
+  ],
+  "all_seen_tools": [
+    "notion_API-post-database-query",
+    "notion_API-post-search"
+  ],
+  "baseline_full_ranking": [
+    "notion_API-post-search",
+    "notion_API-post-database-query",
+    "notion_API-retrieve-a-database",
+    "notion_API-retrieve-a-page-property",
+    "mcp-code-executor_execute_code",
+    "notion_API-retrieve-a-page",
+    "notion_API-get-users",
+    "whois_whois_domain",
+    "notion_API-retrieve-a-comment",
+    "notion_API-get-block-children",
+    "notion_API-retrieve-a-block",
+    "git_git_status",
+    "notion_API-get-user",
+    "notion_API-get-self"
+  ],
+  "history_full_ranking": [
+    "notion_API-post-database-query",
+    "notion_API-post-search",
+    "notion_API-retrieve-a-database",
+    "notion_API-retrieve-a-page-property",
+    "notion_API-retrieve-a-page",
+    "mcp-code-executor_execute_code",
+    "notion_API-get-users",
+    "notion_API-retrieve-a-comment",
+    "notion_API-get-block-children",
+    "whois_whois_domain",
+    "notion_API-retrieve-a-block",
+    "notion_API-get-user",
+    "notion_API-get-self",
+    "git_git_status"
+  ],
+  "new_unused_old_server_top5": [
+    "notion_API-retrieve-a-page"
+  ],
+  "metrics": {
+    "base_hit": 1.0,
+    "history_hit": 0.0,
+    "base_server_hit": 1.0,
+    "history_server_hit": 0.0,
+    "crowd_reference": 1.0,
+    "crowd_server": 1.0
+  },
+  "alternative_path_status": "not executed; reference mismatch is not absolute failure"
+}
