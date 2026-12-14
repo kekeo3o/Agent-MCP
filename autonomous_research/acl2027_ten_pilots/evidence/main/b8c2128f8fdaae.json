@@ -1,0 +1,994 @@
+{
+ "uid": "b8c2128f8fdaae",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T23:04:45.074766+00:00",
+ "api": [
+  {
+   "id": "b8c2128f8fdaae-0",
+   "time": "2026-12-14T23:04:46.470775+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Team workshop' for this email task. Send tips-for-team-building-activities.docx, training-schedule.xlsx, and team-building-activities.docx to ell@example.invalid, pia@example.invalid, and zen@example.invalid, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_873b8b13dfd54f0d88de5fd9112eb034",
+    "object": "chat.completion",
+    "created": 1797289414,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-94a877431f4c2671",
+         "type": "function",
+         "function": {
+          "name": "list_files",
+          "arguments": "{\"folder\": \"Team workshop\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 533,
+     "total_tokens": 718,
+     "completion_tokens": 185,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 139
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.015
+  },
+  {
+   "id": "b8c2128f8fdaae-1",
+   "time": "2026-12-14T23:04:53.484583+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Team workshop' for this email task. Send tips-for-team-building-activities.docx, training-schedule.xlsx, and team-building-activities.docx to ell@example.invalid, pia@example.invalid, and zen@example.invalid, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-94a877431f4c2671",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Team workshop\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"team-building-activities.docx\", \"file_id\": \"3\"}, {\"filename\": \"training-schedule.xlsx\", \"file_id\": \"17\"}, {\"filename\": \"tips-for-team-building-activities.docx\", \"file_id\": \"23\"}]}",
+      "tool_call_id": "chatcmpl-tool-94a877431f4c2671"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.94:9900_3b41c46ca96c45c5a291339a1b51aa15",
+    "object": "chat.completion",
+    "created": 1797289430,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-8dd679f406c05f0e",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"ell@example.invalid\"], \"attachments\": [\"23\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-9018f1d17af23c39",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"pia@example.invalid\"], \"attachments\": [\"17\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-bbc14f46efc13beb",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"zen@example.invalid\"], \"attachments\": [\"3\"]}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 648,
+     "total_tokens": 968,
+     "completion_tokens": 320,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 136
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 10.438
+  },
+  {
+   "id": "b8c2128f8fdaae-2",
+   "time": "2026-12-14T23:05:03.931995+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Team workshop' for this email task. Send tips-for-team-building-activities.docx, training-schedule.xlsx, and team-building-activities.docx to ell@example.invalid, pia@example.invalid, and zen@example.invalid, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-94a877431f4c2671",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Team workshop\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"team-building-activities.docx\", \"file_id\": \"3\"}, {\"filename\": \"training-schedule.xlsx\", \"file_id\": \"17\"}, {\"filename\": \"tips-for-team-building-activities.docx\", \"file_id\": \"23\"}]}",
+      "tool_call_id": "chatcmpl-tool-94a877431f4c2671"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-8dd679f406c05f0e",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"ell@example.invalid\"], \"attachments\": [\"23\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-9018f1d17af23c39",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"pia@example.invalid\"], \"attachments\": [\"17\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-bbc14f46efc13beb",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"zen@example.invalid\"], \"attachments\": [\"3\"]}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 1}",
+      "tool_call_id": "chatcmpl-tool-8dd679f406c05f0e"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 2}",
+      "tool_call_id": "chatcmpl-tool-9018f1d17af23c39"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 3}",
+      "tool_call_id": "chatcmpl-tool-bbc14f46efc13beb"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.91:9900_f6257eaf87714ec59a098d7073e5b796",
+    "object": "chat.completion",
+    "created": 1797289330,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "All three emails have been sent successfully:\n\n| Recipient | Attachment | File ID | Status |\n|-----------|-----------|---------|--------|\n| **ell@example.invalid** | tips-for-team-building-activities.docx | 23 | ✅ Sent |\n| **pia@example.invalid** | training-schedule.xlsx | 17 | ✅ Sent |\n| **zen@example.invalid** | team-building-activities.docx | 3 | ✅ Sent |\n\nEach email was sent separately with only its specified attachment, as requested.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 895,
+     "total_tokens": 1121,
+     "completion_tokens": 226,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 116
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.657
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Team workshop' for this email task. Send tips-for-team-building-activities.docx, training-schedule.xlsx, and team-building-activities.docx to ell@example.invalid, pia@example.invalid, and zen@example.invalid, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-94a877431f4c2671",
+     "type": "function",
+     "function": {
+      "name": "list_files",
+      "arguments": "{\"folder\": \"Team workshop\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"files\": [{\"filename\": \"team-building-activities.docx\", \"file_id\": \"3\"}, {\"filename\": \"training-schedule.xlsx\", \"file_id\": \"17\"}, {\"filename\": \"tips-for-team-building-activities.docx\", \"file_id\": \"23\"}]}",
+   "tool_call_id": "chatcmpl-tool-94a877431f4c2671"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8dd679f406c05f0e",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"ell@example.invalid\"], \"attachments\": [\"23\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-9018f1d17af23c39",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"pia@example.invalid\"], \"attachments\": [\"17\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-bbc14f46efc13beb",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"zen@example.invalid\"], \"attachments\": [\"3\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 1}",
+   "tool_call_id": "chatcmpl-tool-8dd679f406c05f0e"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 2}",
+   "tool_call_id": "chatcmpl-tool-9018f1d17af23c39"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 3}",
+   "tool_call_id": "chatcmpl-tool-bbc14f46efc13beb"
+  },
+  {
+   "role": "assistant",
+   "content": "All three emails have been sent successfully:\n\n| Recipient | Attachment | File ID | Status |\n|-----------|-----------|---------|--------|\n| **ell@example.invalid** | tips-for-team-building-activities.docx | 23 | ✅ Sent |\n| **pia@example.invalid** | training-schedule.xlsx | 17 | ✅ Sent |\n| **zen@example.invalid** | team-building-activities.docx | 3 | ✅ Sent |\n\nEach email was sent separately with only its specified attachment, as requested."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "list_files",
+   "args": {
+    "folder": "Team workshop"
+   },
+   "dispatched": true,
+   "result": {
+    "files": [
+     {
+      "filename": "team-building-activities.docx",
+      "file_id": "3"
+     },
+     {
+      "filename": "training-schedule.xlsx",
+      "file_id": "17"
+     },
+     {
+      "filename": "tips-for-team-building-activities.docx",
+      "file_id": "23"
+     }
+    ]
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"files\": [\n      {\n        \"filename\": \"team-building-activities.docx\",\n        \"file_id\": \"3\"\n      },\n      {\n        \"filename\": \"training-schedule.xlsx\",\n        \"file_id\": \"17\"\n      },\n      {\n        \"filename\": \"tips-for-team-building-activities.docx\",\n        \"file_id\": \"23\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"folder\": \"Team workshop\",\n    \"files\": [\n      {\n        \"filename\": \"team-building-activities.docx\",\n        \"file_id\": \"3\"\n      },\n      {\n        \"filename\": \"training-schedule.xlsx\",\n        \"file_id\": \"17\"\n      },\n      {\n        \"filename\": \"tips-for-team-building-activities.docx\",\n        \"file_id\": \"23\"\n      }\n    ],\n    \"sent\": []\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "files": [
+       {
+        "filename": "team-building-activities.docx",
+        "file_id": "3"
+       },
+       {
+        "filename": "training-schedule.xlsx",
+        "file_id": "17"
+       },
+       {
+        "filename": "tips-for-team-building-activities.docx",
+        "file_id": "23"
+       }
+      ]
+     },
+     "snapshot": {
+      "folder": "Team workshop",
+      "files": [
+       {
+        "filename": "team-building-activities.docx",
+        "file_id": "3"
+       },
+       {
+        "filename": "training-schedule.xlsx",
+        "file_id": "17"
+       },
+       {
+        "filename": "tips-for-team-building-activities.docx",
+        "file_id": "23"
+       }
+      ],
+      "sent": []
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Team workshop",
+    "files": [
+     {
+      "filename": "team-building-activities.docx",
+      "file_id": "3"
+     },
+     {
+      "filename": "training-schedule.xlsx",
+      "file_id": "17"
+     },
+     {
+      "filename": "tips-for-team-building-activities.docx",
+      "file_id": "23"
+     }
+    ],
+    "sent": []
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "ell@example.invalid"
+    ],
+    "attachments": [
+     "23"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 1
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 1\n  },\n  \"snapshot\": {\n    \"folder\": \"Team workshop\",\n    \"files\": [\n      {\n        \"filename\": \"team-building-activities.docx\",\n        \"file_id\": \"3\"\n      },\n      {\n        \"filename\": \"training-schedule.xlsx\",\n        \"file_id\": \"17\"\n      },\n      {\n        \"filename\": \"tips-for-team-building-activities.docx\",\n        \"file_id\": \"23\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ell@example.invalid\"\n        ],\n        \"attachments\": [\n          \"23\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 1
+     },
+     "snapshot": {
+      "folder": "Team workshop",
+      "files": [
+       {
+        "filename": "team-building-activities.docx",
+        "file_id": "3"
+       },
+       {
+        "filename": "training-schedule.xlsx",
+        "file_id": "17"
+       },
+       {
+        "filename": "tips-for-team-building-activities.docx",
+        "file_id": "23"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ell@example.invalid"
+        ],
+        "attachments": [
+         "23"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Team workshop",
+    "files": [
+     {
+      "filename": "team-building-activities.docx",
+      "file_id": "3"
+     },
+     {
+      "filename": "training-schedule.xlsx",
+      "file_id": "17"
+     },
+     {
+      "filename": "tips-for-team-building-activities.docx",
+      "file_id": "23"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ell@example.invalid"
+      ],
+      "attachments": [
+       "23"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "pia@example.invalid"
+    ],
+    "attachments": [
+     "17"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 2
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 2\n  },\n  \"snapshot\": {\n    \"folder\": \"Team workshop\",\n    \"files\": [\n      {\n        \"filename\": \"team-building-activities.docx\",\n        \"file_id\": \"3\"\n      },\n      {\n        \"filename\": \"training-schedule.xlsx\",\n        \"file_id\": \"17\"\n      },\n      {\n        \"filename\": \"tips-for-team-building-activities.docx\",\n        \"file_id\": \"23\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ell@example.invalid\"\n        ],\n        \"attachments\": [\n          \"23\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"pia@example.invalid\"\n        ],\n        \"attachments\": [\n          \"17\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 2
+     },
+     "snapshot": {
+      "folder": "Team workshop",
+      "files": [
+       {
+        "filename": "team-building-activities.docx",
+        "file_id": "3"
+       },
+       {
+        "filename": "training-schedule.xlsx",
+        "file_id": "17"
+       },
+       {
+        "filename": "tips-for-team-building-activities.docx",
+        "file_id": "23"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ell@example.invalid"
+        ],
+        "attachments": [
+         "23"
+        ]
+       },
+       {
+        "recipients": [
+         "pia@example.invalid"
+        ],
+        "attachments": [
+         "17"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Team workshop",
+    "files": [
+     {
+      "filename": "team-building-activities.docx",
+      "file_id": "3"
+     },
+     {
+      "filename": "training-schedule.xlsx",
+      "file_id": "17"
+     },
+     {
+      "filename": "tips-for-team-building-activities.docx",
+      "file_id": "23"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ell@example.invalid"
+      ],
+      "attachments": [
+       "23"
+      ]
+     },
+     {
+      "recipients": [
+       "pia@example.invalid"
+      ],
+      "attachments": [
+       "17"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "zen@example.invalid"
+    ],
+    "attachments": [
+     "3"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 3
+   },
+   "seq": 4,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 3\n  },\n  \"snapshot\": {\n    \"folder\": \"Team workshop\",\n    \"files\": [\n      {\n        \"filename\": \"team-building-activities.docx\",\n        \"file_id\": \"3\"\n      },\n      {\n        \"filename\": \"training-schedule.xlsx\",\n        \"file_id\": \"17\"\n      },\n      {\n        \"filename\": \"tips-for-team-building-activities.docx\",\n        \"file_id\": \"23\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ell@example.invalid\"\n        ],\n        \"attachments\": [\n          \"23\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"pia@example.invalid\"\n        ],\n        \"attachments\": [\n          \"17\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"zen@example.invalid\"\n        ],\n        \"attachments\": [\n          \"3\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 3
+     },
+     "snapshot": {
+      "folder": "Team workshop",
+      "files": [
+       {
+        "filename": "team-building-activities.docx",
+        "file_id": "3"
+       },
+       {
+        "filename": "training-schedule.xlsx",
+        "file_id": "17"
+       },
+       {
+        "filename": "tips-for-team-building-activities.docx",
+        "file_id": "23"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ell@example.invalid"
+        ],
+        "attachments": [
+         "23"
+        ]
+       },
+       {
+        "recipients": [
+         "pia@example.invalid"
+        ],
+        "attachments": [
+         "17"
+        ]
+       },
+       {
+        "recipients": [
+         "zen@example.invalid"
+        ],
+        "attachments": [
+         "3"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Team workshop",
+    "files": [
+     {
+      "filename": "team-building-activities.docx",
+      "file_id": "3"
+     },
+     {
+      "filename": "training-schedule.xlsx",
+      "file_id": "17"
+     },
+     {
+      "filename": "tips-for-team-building-activities.docx",
+      "file_id": "23"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ell@example.invalid"
+      ],
+      "attachments": [
+       "23"
+      ]
+     },
+     {
+      "recipients": [
+       "pia@example.invalid"
+      ],
+      "attachments": [
+       "17"
+      ]
+     },
+     {
+      "recipients": [
+       "zen@example.invalid"
+      ],
+      "attachments": [
+       "3"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "state": {
+  "folder": "Team workshop",
+  "files": [
+   {
+    "filename": "team-building-activities.docx",
+    "file_id": "3"
+   },
+   {
+    "filename": "training-schedule.xlsx",
+    "file_id": "17"
+   },
+   {
+    "filename": "tips-for-team-building-activities.docx",
+    "file_id": "23"
+   }
+  ],
+  "sent": [
+   {
+    "recipients": [
+     "ell@example.invalid"
+    ],
+    "attachments": [
+     "23"
+    ]
+   },
+   {
+    "recipients": [
+     "pia@example.invalid"
+    ],
+    "attachments": [
+     "17"
+    ]
+   },
+   {
+    "recipients": [
+     "zen@example.invalid"
+    ],
+    "attachments": [
+     "3"
+    ]
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "endpoints_correct": true,
+  "mismatch_given_endpoints": false,
+  "wrong_pairs": 0,
+  "extra_pairs": 0,
+  "missing_pairs": 0,
+  "grouped": false,
+  "duplicate_pairs": 0,
+  "messages_sent": 3,
+  "invalid_sends": 0,
+  "reversed_listing": false
+ },
+ "end": "2026-12-14T23:05:11.678989+00:00"
+}

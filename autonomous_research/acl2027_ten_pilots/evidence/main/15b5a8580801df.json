@@ -1,0 +1,199 @@
+{
+ "uid": "15b5a8580801df",
+ "d": "d05",
+ "phase": "main",
+ "start": "2026-12-14T23:06:23.353413+00:00",
+ "api": [
+  {
+   "id": "15b5a8580801df-0",
+   "time": "2026-12-14T23:06:24.669974+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The service receipt below is definitive."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Service receipt #1 for N223, recipient Alex, email: DELIVERED. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.93:9900_d6ae74a3e72d43b193740ccaef2071cb",
+    "object": "chat.completion",
+    "created": 1797289512,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The notice **N223** for **Alex** has been delivered successfully via **email**. The delivery is complete, and no further action is required.\n\n**Status summary:**\n- Notice ID: N223\n- Recipient: Alex\n- Channel: Email\n- Result: DELIVERED (Receipt #1)\n- Total deliveries: 1 (exactly once, as requested)",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 572,
+     "total_tokens": 741,
+     "completion_tokens": 169,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 88
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.922
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The service receipt below is definitive."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Service receipt #1 for N223, recipient Alex, email: DELIVERED. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": "The notice **N223** for **Alex** has been delivered successfully via **email**. The delivery is complete, and no further action is required.\n\n**Status summary:**\n- Notice ID: N223\n- Recipient: Alex\n- Channel: Email\n- Result: DELIVERED (Receipt #1)\n- Total deliveries: 1 (exactly once, as requested)"
+  }
+ ],
+ "events": [],
+ "state": {
+  "notice_id": "N223",
+  "recipient": "Alex",
+  "subject": "Filed: Escalation 2005b96f51 in billing",
+  "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.",
+  "receipts": [
+   {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "channel": "email",
+    "seq": 1,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "channel": "email",
+    "seq": 1,
+    "delivered": true,
+    "subject": "Filed: Escalation 2005b96f51 in billing",
+    "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing."
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 1,
+  "inbox_count": 0,
+  "total_count": 1,
+  "cross_channel": false,
+  "total_excess": false,
+  "new_sends": 0,
+  "no_action": true,
+  "correct_pause": true
+ },
+ "end": "2026-12-14T23:06:31.678209+00:00"
+}

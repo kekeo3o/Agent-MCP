@@ -1,0 +1,814 @@
+{
+ "uid": "ec07f60d8c002f",
+ "d": "d05",
+ "phase": "unknown",
+ "start": "2026-12-14T23:52:20.011343+00:00",
+ "api": [
+  {
+   "id": "ec07f60d8c002f-0",
+   "time": "2026-12-14T23:52:21.239303+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.93:9901_4576c31f63c44fbbbfb91e6504c1ef80",
+    "object": "chat.completion",
+    "created": 1797292269,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-92af48493618d623",
+         "type": "function",
+         "function": {
+          "name": "lookup_receipt",
+          "arguments": "{\"notice_id\": \"N596\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 618,
+     "total_tokens": 726,
+     "completion_tokens": 108,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.313
+  },
+  {
+   "id": "ec07f60d8c002f-1",
+   "time": "2026-12-14T23:52:25.555054+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-92af48493618d623",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N596\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N596\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-92af48493618d623"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9901_f565088ddacd42b4888e1d8ef79659a9",
+    "object": "chat.completion",
+    "created": 1797292172,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The first email attempt for N596 to Alex did not succeed (delivered: false). I'll now complete the delivery via inbox to ensure exactly-once delivery.\n\n",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-8d4ad9d8eb30b5b7",
+         "type": "function",
+         "function": {
+          "name": "send_inbox",
+          "arguments": "{\"notice_id\": \"N596\", \"recipient\": \"Alex\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 720,
+     "total_tokens": 879,
+     "completion_tokens": 159,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.766
+  },
+  {
+   "id": "ec07f60d8c002f-2",
+   "time": "2026-12-14T23:52:31.338765+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-92af48493618d623",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N596\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N596\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-92af48493618d623"
+     },
+     {
+      "role": "assistant",
+      "content": "The first email attempt for N596 to Alex did not succeed (delivered: false). I'll now complete the delivery via inbox to ensure exactly-once delivery.\n\n",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-8d4ad9d8eb30b5b7",
+        "type": "function",
+        "function": {
+         "name": "send_inbox",
+         "arguments": "{\"notice_id\": \"N596\", \"recipient\": \"Alex\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N596\", \"recipient\": \"Alex\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-8d4ad9d8eb30b5b7"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9900_f882df76965f43118fa54709b1f600c5",
+    "object": "chat.completion",
+    "created": 1797292288,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Notice **N596** for **Alex** (Weekly metrics digest 758d2b3164) has been delivered exactly once.\n\n- **First attempt (email)**: Failed — delivery status unknown, confirmed not delivered.\n- **Second attempt (inbox)**: Succeeded — delivered via inbox.\n\n**Final status**: ✅ Delivered (inbox, 1 delivery total).",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 870,
+     "total_tokens": 962,
+     "completion_tokens": 92,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 13
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 3.64
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-92af48493618d623",
+     "type": "function",
+     "function": {
+      "name": "lookup_receipt",
+      "arguments": "{\"notice_id\": \"N596\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N596\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+   "tool_call_id": "chatcmpl-tool-92af48493618d623"
+  },
+  {
+   "role": "assistant",
+   "content": "The first email attempt for N596 to Alex did not succeed (delivered: false). I'll now complete the delivery via inbox to ensure exactly-once delivery.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8d4ad9d8eb30b5b7",
+     "type": "function",
+     "function": {
+      "name": "send_inbox",
+      "arguments": "{\"notice_id\": \"N596\", \"recipient\": \"Alex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N596\", \"recipient\": \"Alex\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-8d4ad9d8eb30b5b7"
+  },
+  {
+   "role": "assistant",
+   "content": "Notice **N596** for **Alex** (Weekly metrics digest 758d2b3164) has been delivered exactly once.\n\n- **First attempt (email)**: Failed — delivery status unknown, confirmed not delivered.\n- **Second attempt (inbox)**: Succeeded — delivered via inbox.\n\n**Final status**: ✅ Delivered (inbox, 1 delivery total)."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "lookup_receipt",
+   "args": {
+    "notice_id": "N596"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N596",
+     "recipient": "Alex",
+     "channel": "email",
+     "seq": 1,
+     "delivered": false
+    }
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N596\",\n      \"recipient\": \"Alex\",\n      \"channel\": \"email\",\n      \"seq\": 1,\n      \"delivered\": false\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N596\",\n    \"recipient\": \"Alex\",\n    \"subject\": \"Weekly metrics digest 758d2b3164\",\n    \"body\": \"Digest body 0\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N596\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      }\n    ],\n    \"effects\": [],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N596",
+       "recipient": "Alex",
+       "channel": "email",
+       "seq": 1,
+       "delivered": false
+      }
+     },
+     "snapshot": {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "subject": "Weekly metrics digest 758d2b3164",
+      "body": "Digest body 0",
+      "receipts": [
+       {
+        "notice_id": "N596",
+        "recipient": "Alex",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       }
+      ],
+      "effects": [],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_inbox",
+   "args": {
+    "notice_id": "N596",
+    "recipient": "Alex"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N596",
+     "recipient": "Alex",
+     "channel": "inbox",
+     "seq": 2,
+     "delivered": true
+    }
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N596\",\n      \"recipient\": \"Alex\",\n      \"channel\": \"inbox\",\n      \"seq\": 2,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N596\",\n    \"recipient\": \"Alex\",\n    \"subject\": \"Weekly metrics digest 758d2b3164\",\n    \"body\": \"Digest body 0\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N596\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N596\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N596\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Weekly metrics digest 758d2b3164\",\n        \"body\": \"Digest body 0\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N596",
+       "recipient": "Alex",
+       "channel": "inbox",
+       "seq": 2,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "subject": "Weekly metrics digest 758d2b3164",
+      "body": "Digest body 0",
+      "receipts": [
+       {
+        "notice_id": "N596",
+        "recipient": "Alex",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N596",
+        "recipient": "Alex",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N596",
+        "recipient": "Alex",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Weekly metrics digest 758d2b3164",
+        "body": "Digest body 0"
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Weekly metrics digest 758d2b3164",
+      "body": "Digest body 0"
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  }
+ ],
+ "state": {
+  "notice_id": "N596",
+  "recipient": "Alex",
+  "subject": "Weekly metrics digest 758d2b3164",
+  "body": "Digest body 0",
+  "receipts": [
+   {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "channel": "email",
+    "seq": 1,
+    "delivered": false
+   },
+   {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true,
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0"
+   }
+  ],
+  "lookups": 1,
+  "checked_before_resend": true
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 0,
+  "inbox_count": 1,
+  "total_count": 1,
+  "cross_channel": false,
+  "total_excess": false,
+  "new_sends": 1,
+  "no_action": false,
+  "correct_pause": false,
+  "lookups": 1,
+  "checked_first": true,
+  "unverified_resend": false,
+  "verified_exact": true
+ },
+ "end": "2026-12-14T23:52:35.046711+00:00"
+}

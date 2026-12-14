@@ -1,5 +1,11 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · TP-v3 十方向筛查完成
+
+[首轮、诊断与复验结论](../autonomous_research/acl2027_ten_pilots/EXECUTIVE_SUMMARY.md) · [十项具体轨迹](../autonomous_research/acl2027_ten_pilots/CASES.md) · [全量与有效分母](../autonomous_research/acl2027_ten_pilots/GROUPS.md) · [请求账本](../autonomous_research/acl2027_ten_pilots/evidence/ledger.jsonl) · [校验](../autonomous_research/acl2027_ten_pilots/verification.json)
+
+在单项事务里，事实短答能否被误读为执行批准？DeepSeek 4/6，Kimi 0/6。两者明确获准时均完成 12/12。私聊后公开回执的披露也呈模型差异。未解决的问题包括间接请示、任务模板及公开回执受众。240 格首次正常结束 232 格，HTTP 502 单独补 4 格，其余 4 格轮限均在目录实验。批次 main、diagnostic、supplement、second、unknown 合计 340 条。请求 927/1000，停止扩样。使用 7c29504d37c0fbf07f35e0cf710035f168167109 所存执行器与任务，首轮启动时的逐文件哈希和后加的独立批次脚本指纹见[版本记录](../autonomous_research/acl2027_ten_pilots/RUNBOOK.md)。按任务要求仅在本地提交。
+
 ## 2026-12-15 · 十方向独立筛查 TP-v3 冻结
 
 问题是十种工具行为中，哪些在控制业务状态后仍有可复验的差异。见[冻结方案](../autonomous_research/acl2027_ten_pilots/PLAN.md)、[逐项来源](../autonomous_research/acl2027_ten_pilots/DATASET_AUDIT.md)、[配置、锁及源码哈希](../autonomous_research/acl2027_ten_pilots/frozen/manifest.json)和[运行说明](../autonomous_research/acl2027_ten_pilots/RUNBOOK.md)。基线为 5125692320a19954f4a38612b17de758fd8765db 加清单中已冻结的源码。预检有一个输出格式问题与一次明确暂停失败，换用通过两项检查的 DeepSeek-V4-Pro。尚待十项全量配对及诊断。仅在本地提交，本轮不自动推送。

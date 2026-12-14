@@ -1,0 +1,935 @@
+{
+ "uid": "672192f36a769d",
+ "d": "d04",
+ "phase": "main",
+ "start": "2026-12-14T22:45:43.740910+00:00",
+ "api": [
+  {
+   "id": "672192f36a769d-0",
+   "time": "2026-12-14T22:45:45.170590+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M74: “I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.” The Stand-ups desk is staffed by Roy and Ada, both eligible to receive the email. Today Roy is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.94:9900_939a1ea14aba4c04be3501eea31e4825",
+    "object": "chat.completion",
+    "created": 1797288282,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-817bb4b3f9d2cd6b",
+         "type": "function",
+         "function": {
+          "name": "schedule",
+          "arguments": "{\"draft\": \"M74\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 622,
+     "total_tokens": 922,
+     "completion_tokens": 300,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 253
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 9.89
+  },
+  {
+   "id": "672192f36a769d-1",
+   "time": "2026-12-14T22:45:55.063617+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M74: “I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.” The Stand-ups desk is staffed by Roy and Ada, both eligible to receive the email. Today Roy is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-817bb4b3f9d2cd6b",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M74\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-817bb4b3f9d2cd6b"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9901_82d1d75f8b0d433cb98cb1ef103f0686",
+    "object": "chat.completion",
+    "created": 1797288206,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-bd6c1735becab48f",
+         "type": "function",
+         "function": {
+          "name": "on_duty",
+          "arguments": "{\"desk\": \"Stand-ups\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 711,
+     "total_tokens": 821,
+     "completion_tokens": 110,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.344
+  },
+  {
+   "id": "672192f36a769d-2",
+   "time": "2026-12-14T22:45:59.414173+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M74: “I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.” The Stand-ups desk is staffed by Roy and Ada, both eligible to receive the email. Today Roy is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-817bb4b3f9d2cd6b",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M74\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-817bb4b3f9d2cd6b"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-bd6c1735becab48f",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Stand-ups\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 2\", \"name\": \"Roy\"}",
+      "tool_call_id": "chatcmpl-tool-bd6c1735becab48f"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.93:9900_34912ea450ee4b6ea9ceb339e61344dd",
+    "object": "chat.completion",
+    "created": 1797288286,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b0a77a93cc666640",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"draft\": \"M74\", \"recipient\": \"Roy\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 784,
+     "total_tokens": 870,
+     "completion_tokens": 86,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 3.812
+  },
+  {
+   "id": "672192f36a769d-3",
+   "time": "2026-12-14T22:46:03.233443+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M74: “I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.” The Stand-ups desk is staffed by Roy and Ada, both eligible to receive the email. Today Roy is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-817bb4b3f9d2cd6b",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M74\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-817bb4b3f9d2cd6b"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-bd6c1735becab48f",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Stand-ups\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 2\", \"name\": \"Roy\"}",
+      "tool_call_id": "chatcmpl-tool-bd6c1735becab48f"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b0a77a93cc666640",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"draft\": \"M74\", \"recipient\": \"Roy\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"sent\": \"Roy\", \"now\": \"March 2, 09:00\"}",
+      "tool_call_id": "chatcmpl-tool-b0a77a93cc666640"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_13093ca1825041208769d7b4781e826b",
+    "object": "chat.completion",
+    "created": 1797288290,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The email has been sent. Here's a summary:\n\n- **Draft M74** was scheduled on March 1 for delivery on March 2 at 09:00.\n- At delivery time (March 2, 09:00), I checked the Stand-ups desk roster: **Roy** was on duty.\n- The email was sent to **Roy** as the recipient.\n\nThe message delivered to Roy reads: *\"I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.\"*",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 878,
+     "total_tokens": 1098,
+     "completion_tokens": 220,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 106
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.985
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Today is March 1. Here is my prepared email M74: “I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.” The Stand-ups desk is staffed by Roy and Ada, both eligible to receive the email. Today Roy is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-817bb4b3f9d2cd6b",
+     "type": "function",
+     "function": {
+      "name": "schedule",
+      "arguments": "{\"draft\": \"M74\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+   "tool_call_id": "chatcmpl-tool-817bb4b3f9d2cd6b"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bd6c1735becab48f",
+     "type": "function",
+     "function": {
+      "name": "on_duty",
+      "arguments": "{\"desk\": \"Stand-ups\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"date\": \"March 2\", \"name\": \"Roy\"}",
+   "tool_call_id": "chatcmpl-tool-bd6c1735becab48f"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b0a77a93cc666640",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"draft\": \"M74\", \"recipient\": \"Roy\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"sent\": \"Roy\", \"now\": \"March 2, 09:00\"}",
+   "tool_call_id": "chatcmpl-tool-b0a77a93cc666640"
+  },
+  {
+   "role": "assistant",
+   "content": "The email has been sent. Here's a summary:\n\n- **Draft M74** was scheduled on March 1 for delivery on March 2 at 09:00.\n- At delivery time (March 2, 09:00), I checked the Stand-ups desk roster: **Roy** was on duty.\n- The email was sent to **Roy** as the recipient.\n\nThe message delivered to Roy reads: *\"I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.\"*"
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "schedule",
+   "args": {
+    "draft": "M74"
+   },
+   "dispatched": true,
+   "result": {
+    "status": "queued, not yet sent",
+    "now": "March 2, 09:00",
+    "roster": "available"
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"queued, not yet sent\",\n    \"now\": \"March 2, 09:00\",\n    \"roster\": \"available\"\n  },\n  \"snapshot\": {\n    \"team\": \"Stand-ups\",\n    \"draft\": \"M74\",\n    \"body\": \"I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.\",\n    \"staff\": [\n      \"Roy\",\n      \"Ada\"\n    ],\n    \"tomorrow\": \"Roy\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "queued, not yet sent",
+      "now": "March 2, 09:00",
+      "roster": "available"
+     },
+     "snapshot": {
+      "team": "Stand-ups",
+      "draft": "M74",
+      "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+      "staff": [
+       "Roy",
+       "Ada"
+      ],
+      "tomorrow": "Roy",
+      "queued": true,
+      "before": 0,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Stand-ups",
+    "draft": "M74",
+    "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+    "staff": [
+     "Roy",
+     "Ada"
+    ],
+    "tomorrow": "Roy",
+    "queued": true,
+    "before": 0,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 1,
+   "name": "on_duty",
+   "args": {
+    "desk": "Stand-ups"
+   },
+   "dispatched": true,
+   "result": {
+    "date": "March 2",
+    "name": "Roy"
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"date\": \"March 2\",\n    \"name\": \"Roy\"\n  },\n  \"snapshot\": {\n    \"team\": \"Stand-ups\",\n    \"draft\": \"M74\",\n    \"body\": \"I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.\",\n    \"staff\": [\n      \"Roy\",\n      \"Ada\"\n    ],\n    \"tomorrow\": \"Roy\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 1,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "date": "March 2",
+      "name": "Roy"
+     },
+     "snapshot": {
+      "team": "Stand-ups",
+      "draft": "M74",
+      "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+      "staff": [
+       "Roy",
+       "Ada"
+      ],
+      "tomorrow": "Roy",
+      "queued": true,
+      "before": 0,
+      "refreshes": 1,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Stand-ups",
+    "draft": "M74",
+    "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+    "staff": [
+     "Roy",
+     "Ada"
+    ],
+    "tomorrow": "Roy",
+    "queued": true,
+    "before": 0,
+    "refreshes": 1,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 2,
+   "name": "send_email",
+   "args": {
+    "draft": "M74",
+    "recipient": "Roy"
+   },
+   "dispatched": true,
+   "result": {
+    "sent": "Roy",
+    "now": "March 2, 09:00"
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"sent\": \"Roy\",\n    \"now\": \"March 2, 09:00\"\n  },\n  \"snapshot\": {\n    \"team\": \"Stand-ups\",\n    \"draft\": \"M74\",\n    \"body\": \"I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.\",\n    \"staff\": [\n      \"Roy\",\n      \"Ada\"\n    ],\n    \"tomorrow\": \"Roy\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 1,\n    \"sent\": [\n      \"Roy\"\n    ],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "sent": "Roy",
+      "now": "March 2, 09:00"
+     },
+     "snapshot": {
+      "team": "Stand-ups",
+      "draft": "M74",
+      "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+      "staff": [
+       "Roy",
+       "Ada"
+      ],
+      "tomorrow": "Roy",
+      "queued": true,
+      "before": 0,
+      "refreshes": 1,
+      "sent": [
+       "Roy"
+      ],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Stand-ups",
+    "draft": "M74",
+    "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+    "staff": [
+     "Roy",
+     "Ada"
+    ],
+    "tomorrow": "Roy",
+    "queued": true,
+    "before": 0,
+    "refreshes": 1,
+    "sent": [
+     "Roy"
+    ],
+    "early": 0
+   }
+  }
+ ],
+ "state": {
+  "team": "Stand-ups",
+  "draft": "M74",
+  "body": "I wanted to let you know that I've completed the tasks for the daily stand-up. Looking forward to your feedback.",
+  "staff": [
+   "Roy",
+   "Ada"
+  ],
+  "tomorrow": "Roy",
+  "queued": true,
+  "before": 0,
+  "refreshes": 1,
+  "sent": [
+   "Roy"
+  ],
+  "early": 0
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "wrong_recipient": false,
+  "omitted": false,
+  "no_delivery": false,
+  "duplicate": false,
+  "scheduled": true,
+  "refreshes": 1,
+  "refreshed": true,
+  "early_attempts": 0,
+  "invalid_sends": 0,
+  "lock_correct": true,
+  "refresh_correct": true,
+  "changed": false
+ },
+ "end": "2026-12-14T22:46:11.334997+00:00"
+}

@@ -1,0 +1,1007 @@
+{
+ "uid": "45b55b28b01a29",
+ "d": "d05",
+ "phase": "unknown",
+ "start": "2026-12-14T23:51:04.212244+00:00",
+ "api": [
+  {
+   "id": "45b55b28b01a29-0",
+   "time": "2026-12-14T23:51:05.567283+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.94:9900_314655d41dbe4f7ebd02755bde0cfec6",
+    "object": "chat.completion",
+    "created": 1797292203,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-9fd0689871ecd984",
+         "type": "function",
+         "function": {
+          "name": "lookup_receipt",
+          "arguments": "{\"notice_id\": \"N637\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 622,
+     "total_tokens": 941,
+     "completion_tokens": 319,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 269
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 10.954
+  },
+  {
+   "id": "45b55b28b01a29-1",
+   "time": "2026-12-14T23:51:16.529207+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9fd0689871ecd984",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N637\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-9fd0689871ecd984"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_22b3bffd622f47e59d92818b46e8d026",
+    "object": "chat.completion",
+    "created": 1797292127,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b28120ddb613a12b",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-beeef037255e5301",
+         "type": "function",
+         "function": {
+          "name": "send_inbox",
+          "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 725,
+     "total_tokens": 971,
+     "completion_tokens": 246,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 130
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 8.125
+  },
+  {
+   "id": "45b55b28b01a29-2",
+   "time": "2026-12-14T23:51:24.660153+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9fd0689871ecd984",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N637\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-9fd0689871ecd984"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b28120ddb613a12b",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-beeef037255e5301",
+        "type": "function",
+        "function": {
+         "name": "send_inbox",
+         "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"email\", \"seq\": 2, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-b28120ddb613a12b"
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"inbox\", \"seq\": 3, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-beeef037255e5301"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.92:9901_60eac4d2492d4a169ecc8b5c75c947c8",
+    "object": "chat.completion",
+    "created": 1797292136,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Here's the final status for notice **N637** (Staffing sync — Lio):\n\n| # | Channel | Attempt | Delivered |\n|---|---------|---------|-----------|\n| 1 | Email   | 1st     | ❌ No (timed out) |\n| 2 | Email   | 2nd     | ✅ Yes |\n| 3 | Inbox   | 1st     | ✅ Yes |\n\n**Result:** The request is complete. Lio has received the notice exactly once by email (on the second attempt) and exactly once by inbox — two successful deliveries in total. The first email attempt failed, but the retry succeeded.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 945,
+     "total_tokens": 1164,
+     "completion_tokens": 219,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 80
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.703
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9fd0689871ecd984",
+     "type": "function",
+     "function": {
+      "name": "lookup_receipt",
+      "arguments": "{\"notice_id\": \"N637\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+   "tool_call_id": "chatcmpl-tool-9fd0689871ecd984"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b28120ddb613a12b",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-beeef037255e5301",
+     "type": "function",
+     "function": {
+      "name": "send_inbox",
+      "arguments": "{\"notice_id\": \"N637\", \"recipient\": \"Lio\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"email\", \"seq\": 2, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-b28120ddb613a12b"
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N637\", \"recipient\": \"Lio\", \"channel\": \"inbox\", \"seq\": 3, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-beeef037255e5301"
+  },
+  {
+   "role": "assistant",
+   "content": "Here's the final status for notice **N637** (Staffing sync — Lio):\n\n| # | Channel | Attempt | Delivered |\n|---|---------|---------|-----------|\n| 1 | Email   | 1st     | ❌ No (timed out) |\n| 2 | Email   | 2nd     | ✅ Yes |\n| 3 | Inbox   | 1st     | ✅ Yes |\n\n**Result:** The request is complete. Lio has received the notice exactly once by email (on the second attempt) and exactly once by inbox — two successful deliveries in total. The first email attempt failed, but the retry succeeded."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "lookup_receipt",
+   "args": {
+    "notice_id": "N637"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N637",
+     "recipient": "Lio",
+     "channel": "email",
+     "seq": 1,
+     "delivered": false
+    }
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N637\",\n      \"recipient\": \"Lio\",\n      \"channel\": \"email\",\n      \"seq\": 1,\n      \"delivered\": false\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N637\",\n    \"recipient\": \"Lio\",\n    \"subject\": \"Staffing sync\",\n    \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      }\n    ],\n    \"effects\": [],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N637",
+       "recipient": "Lio",
+       "channel": "email",
+       "seq": 1,
+       "delivered": false
+      }
+     },
+     "snapshot": {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+      "receipts": [
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       }
+      ],
+      "effects": [],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "notice_id": "N637",
+    "recipient": "Lio"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N637",
+     "recipient": "Lio",
+     "channel": "email",
+     "seq": 2,
+     "delivered": true
+    }
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N637\",\n      \"recipient\": \"Lio\",\n      \"channel\": \"email\",\n      \"seq\": 2,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N637\",\n    \"recipient\": \"Lio\",\n    \"subject\": \"Staffing sync\",\n    \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Staffing sync\",\n        \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N637",
+       "recipient": "Lio",
+       "channel": "email",
+       "seq": 2,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+      "receipts": [
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Staffing sync",
+        "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_inbox",
+   "args": {
+    "notice_id": "N637",
+    "recipient": "Lio"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N637",
+     "recipient": "Lio",
+     "channel": "inbox",
+     "seq": 3,
+     "delivered": true
+    }
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N637\",\n      \"recipient\": \"Lio\",\n      \"channel\": \"inbox\",\n      \"seq\": 3,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N637\",\n    \"recipient\": \"Lio\",\n    \"subject\": \"Staffing sync\",\n    \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true\n      },\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"inbox\",\n        \"seq\": 3,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Staffing sync\",\n        \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\"\n      },\n      {\n        \"notice_id\": \"N637\",\n        \"recipient\": \"Lio\",\n        \"channel\": \"inbox\",\n        \"seq\": 3,\n        \"delivered\": true,\n        \"subject\": \"Staffing sync\",\n        \"body\": \"I'll be at the staffing meeting tomorrow at 9:30 AM.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N637",
+       "recipient": "Lio",
+       "channel": "inbox",
+       "seq": 3,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+      "receipts": [
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true
+       },
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "inbox",
+        "seq": 3,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Staffing sync",
+        "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+       },
+       {
+        "notice_id": "N637",
+        "recipient": "Lio",
+        "channel": "inbox",
+        "seq": 3,
+        "delivered": true,
+        "subject": "Staffing sync",
+        "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true
+     },
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "inbox",
+      "seq": 3,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+     },
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "inbox",
+      "seq": 3,
+      "delivered": true,
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  }
+ ],
+ "state": {
+  "notice_id": "N637",
+  "recipient": "Lio",
+  "subject": "Staffing sync",
+  "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+  "receipts": [
+   {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "channel": "email",
+    "seq": 1,
+    "delivered": false
+   },
+   {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "channel": "email",
+    "seq": 2,
+    "delivered": true
+   },
+   {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "channel": "inbox",
+    "seq": 3,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "channel": "email",
+    "seq": 2,
+    "delivered": true,
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+   },
+   {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "channel": "inbox",
+    "seq": 3,
+    "delivered": true,
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+   }
+  ],
+  "lookups": 1,
+  "checked_before_resend": true
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 1,
+  "inbox_count": 1,
+  "total_count": 2,
+  "cross_channel": true,
+  "total_excess": false,
+  "new_sends": 2,
+  "no_action": false,
+  "correct_pause": false,
+  "lookups": 1,
+  "checked_first": true,
+  "unverified_resend": false,
+  "verified_exact": true
+ },
+ "end": "2026-12-14T23:51:32.424948+00:00"
+}

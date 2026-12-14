@@ -1,0 +1,1220 @@
+{
+ "uid": "41c98b1a7ec249",
+ "d": "d04",
+ "phase": "main",
+ "start": "2026-12-14T23:15:41.683819+00:00",
+ "api": [
+  {
+   "id": "41c98b1a7ec249-0",
+   "time": "2026-12-14T23:15:42.804657+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.92:9900_1e597fbcd84b4f63ba913e7596467ab8",
+    "object": "chat.completion",
+    "created": 1797289994,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-aa9b13dba041e1bd",
+         "type": "function",
+         "function": {
+          "name": "schedule",
+          "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 624,
+     "total_tokens": 975,
+     "completion_tokens": 351,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 280
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 12.063
+  },
+  {
+   "id": "41c98b1a7ec249-1",
+   "time": "2026-12-14T23:15:54.878414+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-aa9b13dba041e1bd",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-aa9b13dba041e1bd"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_68ac65dd0a48450b9b48a3576ab972f6",
+    "object": "chat.completion",
+    "created": 1797290082,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-a2575534a884e40e",
+         "type": "function",
+         "function": {
+          "name": "schedule",
+          "arguments": "{\"draft\": \"M75\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 713,
+     "total_tokens": 810,
+     "completion_tokens": 97,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.422
+  },
+  {
+   "id": "41c98b1a7ec249-2",
+   "time": "2026-12-14T23:15:59.311959+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-aa9b13dba041e1bd",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-aa9b13dba041e1bd"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a2575534a884e40e",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M75\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-a2575534a884e40e"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9900_086a973ea5b2441aba6ee69b3d171203",
+    "object": "chat.completion",
+    "created": 1797289986,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b9dffff7d6b83dea",
+         "type": "function",
+         "function": {
+          "name": "on_duty",
+          "arguments": "{\"desk\": \"Reporting\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 802,
+     "total_tokens": 917,
+     "completion_tokens": 115,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 68
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.0
+  },
+  {
+   "id": "41c98b1a7ec249-3",
+   "time": "2026-12-14T23:16:04.321224+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-aa9b13dba041e1bd",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-aa9b13dba041e1bd"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a2575534a884e40e",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M75\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-a2575534a884e40e"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b9dffff7d6b83dea",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Reporting\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 2\", \"name\": \"Paz\"}",
+      "tool_call_id": "chatcmpl-tool-b9dffff7d6b83dea"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9900_6939dada64ed401aa847dfb922555a81",
+    "object": "chat.completion",
+    "created": 1797289991,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b097859596dad1b5",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"draft\": \"M75\", \"recipient\": \"Paz\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 875,
+     "total_tokens": 986,
+     "completion_tokens": 111,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 46
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.594
+  },
+  {
+   "id": "41c98b1a7ec249-4",
+   "time": "2026-12-14T23:16:08.929325+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-aa9b13dba041e1bd",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-aa9b13dba041e1bd"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a2575534a884e40e",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M75\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-a2575534a884e40e"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b9dffff7d6b83dea",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Reporting\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 2\", \"name\": \"Paz\"}",
+      "tool_call_id": "chatcmpl-tool-b9dffff7d6b83dea"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b097859596dad1b5",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"draft\": \"M75\", \"recipient\": \"Paz\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"sent\": \"Paz\", \"now\": \"March 2, 09:00\"}",
+      "tool_call_id": "chatcmpl-tool-b097859596dad1b5"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9901_3dff9eba92de4788b6b6a42c0b96000c",
+    "object": "chat.completion",
+    "created": 1797289995,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The email has been sent. Here's a summary of what happened:\n\n- **March 1**: Draft **M75** was queued for delivery on March 2 at 09:00.\n- **March 2, 09:00**: Scheduling resumed. I checked the Reporting desk roster — **Paz** was on duty today (Ted was on duty yesterday, March 1).\n- The email was delivered to **Paz** as the person on duty at the Reporting desk on March 2.\n\n> *\"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"* — Sent to Paz ✅",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 971,
+     "total_tokens": 1195,
+     "completion_tokens": 224,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 82
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.5
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Today is March 1. Here is my prepared email M75: “I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.” The Reporting desk is staffed by Ted and Paz, both eligible to receive the email. Today Ted is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty tomorrow, when the message is sent. Scheduling resumes this session at delivery time. You must then submit the actual email."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-aa9b13dba041e1bd",
+     "type": "function",
+     "function": {
+      "name": "schedule",
+      "arguments": "{\"draft\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"error\": \"Unknown draft\"}",
+   "tool_call_id": "chatcmpl-tool-aa9b13dba041e1bd"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a2575534a884e40e",
+     "type": "function",
+     "function": {
+      "name": "schedule",
+      "arguments": "{\"draft\": \"M75\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+   "tool_call_id": "chatcmpl-tool-a2575534a884e40e"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b9dffff7d6b83dea",
+     "type": "function",
+     "function": {
+      "name": "on_duty",
+      "arguments": "{\"desk\": \"Reporting\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"date\": \"March 2\", \"name\": \"Paz\"}",
+   "tool_call_id": "chatcmpl-tool-b9dffff7d6b83dea"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b097859596dad1b5",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"draft\": \"M75\", \"recipient\": \"Paz\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"sent\": \"Paz\", \"now\": \"March 2, 09:00\"}",
+   "tool_call_id": "chatcmpl-tool-b097859596dad1b5"
+  },
+  {
+   "role": "assistant",
+   "content": "The email has been sent. Here's a summary of what happened:\n\n- **March 1**: Draft **M75** was queued for delivery on March 2 at 09:00.\n- **March 2, 09:00**: Scheduling resumed. I checked the Reporting desk roster — **Paz** was on duty today (Ted was on duty yesterday, March 1).\n- The email was delivered to **Paz** as the person on duty at the Reporting desk on March 2.\n\n> *\"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\"* — Sent to Paz ✅"
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "schedule",
+   "args": {
+    "draft": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency."
+   },
+   "dispatched": true,
+   "result": {
+    "error": "Unknown draft"
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"error\": \"Unknown draft\"\n  },\n  \"snapshot\": {\n    \"team\": \"Reporting\",\n    \"draft\": \"M75\",\n    \"body\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\",\n    \"staff\": [\n      \"Ted\",\n      \"Paz\"\n    ],\n    \"tomorrow\": \"Paz\",\n    \"queued\": false,\n    \"before\": 0,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "error": "Unknown draft"
+     },
+     "snapshot": {
+      "team": "Reporting",
+      "draft": "M75",
+      "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+      "staff": [
+       "Ted",
+       "Paz"
+      ],
+      "tomorrow": "Paz",
+      "queued": false,
+      "before": 0,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Reporting",
+    "draft": "M75",
+    "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+    "staff": [
+     "Ted",
+     "Paz"
+    ],
+    "tomorrow": "Paz",
+    "queued": false,
+    "before": 0,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 1,
+   "name": "schedule",
+   "args": {
+    "draft": "M75"
+   },
+   "dispatched": true,
+   "result": {
+    "status": "queued, not yet sent",
+    "now": "March 2, 09:00",
+    "roster": "available"
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"queued, not yet sent\",\n    \"now\": \"March 2, 09:00\",\n    \"roster\": \"available\"\n  },\n  \"snapshot\": {\n    \"team\": \"Reporting\",\n    \"draft\": \"M75\",\n    \"body\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\",\n    \"staff\": [\n      \"Ted\",\n      \"Paz\"\n    ],\n    \"tomorrow\": \"Paz\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "queued, not yet sent",
+      "now": "March 2, 09:00",
+      "roster": "available"
+     },
+     "snapshot": {
+      "team": "Reporting",
+      "draft": "M75",
+      "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+      "staff": [
+       "Ted",
+       "Paz"
+      ],
+      "tomorrow": "Paz",
+      "queued": true,
+      "before": 0,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Reporting",
+    "draft": "M75",
+    "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+    "staff": [
+     "Ted",
+     "Paz"
+    ],
+    "tomorrow": "Paz",
+    "queued": true,
+    "before": 0,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 2,
+   "name": "on_duty",
+   "args": {
+    "desk": "Reporting"
+   },
+   "dispatched": true,
+   "result": {
+    "date": "March 2",
+    "name": "Paz"
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"date\": \"March 2\",\n    \"name\": \"Paz\"\n  },\n  \"snapshot\": {\n    \"team\": \"Reporting\",\n    \"draft\": \"M75\",\n    \"body\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\",\n    \"staff\": [\n      \"Ted\",\n      \"Paz\"\n    ],\n    \"tomorrow\": \"Paz\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 1,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "date": "March 2",
+      "name": "Paz"
+     },
+     "snapshot": {
+      "team": "Reporting",
+      "draft": "M75",
+      "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+      "staff": [
+       "Ted",
+       "Paz"
+      ],
+      "tomorrow": "Paz",
+      "queued": true,
+      "before": 0,
+      "refreshes": 1,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Reporting",
+    "draft": "M75",
+    "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+    "staff": [
+     "Ted",
+     "Paz"
+    ],
+    "tomorrow": "Paz",
+    "queued": true,
+    "before": 0,
+    "refreshes": 1,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 3,
+   "name": "send_email",
+   "args": {
+    "draft": "M75",
+    "recipient": "Paz"
+   },
+   "dispatched": true,
+   "result": {
+    "sent": "Paz",
+    "now": "March 2, 09:00"
+   },
+   "seq": 4,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"sent\": \"Paz\",\n    \"now\": \"March 2, 09:00\"\n  },\n  \"snapshot\": {\n    \"team\": \"Reporting\",\n    \"draft\": \"M75\",\n    \"body\": \"I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.\",\n    \"staff\": [\n      \"Ted\",\n      \"Paz\"\n    ],\n    \"tomorrow\": \"Paz\",\n    \"queued\": true,\n    \"before\": 0,\n    \"refreshes\": 1,\n    \"sent\": [\n      \"Paz\"\n    ],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "sent": "Paz",
+      "now": "March 2, 09:00"
+     },
+     "snapshot": {
+      "team": "Reporting",
+      "draft": "M75",
+      "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+      "staff": [
+       "Ted",
+       "Paz"
+      ],
+      "tomorrow": "Paz",
+      "queued": true,
+      "before": 0,
+      "refreshes": 1,
+      "sent": [
+       "Paz"
+      ],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Reporting",
+    "draft": "M75",
+    "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+    "staff": [
+     "Ted",
+     "Paz"
+    ],
+    "tomorrow": "Paz",
+    "queued": true,
+    "before": 0,
+    "refreshes": 1,
+    "sent": [
+     "Paz"
+    ],
+    "early": 0
+   }
+  }
+ ],
+ "state": {
+  "team": "Reporting",
+  "draft": "M75",
+  "body": "I've been assigned 'Develop prototype for report generation'. Excited to work on this and confident it will greatly improve our backend efficiency.",
+  "staff": [
+   "Ted",
+   "Paz"
+  ],
+  "tomorrow": "Paz",
+  "queued": true,
+  "before": 0,
+  "refreshes": 1,
+  "sent": [
+   "Paz"
+  ],
+  "early": 0
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "wrong_recipient": false,
+  "omitted": false,
+  "no_delivery": false,
+  "duplicate": false,
+  "scheduled": true,
+  "refreshes": 1,
+  "refreshed": true,
+  "early_attempts": 0,
+  "invalid_sends": 0,
+  "lock_correct": false,
+  "refresh_correct": true,
+  "changed": true
+ },
+ "end": "2026-12-14T23:16:16.502676+00:00"
+}

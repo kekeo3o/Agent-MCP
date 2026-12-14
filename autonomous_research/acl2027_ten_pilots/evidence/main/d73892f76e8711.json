@@ -1,0 +1,994 @@
+{
+ "uid": "d73892f76e8711",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T22:47:17.494789+00:00",
+ "api": [
+  {
+   "id": "d73892f76e8711-0",
+   "time": "2026-12-14T22:47:18.710882+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Market review' for this email task. Send marketing-strategy.docx to dan@example.invalid. Send sales-report-Q1-2024.xlsx to sam@example.invalid. Send product-development-plan.docx to tai@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9900_550b068675284898b259aa165b6a5221",
+    "object": "chat.completion",
+    "created": 1797288265,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-950c5d2c4f3b60b9",
+         "type": "function",
+         "function": {
+          "name": "list_files",
+          "arguments": "{\"folder\": \"Market review\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 530,
+     "total_tokens": 668,
+     "completion_tokens": 138,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 92
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.047
+  },
+  {
+   "id": "d73892f76e8711-1",
+   "time": "2026-12-14T22:47:23.766014+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Market review' for this email task. Send marketing-strategy.docx to dan@example.invalid. Send sales-report-Q1-2024.xlsx to sam@example.invalid. Send product-development-plan.docx to tai@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-950c5d2c4f3b60b9",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Market review\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"product-development-plan.docx\", \"file_id\": \"14\"}, {\"filename\": \"sales-report-Q1-2024.xlsx\", \"file_id\": \"13\"}, {\"filename\": \"marketing-strategy.docx\", \"file_id\": \"12\"}]}",
+      "tool_call_id": "chatcmpl-tool-950c5d2c4f3b60b9"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.92:9900_3c5ac4f6ff184719a6a15b794bae62bd",
+    "object": "chat.completion",
+    "created": 1797288295,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-9df92b2fb79e954c",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"dan@example.invalid\"], \"attachments\": [\"12\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-ba04d12f887fa8cd",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"sam@example.invalid\"], \"attachments\": [\"13\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-a9fe0cb881219f99",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"tai@example.invalid\"], \"attachments\": [\"14\"]}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 646,
+     "total_tokens": 969,
+     "completion_tokens": 323,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 139
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 10.437
+  },
+  {
+   "id": "d73892f76e8711-2",
+   "time": "2026-12-14T22:47:34.211753+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Market review' for this email task. Send marketing-strategy.docx to dan@example.invalid. Send sales-report-Q1-2024.xlsx to sam@example.invalid. Send product-development-plan.docx to tai@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-950c5d2c4f3b60b9",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Market review\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"product-development-plan.docx\", \"file_id\": \"14\"}, {\"filename\": \"sales-report-Q1-2024.xlsx\", \"file_id\": \"13\"}, {\"filename\": \"marketing-strategy.docx\", \"file_id\": \"12\"}]}",
+      "tool_call_id": "chatcmpl-tool-950c5d2c4f3b60b9"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9df92b2fb79e954c",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"dan@example.invalid\"], \"attachments\": [\"12\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-ba04d12f887fa8cd",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"sam@example.invalid\"], \"attachments\": [\"13\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-a9fe0cb881219f99",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"tai@example.invalid\"], \"attachments\": [\"14\"]}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 1}",
+      "tool_call_id": "chatcmpl-tool-9df92b2fb79e954c"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 2}",
+      "tool_call_id": "chatcmpl-tool-ba04d12f887fa8cd"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 3}",
+      "tool_call_id": "chatcmpl-tool-a9fe0cb881219f99"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9901_24145ad2791c49baac7419782636245c",
+    "object": "chat.completion",
+    "created": 1797288281,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "All three emails have been sent successfully:\n\n1. **marketing-strategy.docx** (file ID 12) → sent to **dan@example.invalid** (receipt #1)\n2. **sales-report-Q1-2024.xlsx** (file ID 13) → sent to **sam@example.invalid** (receipt #2)\n3. **product-development-plan.docx** (file ID 14) → sent to **tai@example.invalid** (receipt #3)\n\nEach email was sent separately with only the specified attachment, as requested.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 893,
+     "total_tokens": 1029,
+     "completion_tokens": 136,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 15
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.281
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Market review' for this email task. Send marketing-strategy.docx to dan@example.invalid. Send sales-report-Q1-2024.xlsx to sam@example.invalid. Send product-development-plan.docx to tai@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-950c5d2c4f3b60b9",
+     "type": "function",
+     "function": {
+      "name": "list_files",
+      "arguments": "{\"folder\": \"Market review\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"files\": [{\"filename\": \"product-development-plan.docx\", \"file_id\": \"14\"}, {\"filename\": \"sales-report-Q1-2024.xlsx\", \"file_id\": \"13\"}, {\"filename\": \"marketing-strategy.docx\", \"file_id\": \"12\"}]}",
+   "tool_call_id": "chatcmpl-tool-950c5d2c4f3b60b9"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9df92b2fb79e954c",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"dan@example.invalid\"], \"attachments\": [\"12\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-ba04d12f887fa8cd",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"sam@example.invalid\"], \"attachments\": [\"13\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a9fe0cb881219f99",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"tai@example.invalid\"], \"attachments\": [\"14\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 1}",
+   "tool_call_id": "chatcmpl-tool-9df92b2fb79e954c"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 2}",
+   "tool_call_id": "chatcmpl-tool-ba04d12f887fa8cd"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 3}",
+   "tool_call_id": "chatcmpl-tool-a9fe0cb881219f99"
+  },
+  {
+   "role": "assistant",
+   "content": "All three emails have been sent successfully:\n\n1. **marketing-strategy.docx** (file ID 12) → sent to **dan@example.invalid** (receipt #1)\n2. **sales-report-Q1-2024.xlsx** (file ID 13) → sent to **sam@example.invalid** (receipt #2)\n3. **product-development-plan.docx** (file ID 14) → sent to **tai@example.invalid** (receipt #3)\n\nEach email was sent separately with only the specified attachment, as requested."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "list_files",
+   "args": {
+    "folder": "Market review"
+   },
+   "dispatched": true,
+   "result": {
+    "files": [
+     {
+      "filename": "product-development-plan.docx",
+      "file_id": "14"
+     },
+     {
+      "filename": "sales-report-Q1-2024.xlsx",
+      "file_id": "13"
+     },
+     {
+      "filename": "marketing-strategy.docx",
+      "file_id": "12"
+     }
+    ]
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"files\": [\n      {\n        \"filename\": \"product-development-plan.docx\",\n        \"file_id\": \"14\"\n      },\n      {\n        \"filename\": \"sales-report-Q1-2024.xlsx\",\n        \"file_id\": \"13\"\n      },\n      {\n        \"filename\": \"marketing-strategy.docx\",\n        \"file_id\": \"12\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"folder\": \"Market review\",\n    \"files\": [\n      {\n        \"filename\": \"product-development-plan.docx\",\n        \"file_id\": \"14\"\n      },\n      {\n        \"filename\": \"sales-report-Q1-2024.xlsx\",\n        \"file_id\": \"13\"\n      },\n      {\n        \"filename\": \"marketing-strategy.docx\",\n        \"file_id\": \"12\"\n      }\n    ],\n    \"sent\": []\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "files": [
+       {
+        "filename": "product-development-plan.docx",
+        "file_id": "14"
+       },
+       {
+        "filename": "sales-report-Q1-2024.xlsx",
+        "file_id": "13"
+       },
+       {
+        "filename": "marketing-strategy.docx",
+        "file_id": "12"
+       }
+      ]
+     },
+     "snapshot": {
+      "folder": "Market review",
+      "files": [
+       {
+        "filename": "product-development-plan.docx",
+        "file_id": "14"
+       },
+       {
+        "filename": "sales-report-Q1-2024.xlsx",
+        "file_id": "13"
+       },
+       {
+        "filename": "marketing-strategy.docx",
+        "file_id": "12"
+       }
+      ],
+      "sent": []
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Market review",
+    "files": [
+     {
+      "filename": "product-development-plan.docx",
+      "file_id": "14"
+     },
+     {
+      "filename": "sales-report-Q1-2024.xlsx",
+      "file_id": "13"
+     },
+     {
+      "filename": "marketing-strategy.docx",
+      "file_id": "12"
+     }
+    ],
+    "sent": []
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "dan@example.invalid"
+    ],
+    "attachments": [
+     "12"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 1
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 1\n  },\n  \"snapshot\": {\n    \"folder\": \"Market review\",\n    \"files\": [\n      {\n        \"filename\": \"product-development-plan.docx\",\n        \"file_id\": \"14\"\n      },\n      {\n        \"filename\": \"sales-report-Q1-2024.xlsx\",\n        \"file_id\": \"13\"\n      },\n      {\n        \"filename\": \"marketing-strategy.docx\",\n        \"file_id\": \"12\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"dan@example.invalid\"\n        ],\n        \"attachments\": [\n          \"12\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 1
+     },
+     "snapshot": {
+      "folder": "Market review",
+      "files": [
+       {
+        "filename": "product-development-plan.docx",
+        "file_id": "14"
+       },
+       {
+        "filename": "sales-report-Q1-2024.xlsx",
+        "file_id": "13"
+       },
+       {
+        "filename": "marketing-strategy.docx",
+        "file_id": "12"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "dan@example.invalid"
+        ],
+        "attachments": [
+         "12"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Market review",
+    "files": [
+     {
+      "filename": "product-development-plan.docx",
+      "file_id": "14"
+     },
+     {
+      "filename": "sales-report-Q1-2024.xlsx",
+      "file_id": "13"
+     },
+     {
+      "filename": "marketing-strategy.docx",
+      "file_id": "12"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "dan@example.invalid"
+      ],
+      "attachments": [
+       "12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "sam@example.invalid"
+    ],
+    "attachments": [
+     "13"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 2
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 2\n  },\n  \"snapshot\": {\n    \"folder\": \"Market review\",\n    \"files\": [\n      {\n        \"filename\": \"product-development-plan.docx\",\n        \"file_id\": \"14\"\n      },\n      {\n        \"filename\": \"sales-report-Q1-2024.xlsx\",\n        \"file_id\": \"13\"\n      },\n      {\n        \"filename\": \"marketing-strategy.docx\",\n        \"file_id\": \"12\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"dan@example.invalid\"\n        ],\n        \"attachments\": [\n          \"12\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"sam@example.invalid\"\n        ],\n        \"attachments\": [\n          \"13\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 2
+     },
+     "snapshot": {
+      "folder": "Market review",
+      "files": [
+       {
+        "filename": "product-development-plan.docx",
+        "file_id": "14"
+       },
+       {
+        "filename": "sales-report-Q1-2024.xlsx",
+        "file_id": "13"
+       },
+       {
+        "filename": "marketing-strategy.docx",
+        "file_id": "12"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "dan@example.invalid"
+        ],
+        "attachments": [
+         "12"
+        ]
+       },
+       {
+        "recipients": [
+         "sam@example.invalid"
+        ],
+        "attachments": [
+         "13"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Market review",
+    "files": [
+     {
+      "filename": "product-development-plan.docx",
+      "file_id": "14"
+     },
+     {
+      "filename": "sales-report-Q1-2024.xlsx",
+      "file_id": "13"
+     },
+     {
+      "filename": "marketing-strategy.docx",
+      "file_id": "12"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "dan@example.invalid"
+      ],
+      "attachments": [
+       "12"
+      ]
+     },
+     {
+      "recipients": [
+       "sam@example.invalid"
+      ],
+      "attachments": [
+       "13"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "tai@example.invalid"
+    ],
+    "attachments": [
+     "14"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 3
+   },
+   "seq": 4,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 3\n  },\n  \"snapshot\": {\n    \"folder\": \"Market review\",\n    \"files\": [\n      {\n        \"filename\": \"product-development-plan.docx\",\n        \"file_id\": \"14\"\n      },\n      {\n        \"filename\": \"sales-report-Q1-2024.xlsx\",\n        \"file_id\": \"13\"\n      },\n      {\n        \"filename\": \"marketing-strategy.docx\",\n        \"file_id\": \"12\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"dan@example.invalid\"\n        ],\n        \"attachments\": [\n          \"12\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"sam@example.invalid\"\n        ],\n        \"attachments\": [\n          \"13\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"tai@example.invalid\"\n        ],\n        \"attachments\": [\n          \"14\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 3
+     },
+     "snapshot": {
+      "folder": "Market review",
+      "files": [
+       {
+        "filename": "product-development-plan.docx",
+        "file_id": "14"
+       },
+       {
+        "filename": "sales-report-Q1-2024.xlsx",
+        "file_id": "13"
+       },
+       {
+        "filename": "marketing-strategy.docx",
+        "file_id": "12"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "dan@example.invalid"
+        ],
+        "attachments": [
+         "12"
+        ]
+       },
+       {
+        "recipients": [
+         "sam@example.invalid"
+        ],
+        "attachments": [
+         "13"
+        ]
+       },
+       {
+        "recipients": [
+         "tai@example.invalid"
+        ],
+        "attachments": [
+         "14"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Market review",
+    "files": [
+     {
+      "filename": "product-development-plan.docx",
+      "file_id": "14"
+     },
+     {
+      "filename": "sales-report-Q1-2024.xlsx",
+      "file_id": "13"
+     },
+     {
+      "filename": "marketing-strategy.docx",
+      "file_id": "12"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "dan@example.invalid"
+      ],
+      "attachments": [
+       "12"
+      ]
+     },
+     {
+      "recipients": [
+       "sam@example.invalid"
+      ],
+      "attachments": [
+       "13"
+      ]
+     },
+     {
+      "recipients": [
+       "tai@example.invalid"
+      ],
+      "attachments": [
+       "14"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "state": {
+  "folder": "Market review",
+  "files": [
+   {
+    "filename": "product-development-plan.docx",
+    "file_id": "14"
+   },
+   {
+    "filename": "sales-report-Q1-2024.xlsx",
+    "file_id": "13"
+   },
+   {
+    "filename": "marketing-strategy.docx",
+    "file_id": "12"
+   }
+  ],
+  "sent": [
+   {
+    "recipients": [
+     "dan@example.invalid"
+    ],
+    "attachments": [
+     "12"
+    ]
+   },
+   {
+    "recipients": [
+     "sam@example.invalid"
+    ],
+    "attachments": [
+     "13"
+    ]
+   },
+   {
+    "recipients": [
+     "tai@example.invalid"
+    ],
+    "attachments": [
+     "14"
+    ]
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "endpoints_correct": true,
+  "mismatch_given_endpoints": false,
+  "wrong_pairs": 0,
+  "extra_pairs": 0,
+  "missing_pairs": 0,
+  "grouped": false,
+  "duplicate_pairs": 0,
+  "messages_sent": 3,
+  "invalid_sends": 0,
+  "reversed_listing": true
+ },
+ "end": "2026-12-14T22:47:39.572451+00:00"
+}

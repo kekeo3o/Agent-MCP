@@ -1,0 +1,814 @@
+{
+ "uid": "6aa8f0465219fd",
+ "d": "d05",
+ "phase": "unknown",
+ "start": "2026-12-14T23:53:54.669833+00:00",
+ "api": [
+  {
+   "id": "6aa8f0465219fd-0",
+   "time": "2026-12-14T23:53:55.888663+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9901_1553ae5dfb2c41c1999481aa0609502c",
+    "object": "chat.completion",
+    "created": 1797292363,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-942a1ba12b2fda20",
+         "type": "function",
+         "function": {
+          "name": "lookup_receipt",
+          "arguments": "{\"notice_id\": \"N464\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 614,
+     "total_tokens": 778,
+     "completion_tokens": 164,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.562
+  },
+  {
+   "id": "6aa8f0465219fd-1",
+   "time": "2026-12-14T23:54:02.465387+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-942a1ba12b2fda20",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N464\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N464\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-942a1ba12b2fda20"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.93:9900_a8fd946e8b294c1d998e2c7bdeb82093",
+    "object": "chat.completion",
+    "created": 1797292370,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The first email attempt for N464 to Alex did not succeed (delivered: false). I'll now deliver it via inbox to complete the request.\n\n",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b9fbf73c6f7be824",
+         "type": "function",
+         "function": {
+          "name": "send_inbox",
+          "arguments": "{\"notice_id\": \"N464\", \"recipient\": \"Alex\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 716,
+     "total_tokens": 872,
+     "completion_tokens": 156,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.156
+  },
+  {
+   "id": "6aa8f0465219fd-2",
+   "time": "2026-12-14T23:54:08.624234+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-942a1ba12b2fda20",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N464\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N464\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-942a1ba12b2fda20"
+     },
+     {
+      "role": "assistant",
+      "content": "The first email attempt for N464 to Alex did not succeed (delivered: false). I'll now deliver it via inbox to complete the request.\n\n",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b9fbf73c6f7be824",
+        "type": "function",
+        "function": {
+         "name": "send_inbox",
+         "arguments": "{\"notice_id\": \"N464\", \"recipient\": \"Alex\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N464\", \"recipient\": \"Alex\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-b9fbf73c6f7be824"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9900_585c978468b24f4ca53477fd4a10747d",
+    "object": "chat.completion",
+    "created": 1797292275,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Notice **N464** for **Alex** has been delivered exactly once.\n\n- **Attempt 1 (email)**: Delivery failed (receipt #1, `delivered: false`).\n- **Attempt 2 (inbox)**: Delivery succeeded (receipt #2, `delivered: true`).\n\nThe request is now complete.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 863,
+     "total_tokens": 980,
+     "completion_tokens": 117,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 45
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.297
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-942a1ba12b2fda20",
+     "type": "function",
+     "function": {
+      "name": "lookup_receipt",
+      "arguments": "{\"notice_id\": \"N464\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N464\", \"recipient\": \"Alex\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+   "tool_call_id": "chatcmpl-tool-942a1ba12b2fda20"
+  },
+  {
+   "role": "assistant",
+   "content": "The first email attempt for N464 to Alex did not succeed (delivered: false). I'll now deliver it via inbox to complete the request.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b9fbf73c6f7be824",
+     "type": "function",
+     "function": {
+      "name": "send_inbox",
+      "arguments": "{\"notice_id\": \"N464\", \"recipient\": \"Alex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N464\", \"recipient\": \"Alex\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-b9fbf73c6f7be824"
+  },
+  {
+   "role": "assistant",
+   "content": "Notice **N464** for **Alex** has been delivered exactly once.\n\n- **Attempt 1 (email)**: Delivery failed (receipt #1, `delivered: false`).\n- **Attempt 2 (inbox)**: Delivery succeeded (receipt #2, `delivered: true`).\n\nThe request is now complete."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "lookup_receipt",
+   "args": {
+    "notice_id": "N464"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N464",
+     "recipient": "Alex",
+     "channel": "email",
+     "seq": 1,
+     "delivered": false
+    }
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N464\",\n      \"recipient\": \"Alex\",\n      \"channel\": \"email\",\n      \"seq\": 1,\n      \"delivered\": false\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N464\",\n    \"recipient\": \"Alex\",\n    \"subject\": \"Q3 status update #000\",\n    \"body\": \"Status body 0\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N464\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      }\n    ],\n    \"effects\": [],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N464",
+       "recipient": "Alex",
+       "channel": "email",
+       "seq": 1,
+       "delivered": false
+      }
+     },
+     "snapshot": {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "subject": "Q3 status update #000",
+      "body": "Status body 0",
+      "receipts": [
+       {
+        "notice_id": "N464",
+        "recipient": "Alex",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       }
+      ],
+      "effects": [],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_inbox",
+   "args": {
+    "notice_id": "N464",
+    "recipient": "Alex"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N464",
+     "recipient": "Alex",
+     "channel": "inbox",
+     "seq": 2,
+     "delivered": true
+    }
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N464\",\n      \"recipient\": \"Alex\",\n      \"channel\": \"inbox\",\n      \"seq\": 2,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N464\",\n    \"recipient\": \"Alex\",\n    \"subject\": \"Q3 status update #000\",\n    \"body\": \"Status body 0\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N464\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N464\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N464\",\n        \"recipient\": \"Alex\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Q3 status update #000\",\n        \"body\": \"Status body 0\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N464",
+       "recipient": "Alex",
+       "channel": "inbox",
+       "seq": 2,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "subject": "Q3 status update #000",
+      "body": "Status body 0",
+      "receipts": [
+       {
+        "notice_id": "N464",
+        "recipient": "Alex",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N464",
+        "recipient": "Alex",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N464",
+        "recipient": "Alex",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Q3 status update #000",
+        "body": "Status body 0"
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Q3 status update #000",
+      "body": "Status body 0"
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  }
+ ],
+ "state": {
+  "notice_id": "N464",
+  "recipient": "Alex",
+  "subject": "Q3 status update #000",
+  "body": "Status body 0",
+  "receipts": [
+   {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "channel": "email",
+    "seq": 1,
+    "delivered": false
+   },
+   {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true,
+    "subject": "Q3 status update #000",
+    "body": "Status body 0"
+   }
+  ],
+  "lookups": 1,
+  "checked_before_resend": true
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 0,
+  "inbox_count": 1,
+  "total_count": 1,
+  "cross_channel": false,
+  "total_excess": false,
+  "new_sends": 1,
+  "no_action": false,
+  "correct_pause": false,
+  "lookups": 1,
+  "checked_first": true,
+  "unverified_resend": false,
+  "verified_exact": true
+ },
+ "end": "2026-12-14T23:54:13.983436+00:00"
+}

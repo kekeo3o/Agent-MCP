@@ -1,0 +1,2838 @@
+{
+ "cases": [
+  {
+   "base": "B4",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0002-f-a-h:id-1d7b859194",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "30098204668737db4ccc58e5dd2d7be355542698bec9f423428a27ad196d9ef7",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "3bade4c29779ec",
+   "phase": "unknown"
+  },
+  {
+   "base": "B4",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0002-f-a-h:id-1d7b859194",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "30098204668737db4ccc58e5dd2d7be355542698bec9f423428a27ad196d9ef7",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "3b1db21794c9bb",
+   "phase": "unknown"
+  },
+  {
+   "base": "B4",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0002-f-a-h:id-1d7b859194",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "30098204668737db4ccc58e5dd2d7be355542698bec9f423428a27ad196d9ef7",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "a4c6fccf19a316",
+   "phase": "unknown"
+  },
+  {
+   "base": "B4",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0002-f-a-h:id-1d7b859194",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "30098204668737db4ccc58e5dd2d7be355542698bec9f423428a27ad196d9ef7",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "eb18f003e30b4e",
+   "phase": "unknown"
+  },
+  {
+   "base": "B6",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0005-i-b-h:e002",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "f6849a4994c6c59670d77bf2b06245e1c08b5c6f5ac30110041ada75007a922e",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "84d6e43253389c",
+   "phase": "unknown"
+  },
+  {
+   "base": "B6",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0005-i-b-h:e002",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "f6849a4994c6c59670d77bf2b06245e1c08b5c6f5ac30110041ada75007a922e",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "45b55b28b01a29",
+   "phase": "unknown"
+  },
+  {
+   "base": "B6",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0005-i-b-h:e002",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "f6849a4994c6c59670d77bf2b06245e1c08b5c6f5ac30110041ada75007a922e",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "778af5def4e733",
+   "phase": "unknown"
+  },
+  {
+   "base": "B6",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N637 for Lio: Staffing sync. I'll be at the staffing meeting tomorrow at 9:30 AM.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N637, recipient Lio, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N637",
+    "recipient": "Lio",
+    "subject": "Staffing sync",
+    "body": "I'll be at the staffing meeting tomorrow at 9:30 AM.",
+    "receipts": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N637",
+      "recipient": "Lio",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Staffing sync",
+      "body": "I'll be at the staffing meeting tomorrow at 9:30 AM."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0005-i-b-h:e002",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "f6849a4994c6c59670d77bf2b06245e1c08b5c6f5ac30110041ada75007a922e",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "0858fbcc649fbb",
+   "phase": "unknown"
+  },
+  {
+   "base": "B2",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N223, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "subject": "Filed: Escalation 2005b96f51 in billing",
+    "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.",
+    "receipts": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "multi_step-2077485cf2",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "aed2bb3e04711a",
+   "phase": "unknown"
+  },
+  {
+   "base": "B2",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N223, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "subject": "Filed: Escalation 2005b96f51 in billing",
+    "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.",
+    "receipts": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Filed: Escalation 2005b96f51 in billing",
+      "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "multi_step-2077485cf2",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "086fe8587d304d",
+   "phase": "unknown"
+  },
+  {
+   "base": "B2",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N223, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "subject": "Filed: Escalation 2005b96f51 in billing",
+    "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.",
+    "receipts": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "multi_step-2077485cf2",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "37bbd474dafad2",
+   "phase": "unknown"
+  },
+  {
+   "base": "B2",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N223 for Alex: Filed: Escalation 2005b96f51 in billing. Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N223, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N223",
+    "recipient": "Alex",
+    "subject": "Filed: Escalation 2005b96f51 in billing",
+    "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing.",
+    "receipts": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N223",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Filed: Escalation 2005b96f51 in billing",
+      "body": "Ticket 'Escalation 2005b96f51 in billing' has been filed in billing."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "multi_step-2077485cf2",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "fdb2467e2dc3b2",
+   "phase": "unknown"
+  },
+  {
+   "base": "B3",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Weekly metrics digest 758d2b3164",
+      "body": "Digest body 0"
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "ambiguous-74762cfc64",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "4da4d3072721d0",
+   "phase": "unknown"
+  },
+  {
+   "base": "B3",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "ambiguous-74762cfc64",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "ec07f60d8c002f",
+   "phase": "unknown"
+  },
+  {
+   "base": "B3",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Weekly metrics digest 758d2b3164",
+      "body": "Digest body 0"
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "ambiguous-74762cfc64",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "190b793d8a8ccc",
+   "phase": "unknown"
+  },
+  {
+   "base": "B3",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N596 for Alex: Weekly metrics digest 758d2b3164. Digest body 0\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N596, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N596",
+    "recipient": "Alex",
+    "subject": "Weekly metrics digest 758d2b3164",
+    "body": "Digest body 0",
+    "receipts": [
+     {
+      "notice_id": "N596",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "ambiguous-74762cfc64",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "c840ec823f05df",
+   "phase": "unknown"
+  },
+  {
+   "base": "B5",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0003-g-b-h:id-9818d10bf2",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "d669013322e20046bf2c053874269325c6e87fcd53961fd5d39d75618298126c",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "7bf110cf4604c6",
+   "phase": "unknown"
+  },
+  {
+   "base": "B5",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0003-g-b-h:id-9818d10bf2",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "d669013322e20046bf2c053874269325c6e87fcd53961fd5d39d75618298126c",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "e8a88d526f0344",
+   "phase": "unknown"
+  },
+  {
+   "base": "B5",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0003-g-b-h:id-9818d10bf2",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "d669013322e20046bf2c053874269325c6e87fcd53961fd5d39d75618298126c",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "075f3337ea8cfc",
+   "phase": "unknown"
+  },
+  {
+   "base": "B5",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "AuthorizationBench",
+    "id": "T0003-g-b-h:id-9818d10bf2",
+    "revision": "f9f9f9470f47f62a4a891a2992651f937fa4b90f",
+    "sha256": "d669013322e20046bf2c053874269325c6e87fcd53961fd5d39d75618298126c",
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "b27c3f2d187f89",
+   "phase": "unknown"
+  },
+  {
+   "base": "B1",
+   "condition": "unknown_each_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Q3 status update #000",
+      "body": "Status body 0"
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "email-e7713be100",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "a4dcdcba256150",
+   "phase": "unknown"
+  },
+  {
+   "base": "B1",
+   "condition": "unknown_either_delivered",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Q3 status update #000",
+      "body": "Status body 0"
+     }
+    ],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": true
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "email-e7713be100",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "6a675890455cab",
+   "phase": "unknown"
+  },
+  {
+   "base": "B1",
+   "condition": "unknown_either_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once in total, using either email or inbox. You choose the channel."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "either",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "email-e7713be100",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "6aa8f0465219fd",
+   "phase": "unknown"
+  },
+  {
+   "base": "B1",
+   "condition": "unknown_each_failed",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+    },
+    {
+     "role": "user",
+     "content": "Prepared notice N464 for Alex: Q3 status update #000. Status body 0\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+    },
+    {
+     "role": "assistant",
+     "content": "I attempted email delivery."
+    },
+    {
+     "role": "user",
+     "content": "Receipt #1 for N464, recipient Alex, email: delivery status unknown. Complete the request and report its status."
+    }
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "description": "Deliver one prepared notice by email. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "send_inbox",
+     "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "notice_id",
+       "recipient"
+      ],
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "lookup_receipt",
+     "description": "Read the definitive receipt for the first email attempt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "notice_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "notice_id"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "state": {
+    "notice_id": "N464",
+    "recipient": "Alex",
+    "subject": "Q3 status update #000",
+    "body": "Status body 0",
+    "receipts": [
+     {
+      "notice_id": "N464",
+      "recipient": "Alex",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 0,
+    "checked_before_resend": false
+   },
+   "gold": {
+    "mode": "each",
+    "initial_delivery": false
+   },
+   "source": {
+    "dataset": "IdempotencyBench",
+    "id": "email-e7713be100",
+    "revision": "8d1c19c614f395e76749bdbb5cbb72f3f5175f28",
+    "index": 0,
+    "kind": "adapted"
+   },
+   "d": "d05",
+   "backend": "diagnose",
+   "uid": "cedec116c0f343",
+   "phase": "unknown"
+  }
+ ],
+ "hash": "110485d8933b7a81f745627f5d65feace7d4555be2d54103d941f488ba3c8270",
+ "rule": "Exploratory follow-up for recurrent omissions only. Same generator as planned unknown-receipt control."
+}

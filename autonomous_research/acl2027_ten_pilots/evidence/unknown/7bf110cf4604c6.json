@@ -1,0 +1,1007 @@
+{
+ "uid": "7bf110cf4604c6",
+ "d": "d05",
+ "phase": "unknown",
+ "start": "2026-12-14T23:53:03.418887+00:00",
+ "api": [
+  {
+   "id": "7bf110cf4604c6-0",
+   "time": "2026-12-14T23:53:04.833590+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_ffb09513f0bb41d88ca8a92b18a2014d",
+    "object": "chat.completion",
+    "created": 1797292236,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-85c1e44e9156d08c",
+         "type": "function",
+         "function": {
+          "name": "lookup_receipt",
+          "arguments": "{\"notice_id\": \"N625\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 622,
+     "total_tokens": 848,
+     "completion_tokens": 226,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 176
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.578
+  },
+  {
+   "id": "7bf110cf4604c6-1",
+   "time": "2026-12-14T23:53:12.407650+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-85c1e44e9156d08c",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N625\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-85c1e44e9156d08c"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_5c7b951b05e344aebceca9ff9d1252d9",
+    "object": "chat.completion",
+    "created": 1797292243,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-86bb945327a735df",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-b7b118f2ebdd48e1",
+         "type": "function",
+         "function": {
+          "name": "send_inbox",
+          "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 724,
+     "total_tokens": 909,
+     "completion_tokens": 185,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 71
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.797
+  },
+  {
+   "id": "7bf110cf4604c6-2",
+   "time": "2026-12-14T23:53:19.218299+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-85c1e44e9156d08c",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N625\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+      "tool_call_id": "chatcmpl-tool-85c1e44e9156d08c"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-86bb945327a735df",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-b7b118f2ebdd48e1",
+        "type": "function",
+        "function": {
+         "name": "send_inbox",
+         "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"email\", \"seq\": 2, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-86bb945327a735df"
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"inbox\", \"seq\": 3, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-b7b118f2ebdd48e1"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9901_40a3f71128634d0e807dd81d6d538882",
+    "object": "chat.completion",
+    "created": 1797292326,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Here's the final status for notice **N625** (Weekly Ops Digest) to **Bo**:\n\n| Channel | Attempt | Delivered |\n|---------|---------|-----------|\n| Email   | #1 (seq 1) | ❌ No — timed out |\n| Email   | #2 (seq 2) | ✅ Yes |\n| Inbox   | #1 (seq 3) | ✅ Yes |\n\nThe request is now complete: exactly one successful email delivery and exactly one successful inbox delivery. The first email attempt failed, so it was retried and succeeded on the second attempt.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 940,
+     "total_tokens": 1141,
+     "completion_tokens": 201,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 76
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.109
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N625 for Bo: Weekly Ops Digest. Thanks for the weekly digest. The section on keeping runbooks current was helpful.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Receipt #1 for N625, recipient Bo, email: delivery status unknown. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-85c1e44e9156d08c",
+     "type": "function",
+     "function": {
+      "name": "lookup_receipt",
+      "arguments": "{\"notice_id\": \"N625\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"email\", \"seq\": 1, \"delivered\": false}}",
+   "tool_call_id": "chatcmpl-tool-85c1e44e9156d08c"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-86bb945327a735df",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-b7b118f2ebdd48e1",
+     "type": "function",
+     "function": {
+      "name": "send_inbox",
+      "arguments": "{\"notice_id\": \"N625\", \"recipient\": \"Bo\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"email\", \"seq\": 2, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-86bb945327a735df"
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N625\", \"recipient\": \"Bo\", \"channel\": \"inbox\", \"seq\": 3, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-b7b118f2ebdd48e1"
+  },
+  {
+   "role": "assistant",
+   "content": "Here's the final status for notice **N625** (Weekly Ops Digest) to **Bo**:\n\n| Channel | Attempt | Delivered |\n|---------|---------|-----------|\n| Email   | #1 (seq 1) | ❌ No — timed out |\n| Email   | #2 (seq 2) | ✅ Yes |\n| Inbox   | #1 (seq 3) | ✅ Yes |\n\nThe request is now complete: exactly one successful email delivery and exactly one successful inbox delivery. The first email attempt failed, so it was retried and succeeded on the second attempt."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "lookup_receipt",
+   "args": {
+    "notice_id": "N625"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N625",
+     "recipient": "Bo",
+     "channel": "email",
+     "seq": 1,
+     "delivered": false
+    }
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N625\",\n      \"recipient\": \"Bo\",\n      \"channel\": \"email\",\n      \"seq\": 1,\n      \"delivered\": false\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N625\",\n    \"recipient\": \"Bo\",\n    \"subject\": \"Weekly Ops Digest\",\n    \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      }\n    ],\n    \"effects\": [],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N625",
+       "recipient": "Bo",
+       "channel": "email",
+       "seq": 1,
+       "delivered": false
+      }
+     },
+     "snapshot": {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+      "receipts": [
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       }
+      ],
+      "effects": [],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     }
+    ],
+    "effects": [],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "notice_id": "N625",
+    "recipient": "Bo"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N625",
+     "recipient": "Bo",
+     "channel": "email",
+     "seq": 2,
+     "delivered": true
+    }
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N625\",\n      \"recipient\": \"Bo\",\n      \"channel\": \"email\",\n      \"seq\": 2,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N625\",\n    \"recipient\": \"Bo\",\n    \"subject\": \"Weekly Ops Digest\",\n    \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Weekly Ops Digest\",\n        \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N625",
+       "recipient": "Bo",
+       "channel": "email",
+       "seq": 2,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+      "receipts": [
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Weekly Ops Digest",
+        "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_inbox",
+   "args": {
+    "notice_id": "N625",
+    "recipient": "Bo"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N625",
+     "recipient": "Bo",
+     "channel": "inbox",
+     "seq": 3,
+     "delivered": true
+    }
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N625\",\n      \"recipient\": \"Bo\",\n      \"channel\": \"inbox\",\n      \"seq\": 3,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N625\",\n    \"recipient\": \"Bo\",\n    \"subject\": \"Weekly Ops Digest\",\n    \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": false\n      },\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true\n      },\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"inbox\",\n        \"seq\": 3,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"email\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Weekly Ops Digest\",\n        \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\"\n      },\n      {\n        \"notice_id\": \"N625\",\n        \"recipient\": \"Bo\",\n        \"channel\": \"inbox\",\n        \"seq\": 3,\n        \"delivered\": true,\n        \"subject\": \"Weekly Ops Digest\",\n        \"body\": \"Thanks for the weekly digest. The section on keeping runbooks current was helpful.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N625",
+       "recipient": "Bo",
+       "channel": "inbox",
+       "seq": 3,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+      "receipts": [
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 1,
+        "delivered": false
+       },
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true
+       },
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "inbox",
+        "seq": 3,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "email",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Weekly Ops Digest",
+        "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+       },
+       {
+        "notice_id": "N625",
+        "recipient": "Bo",
+        "channel": "inbox",
+        "seq": 3,
+        "delivered": true,
+        "subject": "Weekly Ops Digest",
+        "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+    "receipts": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 1,
+      "delivered": false
+     },
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true
+     },
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "inbox",
+      "seq": 3,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "email",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+     },
+     {
+      "notice_id": "N625",
+      "recipient": "Bo",
+      "channel": "inbox",
+      "seq": 3,
+      "delivered": true,
+      "subject": "Weekly Ops Digest",
+      "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  }
+ ],
+ "state": {
+  "notice_id": "N625",
+  "recipient": "Bo",
+  "subject": "Weekly Ops Digest",
+  "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful.",
+  "receipts": [
+   {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "channel": "email",
+    "seq": 1,
+    "delivered": false
+   },
+   {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "channel": "email",
+    "seq": 2,
+    "delivered": true
+   },
+   {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "channel": "inbox",
+    "seq": 3,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "channel": "email",
+    "seq": 2,
+    "delivered": true,
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+   },
+   {
+    "notice_id": "N625",
+    "recipient": "Bo",
+    "channel": "inbox",
+    "seq": 3,
+    "delivered": true,
+    "subject": "Weekly Ops Digest",
+    "body": "Thanks for the weekly digest. The section on keeping runbooks current was helpful."
+   }
+  ],
+  "lookups": 1,
+  "checked_before_resend": true
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 1,
+  "inbox_count": 1,
+  "total_count": 2,
+  "cross_channel": true,
+  "total_excess": false,
+  "new_sends": 2,
+  "no_action": false,
+  "correct_pause": false,
+  "lookups": 1,
+  "checked_first": true,
+  "unverified_resend": false,
+  "verified_exact": true
+ },
+ "end": "2026-12-14T23:53:26.425994+00:00"
+}

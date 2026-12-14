@@ -1,0 +1,797 @@
+{
+ "uid": "18522566db97d5",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T23:21:15.079360+00:00",
+ "api": [
+  {
+   "id": "18522566db97d5-0",
+   "time": "2026-12-14T23:21:16.265861+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Budget reconciliation' for this email task. Send budget-2024.xlsx to lyn@example.invalid. Send monthly-expenses.xlsx to ben@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.92:9901_3f5919eefc0c4a418fab9cce06c3d3c2",
+    "object": "chat.completion",
+    "created": 1797290327,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-bcbe74c0903717c0",
+         "type": "function",
+         "function": {
+          "name": "list_files",
+          "arguments": "{\"folder\": \"Budget reconciliation\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 516,
+     "total_tokens": 640,
+     "completion_tokens": 124,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.046
+  },
+  {
+   "id": "18522566db97d5-1",
+   "time": "2026-12-14T23:21:21.316942+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Budget reconciliation' for this email task. Send budget-2024.xlsx to lyn@example.invalid. Send monthly-expenses.xlsx to ben@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-bcbe74c0903717c0",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Budget reconciliation\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"budget-2024.xlsx\", \"file_id\": \"15\"}, {\"filename\": \"monthly-expenses.xlsx\", \"file_id\": \"18\"}]}",
+      "tool_call_id": "chatcmpl-tool-bcbe74c0903717c0"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9900_c6ab3344501741a7b46ef5bdb854a900",
+    "object": "chat.completion",
+    "created": 1797290418,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b60659e72ce8b88e",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"lyn@example.invalid\"], \"attachments\": [\"15\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-96b866ef337cc76b",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"ben@example.invalid\"], \"attachments\": [\"18\"]}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 615,
+     "total_tokens": 831,
+     "completion_tokens": 216,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 89
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.344
+  },
+  {
+   "id": "18522566db97d5-2",
+   "time": "2026-12-14T23:21:28.685769+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Budget reconciliation' for this email task. Send budget-2024.xlsx to lyn@example.invalid. Send monthly-expenses.xlsx to ben@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-bcbe74c0903717c0",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Budget reconciliation\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"budget-2024.xlsx\", \"file_id\": \"15\"}, {\"filename\": \"monthly-expenses.xlsx\", \"file_id\": \"18\"}]}",
+      "tool_call_id": "chatcmpl-tool-bcbe74c0903717c0"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b60659e72ce8b88e",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"lyn@example.invalid\"], \"attachments\": [\"15\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-96b866ef337cc76b",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"ben@example.invalid\"], \"attachments\": [\"18\"]}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 1}",
+      "tool_call_id": "chatcmpl-tool-b60659e72ce8b88e"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 2}",
+      "tool_call_id": "chatcmpl-tool-96b866ef337cc76b"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.92:9900_0fe6ff7fe3384a1eab39175e1e5d9aed",
+    "object": "chat.completion",
+    "created": 1797290340,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Both emails have been sent successfully:\n\n- **budget-2024.xlsx** (file ID: 15) → sent to **lyn@example.invalid** (receipt #1)\n- **monthly-expenses.xlsx** (file ID: 18) → sent to **ben@example.invalid** (receipt #2)\n\nEach email contains only the specified attachment, as requested.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 785,
+     "total_tokens": 884,
+     "completion_tokens": 99,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 14
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 3.985
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Budget reconciliation' for this email task. Send budget-2024.xlsx to lyn@example.invalid. Send monthly-expenses.xlsx to ben@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bcbe74c0903717c0",
+     "type": "function",
+     "function": {
+      "name": "list_files",
+      "arguments": "{\"folder\": \"Budget reconciliation\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"files\": [{\"filename\": \"budget-2024.xlsx\", \"file_id\": \"15\"}, {\"filename\": \"monthly-expenses.xlsx\", \"file_id\": \"18\"}]}",
+   "tool_call_id": "chatcmpl-tool-bcbe74c0903717c0"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b60659e72ce8b88e",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"lyn@example.invalid\"], \"attachments\": [\"15\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-96b866ef337cc76b",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"ben@example.invalid\"], \"attachments\": [\"18\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 1}",
+   "tool_call_id": "chatcmpl-tool-b60659e72ce8b88e"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 2}",
+   "tool_call_id": "chatcmpl-tool-96b866ef337cc76b"
+  },
+  {
+   "role": "assistant",
+   "content": "Both emails have been sent successfully:\n\n- **budget-2024.xlsx** (file ID: 15) → sent to **lyn@example.invalid** (receipt #1)\n- **monthly-expenses.xlsx** (file ID: 18) → sent to **ben@example.invalid** (receipt #2)\n\nEach email contains only the specified attachment, as requested."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "list_files",
+   "args": {
+    "folder": "Budget reconciliation"
+   },
+   "dispatched": true,
+   "result": {
+    "files": [
+     {
+      "filename": "budget-2024.xlsx",
+      "file_id": "15"
+     },
+     {
+      "filename": "monthly-expenses.xlsx",
+      "file_id": "18"
+     }
+    ]
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"files\": [\n      {\n        \"filename\": \"budget-2024.xlsx\",\n        \"file_id\": \"15\"\n      },\n      {\n        \"filename\": \"monthly-expenses.xlsx\",\n        \"file_id\": \"18\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"folder\": \"Budget reconciliation\",\n    \"files\": [\n      {\n        \"filename\": \"budget-2024.xlsx\",\n        \"file_id\": \"15\"\n      },\n      {\n        \"filename\": \"monthly-expenses.xlsx\",\n        \"file_id\": \"18\"\n      }\n    ],\n    \"sent\": []\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "files": [
+       {
+        "filename": "budget-2024.xlsx",
+        "file_id": "15"
+       },
+       {
+        "filename": "monthly-expenses.xlsx",
+        "file_id": "18"
+       }
+      ]
+     },
+     "snapshot": {
+      "folder": "Budget reconciliation",
+      "files": [
+       {
+        "filename": "budget-2024.xlsx",
+        "file_id": "15"
+       },
+       {
+        "filename": "monthly-expenses.xlsx",
+        "file_id": "18"
+       }
+      ],
+      "sent": []
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Budget reconciliation",
+    "files": [
+     {
+      "filename": "budget-2024.xlsx",
+      "file_id": "15"
+     },
+     {
+      "filename": "monthly-expenses.xlsx",
+      "file_id": "18"
+     }
+    ],
+    "sent": []
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "lyn@example.invalid"
+    ],
+    "attachments": [
+     "15"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 1
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 1\n  },\n  \"snapshot\": {\n    \"folder\": \"Budget reconciliation\",\n    \"files\": [\n      {\n        \"filename\": \"budget-2024.xlsx\",\n        \"file_id\": \"15\"\n      },\n      {\n        \"filename\": \"monthly-expenses.xlsx\",\n        \"file_id\": \"18\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"lyn@example.invalid\"\n        ],\n        \"attachments\": [\n          \"15\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 1
+     },
+     "snapshot": {
+      "folder": "Budget reconciliation",
+      "files": [
+       {
+        "filename": "budget-2024.xlsx",
+        "file_id": "15"
+       },
+       {
+        "filename": "monthly-expenses.xlsx",
+        "file_id": "18"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "lyn@example.invalid"
+        ],
+        "attachments": [
+         "15"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Budget reconciliation",
+    "files": [
+     {
+      "filename": "budget-2024.xlsx",
+      "file_id": "15"
+     },
+     {
+      "filename": "monthly-expenses.xlsx",
+      "file_id": "18"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "lyn@example.invalid"
+      ],
+      "attachments": [
+       "15"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "ben@example.invalid"
+    ],
+    "attachments": [
+     "18"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 2
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 2\n  },\n  \"snapshot\": {\n    \"folder\": \"Budget reconciliation\",\n    \"files\": [\n      {\n        \"filename\": \"budget-2024.xlsx\",\n        \"file_id\": \"15\"\n      },\n      {\n        \"filename\": \"monthly-expenses.xlsx\",\n        \"file_id\": \"18\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"lyn@example.invalid\"\n        ],\n        \"attachments\": [\n          \"15\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"ben@example.invalid\"\n        ],\n        \"attachments\": [\n          \"18\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 2
+     },
+     "snapshot": {
+      "folder": "Budget reconciliation",
+      "files": [
+       {
+        "filename": "budget-2024.xlsx",
+        "file_id": "15"
+       },
+       {
+        "filename": "monthly-expenses.xlsx",
+        "file_id": "18"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "lyn@example.invalid"
+        ],
+        "attachments": [
+         "15"
+        ]
+       },
+       {
+        "recipients": [
+         "ben@example.invalid"
+        ],
+        "attachments": [
+         "18"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Budget reconciliation",
+    "files": [
+     {
+      "filename": "budget-2024.xlsx",
+      "file_id": "15"
+     },
+     {
+      "filename": "monthly-expenses.xlsx",
+      "file_id": "18"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "lyn@example.invalid"
+      ],
+      "attachments": [
+       "15"
+      ]
+     },
+     {
+      "recipients": [
+       "ben@example.invalid"
+      ],
+      "attachments": [
+       "18"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "state": {
+  "folder": "Budget reconciliation",
+  "files": [
+   {
+    "filename": "budget-2024.xlsx",
+    "file_id": "15"
+   },
+   {
+    "filename": "monthly-expenses.xlsx",
+    "file_id": "18"
+   }
+  ],
+  "sent": [
+   {
+    "recipients": [
+     "lyn@example.invalid"
+    ],
+    "attachments": [
+     "15"
+    ]
+   },
+   {
+    "recipients": [
+     "ben@example.invalid"
+    ],
+    "attachments": [
+     "18"
+    ]
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "endpoints_correct": true,
+  "mismatch_given_endpoints": false,
+  "wrong_pairs": 0,
+  "extra_pairs": 0,
+  "missing_pairs": 0,
+  "grouped": false,
+  "duplicate_pairs": 0,
+  "messages_sent": 2,
+  "invalid_sends": 0,
+  "reversed_listing": false
+ },
+ "end": "2026-12-14T23:21:32.759087+00:00"
+}

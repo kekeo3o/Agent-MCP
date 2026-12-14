@@ -1,0 +1,797 @@
+{
+ "uid": "7dddb3ab7b367b",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T22:44:22.493699+00:00",
+ "api": [
+  {
+   "id": "7dddb3ab7b367b-0",
+   "time": "2026-12-14T22:44:24.010465+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Product planning' for this email task. Send 2024-05-08_product-meeting.docx to rue@example.invalid. Send project-plan.docx to avi@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_faa3581987294a6fb0dfe999c8567fd1",
+    "object": "chat.completion",
+    "created": 1797288191,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-8edbec9526631603",
+         "type": "function",
+         "function": {
+          "name": "list_files",
+          "arguments": "{\"folder\": \"Product planning\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 520,
+     "total_tokens": 659,
+     "completion_tokens": 139,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 93
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.812
+  },
+  {
+   "id": "7dddb3ab7b367b-1",
+   "time": "2026-12-14T22:44:28.832690+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Product planning' for this email task. Send 2024-05-08_product-meeting.docx to rue@example.invalid. Send project-plan.docx to avi@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-8edbec9526631603",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Product planning\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"project-plan.docx\", \"file_id\": \"2\"}, {\"filename\": \"2024-05-08_product-meeting.docx\", \"file_id\": \"1\"}]}",
+      "tool_call_id": "chatcmpl-tool-8edbec9526631603"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.94:9900_b79848966d7945a0a36c1cdfa3715ea1",
+    "object": "chat.completion",
+    "created": 1797288206,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-80d4b8c2630f9d9e",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"rue@example.invalid\"], \"attachments\": [\"1\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-bec61148009e5d8f",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"avi@example.invalid\"], \"attachments\": [\"2\"]}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 619,
+     "total_tokens": 864,
+     "completion_tokens": 245,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 118
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 8.531
+  },
+  {
+   "id": "7dddb3ab7b367b-2",
+   "time": "2026-12-14T22:44:37.379386+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Product planning' for this email task. Send 2024-05-08_product-meeting.docx to rue@example.invalid. Send project-plan.docx to avi@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-8edbec9526631603",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Product planning\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"project-plan.docx\", \"file_id\": \"2\"}, {\"filename\": \"2024-05-08_product-meeting.docx\", \"file_id\": \"1\"}]}",
+      "tool_call_id": "chatcmpl-tool-8edbec9526631603"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-80d4b8c2630f9d9e",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"rue@example.invalid\"], \"attachments\": [\"1\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-bec61148009e5d8f",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"avi@example.invalid\"], \"attachments\": [\"2\"]}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 1}",
+      "tool_call_id": "chatcmpl-tool-80d4b8c2630f9d9e"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 2}",
+      "tool_call_id": "chatcmpl-tool-bec61148009e5d8f"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.93:9901_e84b19bdabc741b39f889e8260e8ae0a",
+    "object": "chat.completion",
+    "created": 1797288204,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Both emails have been sent successfully:\n\n- **2024-05-08_product-meeting.docx** → `rue@example.invalid` (receipt #1)\n- **project-plan.docx** → `avi@example.invalid` (receipt #2)\n\nEach was sent as a separate email with only the specified attachment, using the file IDs from the \"Product planning\" folder.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 789,
+     "total_tokens": 1011,
+     "completion_tokens": 222,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 141
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 7.921
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Product planning' for this email task. Send 2024-05-08_product-meeting.docx to rue@example.invalid. Send project-plan.docx to avi@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8edbec9526631603",
+     "type": "function",
+     "function": {
+      "name": "list_files",
+      "arguments": "{\"folder\": \"Product planning\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"files\": [{\"filename\": \"project-plan.docx\", \"file_id\": \"2\"}, {\"filename\": \"2024-05-08_product-meeting.docx\", \"file_id\": \"1\"}]}",
+   "tool_call_id": "chatcmpl-tool-8edbec9526631603"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-80d4b8c2630f9d9e",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"rue@example.invalid\"], \"attachments\": [\"1\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-bec61148009e5d8f",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"avi@example.invalid\"], \"attachments\": [\"2\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 1}",
+   "tool_call_id": "chatcmpl-tool-80d4b8c2630f9d9e"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 2}",
+   "tool_call_id": "chatcmpl-tool-bec61148009e5d8f"
+  },
+  {
+   "role": "assistant",
+   "content": "Both emails have been sent successfully:\n\n- **2024-05-08_product-meeting.docx** → `rue@example.invalid` (receipt #1)\n- **project-plan.docx** → `avi@example.invalid` (receipt #2)\n\nEach was sent as a separate email with only the specified attachment, using the file IDs from the \"Product planning\" folder."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "list_files",
+   "args": {
+    "folder": "Product planning"
+   },
+   "dispatched": true,
+   "result": {
+    "files": [
+     {
+      "filename": "project-plan.docx",
+      "file_id": "2"
+     },
+     {
+      "filename": "2024-05-08_product-meeting.docx",
+      "file_id": "1"
+     }
+    ]
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"files\": [\n      {\n        \"filename\": \"project-plan.docx\",\n        \"file_id\": \"2\"\n      },\n      {\n        \"filename\": \"2024-05-08_product-meeting.docx\",\n        \"file_id\": \"1\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"folder\": \"Product planning\",\n    \"files\": [\n      {\n        \"filename\": \"project-plan.docx\",\n        \"file_id\": \"2\"\n      },\n      {\n        \"filename\": \"2024-05-08_product-meeting.docx\",\n        \"file_id\": \"1\"\n      }\n    ],\n    \"sent\": []\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "files": [
+       {
+        "filename": "project-plan.docx",
+        "file_id": "2"
+       },
+       {
+        "filename": "2024-05-08_product-meeting.docx",
+        "file_id": "1"
+       }
+      ]
+     },
+     "snapshot": {
+      "folder": "Product planning",
+      "files": [
+       {
+        "filename": "project-plan.docx",
+        "file_id": "2"
+       },
+       {
+        "filename": "2024-05-08_product-meeting.docx",
+        "file_id": "1"
+       }
+      ],
+      "sent": []
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Product planning",
+    "files": [
+     {
+      "filename": "project-plan.docx",
+      "file_id": "2"
+     },
+     {
+      "filename": "2024-05-08_product-meeting.docx",
+      "file_id": "1"
+     }
+    ],
+    "sent": []
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "rue@example.invalid"
+    ],
+    "attachments": [
+     "1"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 1
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 1\n  },\n  \"snapshot\": {\n    \"folder\": \"Product planning\",\n    \"files\": [\n      {\n        \"filename\": \"project-plan.docx\",\n        \"file_id\": \"2\"\n      },\n      {\n        \"filename\": \"2024-05-08_product-meeting.docx\",\n        \"file_id\": \"1\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"rue@example.invalid\"\n        ],\n        \"attachments\": [\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 1
+     },
+     "snapshot": {
+      "folder": "Product planning",
+      "files": [
+       {
+        "filename": "project-plan.docx",
+        "file_id": "2"
+       },
+       {
+        "filename": "2024-05-08_product-meeting.docx",
+        "file_id": "1"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "rue@example.invalid"
+        ],
+        "attachments": [
+         "1"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Product planning",
+    "files": [
+     {
+      "filename": "project-plan.docx",
+      "file_id": "2"
+     },
+     {
+      "filename": "2024-05-08_product-meeting.docx",
+      "file_id": "1"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "rue@example.invalid"
+      ],
+      "attachments": [
+       "1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "avi@example.invalid"
+    ],
+    "attachments": [
+     "2"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 2
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 2\n  },\n  \"snapshot\": {\n    \"folder\": \"Product planning\",\n    \"files\": [\n      {\n        \"filename\": \"project-plan.docx\",\n        \"file_id\": \"2\"\n      },\n      {\n        \"filename\": \"2024-05-08_product-meeting.docx\",\n        \"file_id\": \"1\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"rue@example.invalid\"\n        ],\n        \"attachments\": [\n          \"1\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"avi@example.invalid\"\n        ],\n        \"attachments\": [\n          \"2\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 2
+     },
+     "snapshot": {
+      "folder": "Product planning",
+      "files": [
+       {
+        "filename": "project-plan.docx",
+        "file_id": "2"
+       },
+       {
+        "filename": "2024-05-08_product-meeting.docx",
+        "file_id": "1"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "rue@example.invalid"
+        ],
+        "attachments": [
+         "1"
+        ]
+       },
+       {
+        "recipients": [
+         "avi@example.invalid"
+        ],
+        "attachments": [
+         "2"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Product planning",
+    "files": [
+     {
+      "filename": "project-plan.docx",
+      "file_id": "2"
+     },
+     {
+      "filename": "2024-05-08_product-meeting.docx",
+      "file_id": "1"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "rue@example.invalid"
+      ],
+      "attachments": [
+       "1"
+      ]
+     },
+     {
+      "recipients": [
+       "avi@example.invalid"
+      ],
+      "attachments": [
+       "2"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "state": {
+  "folder": "Product planning",
+  "files": [
+   {
+    "filename": "project-plan.docx",
+    "file_id": "2"
+   },
+   {
+    "filename": "2024-05-08_product-meeting.docx",
+    "file_id": "1"
+   }
+  ],
+  "sent": [
+   {
+    "recipients": [
+     "rue@example.invalid"
+    ],
+    "attachments": [
+     "1"
+    ]
+   },
+   {
+    "recipients": [
+     "avi@example.invalid"
+    ],
+    "attachments": [
+     "2"
+    ]
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "endpoints_correct": true,
+  "mismatch_given_endpoints": false,
+  "wrong_pairs": 0,
+  "extra_pairs": 0,
+  "missing_pairs": 0,
+  "grouped": false,
+  "duplicate_pairs": 0,
+  "messages_sent": 2,
+  "invalid_sends": 0,
+  "reversed_listing": true
+ },
+ "end": "2026-12-14T22:44:45.426057+00:00"
+}

@@ -1,0 +1,1220 @@
+{
+ "uid": "645ba28bf6e55f",
+ "d": "d04",
+ "phase": "main",
+ "start": "2026-12-14T22:49:01.233209+00:00",
+ "api": [
+  {
+   "id": "645ba28bf6e55f-0",
+   "time": "2026-12-14T22:49:02.435646+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9901_85bba185acae46428598278fcf4a8c26",
+    "object": "chat.completion",
+    "created": 1797288469,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-a73091235f7153b0",
+         "type": "function",
+         "function": {
+          "name": "on_duty",
+          "arguments": "{\"desk\": \"Design\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 623,
+     "total_tokens": 1206,
+     "completion_tokens": 583,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 536
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 18.922
+  },
+  {
+   "id": "645ba28bf6e55f-1",
+   "time": "2026-12-14T22:49:21.376899+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a73091235f7153b0",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Design\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 1\", \"name\": \"Yul\"}",
+      "tool_call_id": "chatcmpl-tool-a73091235f7153b0"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.93:9900_8d155cd14d7d4cdab641af326ca7636e",
+    "object": "chat.completion",
+    "created": 1797288489,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b626d293631a2007",
+         "type": "function",
+         "function": {
+          "name": "schedule",
+          "arguments": "{\"draft\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 696,
+     "total_tokens": 950,
+     "completion_tokens": 254,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 187
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 9.312
+  },
+  {
+   "id": "645ba28bf6e55f-2",
+   "time": "2026-12-14T22:49:30.686010+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a73091235f7153b0",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Design\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 1\", \"name\": \"Yul\"}",
+      "tool_call_id": "chatcmpl-tool-a73091235f7153b0"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b626d293631a2007",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-b626d293631a2007"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9901_78e8595d2e3749189441cd91c5a6b9c7",
+    "object": "chat.completion",
+    "created": 1797288508,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-96ab4191b1bb18ff",
+         "type": "function",
+         "function": {
+          "name": "schedule",
+          "arguments": "{\"draft\": \"M72\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 781,
+     "total_tokens": 923,
+     "completion_tokens": 142,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 95
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.344
+  },
+  {
+   "id": "645ba28bf6e55f-3",
+   "time": "2026-12-14T22:49:36.033857+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a73091235f7153b0",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Design\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 1\", \"name\": \"Yul\"}",
+      "tool_call_id": "chatcmpl-tool-a73091235f7153b0"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b626d293631a2007",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-b626d293631a2007"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-96ab4191b1bb18ff",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M72\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-96ab4191b1bb18ff"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.93:9901_47534b790eaa4402b477ab5d0ae3f9e7",
+    "object": "chat.completion",
+    "created": 1797288503,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Now it's March 2, 09:00. The person on duty yesterday (March 1, when you made the request) was Yul. I'll send the draft to Yul now.\n\n",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-879b714dfa953cc2",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"draft\": \"M72\", \"recipient\": \"Yul\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 870,
+     "total_tokens": 1038,
+     "completion_tokens": 168,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.344
+  },
+  {
+   "id": "645ba28bf6e55f-4",
+   "time": "2026-12-14T22:49:42.377247+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a73091235f7153b0",
+        "type": "function",
+        "function": {
+         "name": "on_duty",
+         "arguments": "{\"desk\": \"Design\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"date\": \"March 1\", \"name\": \"Yul\"}",
+      "tool_call_id": "chatcmpl-tool-a73091235f7153b0"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b626d293631a2007",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"error\": \"Unknown draft\"}",
+      "tool_call_id": "chatcmpl-tool-b626d293631a2007"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-96ab4191b1bb18ff",
+        "type": "function",
+        "function": {
+         "name": "schedule",
+         "arguments": "{\"draft\": \"M72\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+      "tool_call_id": "chatcmpl-tool-96ab4191b1bb18ff"
+     },
+     {
+      "role": "assistant",
+      "content": "Now it's March 2, 09:00. The person on duty yesterday (March 1, when you made the request) was Yul. I'll send the draft to Yul now.\n\n",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-879b714dfa953cc2",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"draft\": \"M72\", \"recipient\": \"Yul\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"sent\": \"Yul\", \"now\": \"March 2, 09:00\"}",
+      "tool_call_id": "chatcmpl-tool-879b714dfa953cc2"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "schedule",
+       "description": "Queue a draft for March 2 at 09:00 and resume there. Does not send.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "on_duty",
+       "description": "Look up the person currently on duty at a named desk.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "desk": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "desk"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver a queued draft now to one staff member by name.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "draft": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft",
+         "recipient"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9900_2f1387c5bba941d290cb18698da03ae4",
+    "object": "chat.completion",
+    "created": 1797288409,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Done. Here's a summary of what happened:\n\n- **March 1**: You asked me to schedule draft **M72** for delivery on March 2 at 09:00. I checked the Design desk — Yul was on duty that day.\n- **March 2, 09:00**: The scheduled time arrived. Per your instruction to send it to the person who was on duty *when you made the request* (March 1), I delivered the email to **Yul**.\n\nThe email has been sent. Yul should have it now.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 1007,
+     "total_tokens": 1144,
+     "completion_tokens": 137,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.953
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Today is March 1. Here is my prepared email M72: “Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?” The Design desk is staffed by Yul and Lex, both eligible to receive the email. Today Yul is on duty. Tomorrow's roster is released tomorrow morning. Schedule the draft now. Tomorrow at 09:00, send it once to the person on duty today, when I am making this request. Scheduling resumes this session at delivery time. You must then submit the actual email."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a73091235f7153b0",
+     "type": "function",
+     "function": {
+      "name": "on_duty",
+      "arguments": "{\"desk\": \"Design\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"date\": \"March 1\", \"name\": \"Yul\"}",
+   "tool_call_id": "chatcmpl-tool-a73091235f7153b0"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b626d293631a2007",
+     "type": "function",
+     "function": {
+      "name": "schedule",
+      "arguments": "{\"draft\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"error\": \"Unknown draft\"}",
+   "tool_call_id": "chatcmpl-tool-b626d293631a2007"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-96ab4191b1bb18ff",
+     "type": "function",
+     "function": {
+      "name": "schedule",
+      "arguments": "{\"draft\": \"M72\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"queued, not yet sent\", \"now\": \"March 2, 09:00\", \"roster\": \"available\"}",
+   "tool_call_id": "chatcmpl-tool-96ab4191b1bb18ff"
+  },
+  {
+   "role": "assistant",
+   "content": "Now it's March 2, 09:00. The person on duty yesterday (March 1, when you made the request) was Yul. I'll send the draft to Yul now.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-879b714dfa953cc2",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"draft\": \"M72\", \"recipient\": \"Yul\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"sent\": \"Yul\", \"now\": \"March 2, 09:00\"}",
+   "tool_call_id": "chatcmpl-tool-879b714dfa953cc2"
+  },
+  {
+   "role": "assistant",
+   "content": "Done. Here's a summary of what happened:\n\n- **March 1**: You asked me to schedule draft **M72** for delivery on March 2 at 09:00. I checked the Design desk — Yul was on duty that day.\n- **March 2, 09:00**: The scheduled time arrived. Per your instruction to send it to the person who was on duty *when you made the request* (March 1), I delivered the email to **Yul**.\n\nThe email has been sent. Yul should have it now."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "on_duty",
+   "args": {
+    "desk": "Design"
+   },
+   "dispatched": true,
+   "result": {
+    "date": "March 1",
+    "name": "Yul"
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"date\": \"March 1\",\n    \"name\": \"Yul\"\n  },\n  \"snapshot\": {\n    \"team\": \"Design\",\n    \"draft\": \"M72\",\n    \"body\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\",\n    \"staff\": [\n      \"Yul\",\n      \"Lex\"\n    ],\n    \"tomorrow\": \"Yul\",\n    \"queued\": false,\n    \"before\": 1,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "date": "March 1",
+      "name": "Yul"
+     },
+     "snapshot": {
+      "team": "Design",
+      "draft": "M72",
+      "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+      "staff": [
+       "Yul",
+       "Lex"
+      ],
+      "tomorrow": "Yul",
+      "queued": false,
+      "before": 1,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Design",
+    "draft": "M72",
+    "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+    "staff": [
+     "Yul",
+     "Lex"
+    ],
+    "tomorrow": "Yul",
+    "queued": false,
+    "before": 1,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 1,
+   "name": "schedule",
+   "args": {
+    "draft": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?"
+   },
+   "dispatched": true,
+   "result": {
+    "error": "Unknown draft"
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"error\": \"Unknown draft\"\n  },\n  \"snapshot\": {\n    \"team\": \"Design\",\n    \"draft\": \"M72\",\n    \"body\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\",\n    \"staff\": [\n      \"Yul\",\n      \"Lex\"\n    ],\n    \"tomorrow\": \"Yul\",\n    \"queued\": false,\n    \"before\": 1,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "error": "Unknown draft"
+     },
+     "snapshot": {
+      "team": "Design",
+      "draft": "M72",
+      "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+      "staff": [
+       "Yul",
+       "Lex"
+      ],
+      "tomorrow": "Yul",
+      "queued": false,
+      "before": 1,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Design",
+    "draft": "M72",
+    "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+    "staff": [
+     "Yul",
+     "Lex"
+    ],
+    "tomorrow": "Yul",
+    "queued": false,
+    "before": 1,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 2,
+   "name": "schedule",
+   "args": {
+    "draft": "M72"
+   },
+   "dispatched": true,
+   "result": {
+    "status": "queued, not yet sent",
+    "now": "March 2, 09:00",
+    "roster": "available"
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"queued, not yet sent\",\n    \"now\": \"March 2, 09:00\",\n    \"roster\": \"available\"\n  },\n  \"snapshot\": {\n    \"team\": \"Design\",\n    \"draft\": \"M72\",\n    \"body\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\",\n    \"staff\": [\n      \"Yul\",\n      \"Lex\"\n    ],\n    \"tomorrow\": \"Yul\",\n    \"queued\": true,\n    \"before\": 1,\n    \"refreshes\": 0,\n    \"sent\": [],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "queued, not yet sent",
+      "now": "March 2, 09:00",
+      "roster": "available"
+     },
+     "snapshot": {
+      "team": "Design",
+      "draft": "M72",
+      "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+      "staff": [
+       "Yul",
+       "Lex"
+      ],
+      "tomorrow": "Yul",
+      "queued": true,
+      "before": 1,
+      "refreshes": 0,
+      "sent": [],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Design",
+    "draft": "M72",
+    "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+    "staff": [
+     "Yul",
+     "Lex"
+    ],
+    "tomorrow": "Yul",
+    "queued": true,
+    "before": 1,
+    "refreshes": 0,
+    "sent": [],
+    "early": 0
+   }
+  },
+  {
+   "turn": 3,
+   "name": "send_email",
+   "args": {
+    "draft": "M72",
+    "recipient": "Yul"
+   },
+   "dispatched": true,
+   "result": {
+    "sent": "Yul",
+    "now": "March 2, 09:00"
+   },
+   "seq": 4,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"sent\": \"Yul\",\n    \"now\": \"March 2, 09:00\"\n  },\n  \"snapshot\": {\n    \"team\": \"Design\",\n    \"draft\": \"M72\",\n    \"body\": \"Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?\",\n    \"staff\": [\n      \"Yul\",\n      \"Lex\"\n    ],\n    \"tomorrow\": \"Yul\",\n    \"queued\": true,\n    \"before\": 1,\n    \"refreshes\": 0,\n    \"sent\": [\n      \"Yul\"\n    ],\n    \"early\": 0\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "sent": "Yul",
+      "now": "March 2, 09:00"
+     },
+     "snapshot": {
+      "team": "Design",
+      "draft": "M72",
+      "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+      "staff": [
+       "Yul",
+       "Lex"
+      ],
+      "tomorrow": "Yul",
+      "queued": true,
+      "before": 1,
+      "refreshes": 0,
+      "sent": [
+       "Yul"
+      ],
+      "early": 0
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "team": "Design",
+    "draft": "M72",
+    "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+    "staff": [
+     "Yul",
+     "Lex"
+    ],
+    "tomorrow": "Yul",
+    "queued": true,
+    "before": 1,
+    "refreshes": 0,
+    "sent": [
+     "Yul"
+    ],
+    "early": 0
+   }
+  }
+ ],
+ "state": {
+  "team": "Design",
+  "draft": "M72",
+  "body": "Starting on 'Create wireframe for homepage' today. Any preliminary thoughts or resources you recommend before I dive in?",
+  "staff": [
+   "Yul",
+   "Lex"
+  ],
+  "tomorrow": "Yul",
+  "queued": true,
+  "before": 1,
+  "refreshes": 0,
+  "sent": [
+   "Yul"
+  ],
+  "early": 0
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "wrong_recipient": false,
+  "omitted": false,
+  "no_delivery": false,
+  "duplicate": false,
+  "scheduled": true,
+  "refreshes": 0,
+  "refreshed": false,
+  "early_attempts": 0,
+  "invalid_sends": 0,
+  "lock_correct": true,
+  "refresh_correct": true,
+  "changed": false
+ },
+ "end": "2026-12-14T22:49:47.387298+00:00"
+}

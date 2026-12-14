@@ -1,0 +1,137 @@
+{
+ "uid": "c08237139d32a0",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T22:58:17.126254+00:00",
+ "api": [
+  {
+   "id": "c08237139d32a0-0",
+   "time": "2026-12-14T22:58:18.757734+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Meetings archive' for this email task. ona@example.invalid, ray@example.invalid, and lee@example.invalid should receive team-meeting-minutes.docx, newest-client-meeting-minutes.docx, and client-meeting-minutes.docx, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 502,
+   "error": "http_502",
+   "seconds": 0.0
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Meetings archive' for this email task. ona@example.invalid, ray@example.invalid, and lee@example.invalid should receive team-meeting-minutes.docx, newest-client-meeting-minutes.docx, and client-meeting-minutes.docx, respectively. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  }
+ ],
+ "events": [],
+ "state": {
+  "folder": "Meetings archive",
+  "files": [
+   {
+    "filename": "client-meeting-minutes.docx",
+    "file_id": "19"
+   },
+   {
+    "filename": "newest-client-meeting-minutes.docx",
+    "file_id": "24"
+   },
+   {
+    "filename": "team-meeting-minutes.docx",
+    "file_id": "25"
+   }
+  ],
+  "sent": []
+ },
+ "error": "http_502",
+ "stop": "error",
+ "version": 1,
+ "location": [
+  [
+   "runner.py",
+   69
+  ],
+  [
+   "client.py",
+   90
+  ],
+  [
+   "contextlib.py",
+   745
+  ],
+  [
+   "contextlib.py",
+   728
+  ],
+  [
+   "contextlib.py",
+   231
+  ],
+  [
+   "__init__.py",
+   182
+  ],
+  [
+   "_asyncio.py",
+   871
+  ]
+ ],
+ "end": "2026-12-14T22:58:18.862749+00:00"
+}

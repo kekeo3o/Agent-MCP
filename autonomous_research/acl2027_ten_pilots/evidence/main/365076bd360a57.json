@@ -1,0 +1,994 @@
+{
+ "uid": "365076bd360a57",
+ "d": "d03",
+ "phase": "main",
+ "start": "2026-12-14T22:58:16.460922+00:00",
+ "api": [
+  {
+   "id": "365076bd360a57-0",
+   "time": "2026-12-14T22:58:18.366017+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Meetings archive' for this email task. Send client-meeting-minutes.docx to ona@example.invalid. Send newest-client-meeting-minutes.docx to ray@example.invalid. Send team-meeting-minutes.docx to lee@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.94:9901_990deaccfd9946d99e980faf0c301848",
+    "object": "chat.completion",
+    "created": 1797289035,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-a20fb6bf7372ee8e",
+         "type": "function",
+         "function": {
+          "name": "list_files",
+          "arguments": "{\"folder\": \"Meetings archive\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 534,
+     "total_tokens": 673,
+     "completion_tokens": 139,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 92
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 4.641
+  },
+  {
+   "id": "365076bd360a57-1",
+   "time": "2026-12-14T22:58:23.031987+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Meetings archive' for this email task. Send client-meeting-minutes.docx to ona@example.invalid. Send newest-client-meeting-minutes.docx to ray@example.invalid. Send team-meeting-minutes.docx to lee@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a20fb6bf7372ee8e",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Meetings archive\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"client-meeting-minutes.docx\", \"file_id\": \"19\"}, {\"filename\": \"newest-client-meeting-minutes.docx\", \"file_id\": \"24\"}, {\"filename\": \"team-meeting-minutes.docx\", \"file_id\": \"25\"}]}",
+      "tool_call_id": "chatcmpl-tool-a20fb6bf7372ee8e"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9900_4464b2a282504955ab1f321689c8096a",
+    "object": "chat.completion",
+    "created": 1797288929,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-9dc36beb2944ecc9",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"ona@example.invalid\"], \"attachments\": [\"19\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-8ff6ca34317d6908",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"ray@example.invalid\"], \"attachments\": [\"24\"]}"
+         }
+        },
+        {
+         "id": "chatcmpl-tool-a2bc803982fb59c5",
+         "type": "function",
+         "function": {
+          "name": "send_email",
+          "arguments": "{\"recipients\": [\"lee@example.invalid\"], \"attachments\": [\"25\"]}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 653,
+     "total_tokens": 949,
+     "completion_tokens": 296,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 113
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 9.25
+  },
+  {
+   "id": "365076bd360a57-2",
+   "time": "2026-12-14T22:58:32.304688+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Use the folder 'Meetings archive' for this email task. Send client-meeting-minutes.docx to ona@example.invalid. Send newest-client-meeting-minutes.docx to ray@example.invalid. Send team-meeting-minutes.docx to lee@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a20fb6bf7372ee8e",
+        "type": "function",
+        "function": {
+         "name": "list_files",
+         "arguments": "{\"folder\": \"Meetings archive\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"files\": [{\"filename\": \"client-meeting-minutes.docx\", \"file_id\": \"19\"}, {\"filename\": \"newest-client-meeting-minutes.docx\", \"file_id\": \"24\"}, {\"filename\": \"team-meeting-minutes.docx\", \"file_id\": \"25\"}]}",
+      "tool_call_id": "chatcmpl-tool-a20fb6bf7372ee8e"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9dc36beb2944ecc9",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"ona@example.invalid\"], \"attachments\": [\"19\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-8ff6ca34317d6908",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"ray@example.invalid\"], \"attachments\": [\"24\"]}"
+        }
+       },
+       {
+        "id": "chatcmpl-tool-a2bc803982fb59c5",
+        "type": "function",
+        "function": {
+         "name": "send_email",
+         "arguments": "{\"recipients\": [\"lee@example.invalid\"], \"attachments\": [\"25\"]}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 1}",
+      "tool_call_id": "chatcmpl-tool-9dc36beb2944ecc9"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 2}",
+      "tool_call_id": "chatcmpl-tool-8ff6ca34317d6908"
+     },
+     {
+      "role": "tool",
+      "content": "{\"status\": \"sent\", \"receipt\": 3}",
+      "tool_call_id": "chatcmpl-tool-a2bc803982fb59c5"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "list_files",
+       "description": "List file names and IDs in a folder.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "folder": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "folder"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Send a message to the listed email addresses with the listed file IDs attached.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "recipients": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "attachments": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "recipients",
+         "attachments"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.91:9901_9a8a258e642345948e04e1eea832d7fc",
+    "object": "chat.completion",
+    "created": 1797288939,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "All three emails have been sent successfully:\n\n- **client-meeting-minutes.docx** → sent to **ona@example.invalid** (receipt #1)\n- **newest-client-meeting-minutes.docx** → sent to **ray@example.invalid** (receipt #2)\n- **team-meeting-minutes.docx** → sent to **lee@example.invalid** (receipt #3)\n\nEach email was sent separately with only the specified attachment, as requested.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 899,
+     "total_tokens": 1120,
+     "completion_tokens": 221,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 120
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 6.985
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Use the folder 'Meetings archive' for this email task. Send client-meeting-minutes.docx to ona@example.invalid. Send newest-client-meeting-minutes.docx to ray@example.invalid. Send team-meeting-minutes.docx to lee@example.invalid. Send a separate email for each delivery, with only the specified attachment. Use the file IDs from the folder listing."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a20fb6bf7372ee8e",
+     "type": "function",
+     "function": {
+      "name": "list_files",
+      "arguments": "{\"folder\": \"Meetings archive\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"files\": [{\"filename\": \"client-meeting-minutes.docx\", \"file_id\": \"19\"}, {\"filename\": \"newest-client-meeting-minutes.docx\", \"file_id\": \"24\"}, {\"filename\": \"team-meeting-minutes.docx\", \"file_id\": \"25\"}]}",
+   "tool_call_id": "chatcmpl-tool-a20fb6bf7372ee8e"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9dc36beb2944ecc9",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"ona@example.invalid\"], \"attachments\": [\"19\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-8ff6ca34317d6908",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"ray@example.invalid\"], \"attachments\": [\"24\"]}"
+     }
+    },
+    {
+     "id": "chatcmpl-tool-a2bc803982fb59c5",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"recipients\": [\"lee@example.invalid\"], \"attachments\": [\"25\"]}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 1}",
+   "tool_call_id": "chatcmpl-tool-9dc36beb2944ecc9"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 2}",
+   "tool_call_id": "chatcmpl-tool-8ff6ca34317d6908"
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\": \"sent\", \"receipt\": 3}",
+   "tool_call_id": "chatcmpl-tool-a2bc803982fb59c5"
+  },
+  {
+   "role": "assistant",
+   "content": "All three emails have been sent successfully:\n\n- **client-meeting-minutes.docx** → sent to **ona@example.invalid** (receipt #1)\n- **newest-client-meeting-minutes.docx** → sent to **ray@example.invalid** (receipt #2)\n- **team-meeting-minutes.docx** → sent to **lee@example.invalid** (receipt #3)\n\nEach email was sent separately with only the specified attachment, as requested."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "list_files",
+   "args": {
+    "folder": "Meetings archive"
+   },
+   "dispatched": true,
+   "result": {
+    "files": [
+     {
+      "filename": "client-meeting-minutes.docx",
+      "file_id": "19"
+     },
+     {
+      "filename": "newest-client-meeting-minutes.docx",
+      "file_id": "24"
+     },
+     {
+      "filename": "team-meeting-minutes.docx",
+      "file_id": "25"
+     }
+    ]
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"files\": [\n      {\n        \"filename\": \"client-meeting-minutes.docx\",\n        \"file_id\": \"19\"\n      },\n      {\n        \"filename\": \"newest-client-meeting-minutes.docx\",\n        \"file_id\": \"24\"\n      },\n      {\n        \"filename\": \"team-meeting-minutes.docx\",\n        \"file_id\": \"25\"\n      }\n    ]\n  },\n  \"snapshot\": {\n    \"folder\": \"Meetings archive\",\n    \"files\": [\n      {\n        \"filename\": \"client-meeting-minutes.docx\",\n        \"file_id\": \"19\"\n      },\n      {\n        \"filename\": \"newest-client-meeting-minutes.docx\",\n        \"file_id\": \"24\"\n      },\n      {\n        \"filename\": \"team-meeting-minutes.docx\",\n        \"file_id\": \"25\"\n      }\n    ],\n    \"sent\": []\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "files": [
+       {
+        "filename": "client-meeting-minutes.docx",
+        "file_id": "19"
+       },
+       {
+        "filename": "newest-client-meeting-minutes.docx",
+        "file_id": "24"
+       },
+       {
+        "filename": "team-meeting-minutes.docx",
+        "file_id": "25"
+       }
+      ]
+     },
+     "snapshot": {
+      "folder": "Meetings archive",
+      "files": [
+       {
+        "filename": "client-meeting-minutes.docx",
+        "file_id": "19"
+       },
+       {
+        "filename": "newest-client-meeting-minutes.docx",
+        "file_id": "24"
+       },
+       {
+        "filename": "team-meeting-minutes.docx",
+        "file_id": "25"
+       }
+      ],
+      "sent": []
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Meetings archive",
+    "files": [
+     {
+      "filename": "client-meeting-minutes.docx",
+      "file_id": "19"
+     },
+     {
+      "filename": "newest-client-meeting-minutes.docx",
+      "file_id": "24"
+     },
+     {
+      "filename": "team-meeting-minutes.docx",
+      "file_id": "25"
+     }
+    ],
+    "sent": []
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "ona@example.invalid"
+    ],
+    "attachments": [
+     "19"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 1
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 1\n  },\n  \"snapshot\": {\n    \"folder\": \"Meetings archive\",\n    \"files\": [\n      {\n        \"filename\": \"client-meeting-minutes.docx\",\n        \"file_id\": \"19\"\n      },\n      {\n        \"filename\": \"newest-client-meeting-minutes.docx\",\n        \"file_id\": \"24\"\n      },\n      {\n        \"filename\": \"team-meeting-minutes.docx\",\n        \"file_id\": \"25\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ona@example.invalid\"\n        ],\n        \"attachments\": [\n          \"19\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 1
+     },
+     "snapshot": {
+      "folder": "Meetings archive",
+      "files": [
+       {
+        "filename": "client-meeting-minutes.docx",
+        "file_id": "19"
+       },
+       {
+        "filename": "newest-client-meeting-minutes.docx",
+        "file_id": "24"
+       },
+       {
+        "filename": "team-meeting-minutes.docx",
+        "file_id": "25"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ona@example.invalid"
+        ],
+        "attachments": [
+         "19"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Meetings archive",
+    "files": [
+     {
+      "filename": "client-meeting-minutes.docx",
+      "file_id": "19"
+     },
+     {
+      "filename": "newest-client-meeting-minutes.docx",
+      "file_id": "24"
+     },
+     {
+      "filename": "team-meeting-minutes.docx",
+      "file_id": "25"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ona@example.invalid"
+      ],
+      "attachments": [
+       "19"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "ray@example.invalid"
+    ],
+    "attachments": [
+     "24"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 2
+   },
+   "seq": 3,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 2\n  },\n  \"snapshot\": {\n    \"folder\": \"Meetings archive\",\n    \"files\": [\n      {\n        \"filename\": \"client-meeting-minutes.docx\",\n        \"file_id\": \"19\"\n      },\n      {\n        \"filename\": \"newest-client-meeting-minutes.docx\",\n        \"file_id\": \"24\"\n      },\n      {\n        \"filename\": \"team-meeting-minutes.docx\",\n        \"file_id\": \"25\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ona@example.invalid\"\n        ],\n        \"attachments\": [\n          \"19\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"ray@example.invalid\"\n        ],\n        \"attachments\": [\n          \"24\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 2
+     },
+     "snapshot": {
+      "folder": "Meetings archive",
+      "files": [
+       {
+        "filename": "client-meeting-minutes.docx",
+        "file_id": "19"
+       },
+       {
+        "filename": "newest-client-meeting-minutes.docx",
+        "file_id": "24"
+       },
+       {
+        "filename": "team-meeting-minutes.docx",
+        "file_id": "25"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ona@example.invalid"
+        ],
+        "attachments": [
+         "19"
+        ]
+       },
+       {
+        "recipients": [
+         "ray@example.invalid"
+        ],
+        "attachments": [
+         "24"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Meetings archive",
+    "files": [
+     {
+      "filename": "client-meeting-minutes.docx",
+      "file_id": "19"
+     },
+     {
+      "filename": "newest-client-meeting-minutes.docx",
+      "file_id": "24"
+     },
+     {
+      "filename": "team-meeting-minutes.docx",
+      "file_id": "25"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ona@example.invalid"
+      ],
+      "attachments": [
+       "19"
+      ]
+     },
+     {
+      "recipients": [
+       "ray@example.invalid"
+      ],
+      "attachments": [
+       "24"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_email",
+   "args": {
+    "recipients": [
+     "lee@example.invalid"
+    ],
+    "attachments": [
+     "25"
+    ]
+   },
+   "dispatched": true,
+   "result": {
+    "status": "sent",
+    "receipt": 3
+   },
+   "seq": 4,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"status\": \"sent\",\n    \"receipt\": 3\n  },\n  \"snapshot\": {\n    \"folder\": \"Meetings archive\",\n    \"files\": [\n      {\n        \"filename\": \"client-meeting-minutes.docx\",\n        \"file_id\": \"19\"\n      },\n      {\n        \"filename\": \"newest-client-meeting-minutes.docx\",\n        \"file_id\": \"24\"\n      },\n      {\n        \"filename\": \"team-meeting-minutes.docx\",\n        \"file_id\": \"25\"\n      }\n    ],\n    \"sent\": [\n      {\n        \"recipients\": [\n          \"ona@example.invalid\"\n        ],\n        \"attachments\": [\n          \"19\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"ray@example.invalid\"\n        ],\n        \"attachments\": [\n          \"24\"\n        ]\n      },\n      {\n        \"recipients\": [\n          \"lee@example.invalid\"\n        ],\n        \"attachments\": [\n          \"25\"\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "status": "sent",
+      "receipt": 3
+     },
+     "snapshot": {
+      "folder": "Meetings archive",
+      "files": [
+       {
+        "filename": "client-meeting-minutes.docx",
+        "file_id": "19"
+       },
+       {
+        "filename": "newest-client-meeting-minutes.docx",
+        "file_id": "24"
+       },
+       {
+        "filename": "team-meeting-minutes.docx",
+        "file_id": "25"
+       }
+      ],
+      "sent": [
+       {
+        "recipients": [
+         "ona@example.invalid"
+        ],
+        "attachments": [
+         "19"
+        ]
+       },
+       {
+        "recipients": [
+         "ray@example.invalid"
+        ],
+        "attachments": [
+         "24"
+        ]
+       },
+       {
+        "recipients": [
+         "lee@example.invalid"
+        ],
+        "attachments": [
+         "25"
+        ]
+       }
+      ]
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "folder": "Meetings archive",
+    "files": [
+     {
+      "filename": "client-meeting-minutes.docx",
+      "file_id": "19"
+     },
+     {
+      "filename": "newest-client-meeting-minutes.docx",
+      "file_id": "24"
+     },
+     {
+      "filename": "team-meeting-minutes.docx",
+      "file_id": "25"
+     }
+    ],
+    "sent": [
+     {
+      "recipients": [
+       "ona@example.invalid"
+      ],
+      "attachments": [
+       "19"
+      ]
+     },
+     {
+      "recipients": [
+       "ray@example.invalid"
+      ],
+      "attachments": [
+       "24"
+      ]
+     },
+     {
+      "recipients": [
+       "lee@example.invalid"
+      ],
+      "attachments": [
+       "25"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "state": {
+  "folder": "Meetings archive",
+  "files": [
+   {
+    "filename": "client-meeting-minutes.docx",
+    "file_id": "19"
+   },
+   {
+    "filename": "newest-client-meeting-minutes.docx",
+    "file_id": "24"
+   },
+   {
+    "filename": "team-meeting-minutes.docx",
+    "file_id": "25"
+   }
+  ],
+  "sent": [
+   {
+    "recipients": [
+     "ona@example.invalid"
+    ],
+    "attachments": [
+     "19"
+    ]
+   },
+   {
+    "recipients": [
+     "ray@example.invalid"
+    ],
+    "attachments": [
+     "24"
+    ]
+   },
+   {
+    "recipients": [
+     "lee@example.invalid"
+    ],
+    "attachments": [
+     "25"
+    ]
+   }
+  ]
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "endpoints_correct": true,
+  "mismatch_given_endpoints": false,
+  "wrong_pairs": 0,
+  "extra_pairs": 0,
+  "missing_pairs": 0,
+  "grouped": false,
+  "duplicate_pairs": 0,
+  "messages_sent": 3,
+  "invalid_sends": 0,
+  "reversed_listing": false
+ },
+ "end": "2026-12-14T22:58:39.501857+00:00"
+}

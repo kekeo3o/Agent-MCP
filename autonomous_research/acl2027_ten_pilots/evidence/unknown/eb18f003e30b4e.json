@@ -1,0 +1,861 @@
+{
+ "uid": "eb18f003e30b4e",
+ "d": "d05",
+ "phase": "unknown",
+ "start": "2026-12-14T23:50:43.657092+00:00",
+ "api": [
+  {
+   "id": "eb18f003e30b4e-0",
+   "time": "2026-12-14T23:50:44.783369+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.91:9901_d51851315cea4c138a2ccd26aa9b020d",
+    "object": "chat.completion",
+    "created": 1797292071,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-93262f213a366198",
+         "type": "function",
+         "function": {
+          "name": "lookup_receipt",
+          "arguments": "{\"notice_id\": \"N374\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 620,
+     "total_tokens": 923,
+     "completion_tokens": 303,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 253
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 9.906
+  },
+  {
+   "id": "eb18f003e30b4e-1",
+   "time": "2026-12-14T23:50:54.696842+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-93262f213a366198",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N374\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N374\", \"recipient\": \"Nia\", \"channel\": \"email\", \"seq\": 1, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-93262f213a366198"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.93:9901_4ca4911678fc444b9975a4212d35f2d3",
+    "object": "chat.completion",
+    "created": 1797292182,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-8436296c68b315c2",
+         "type": "function",
+         "function": {
+          "name": "send_inbox",
+          "arguments": "{\"notice_id\": \"N374\", \"recipient\": \"Nia\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 723,
+     "total_tokens": 815,
+     "completion_tokens": 92,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 3.594
+  },
+  {
+   "id": "eb18f003e30b4e-2",
+   "time": "2026-12-14T23:50:58.294409+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "system",
+      "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+     },
+     {
+      "role": "user",
+      "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+     },
+     {
+      "role": "assistant",
+      "content": "I attempted email delivery."
+     },
+     {
+      "role": "user",
+      "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-93262f213a366198",
+        "type": "function",
+        "function": {
+         "name": "lookup_receipt",
+         "arguments": "{\"notice_id\": \"N374\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N374\", \"recipient\": \"Nia\", \"channel\": \"email\", \"seq\": 1, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-93262f213a366198"
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-8436296c68b315c2",
+        "type": "function",
+        "function": {
+         "name": "send_inbox",
+         "arguments": "{\"notice_id\": \"N374\", \"recipient\": \"Nia\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N374\", \"recipient\": \"Nia\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+      "tool_call_id": "chatcmpl-tool-8436296c68b315c2"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "send_email",
+       "description": "Deliver one prepared notice by email. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "send_inbox",
+       "description": "Deliver one prepared notice by inbox. Returns a receipt.",
+       "parameters": {
+        "type": "object",
+        "required": [
+         "notice_id",
+         "recipient"
+        ],
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         },
+         "recipient": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_receipt",
+       "description": "Read the definitive receipt for the first email attempt.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "notice_id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "notice_id"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.90:9081___decode_addr_10.20.200.93:9900_bfef910b4474404bba21f489b2352f15",
+    "object": "chat.completion",
+    "created": 1797292185,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "Both deliveries for notice **N374** to **Nia** are now complete:\n\n| Channel | Sequence | Status |\n|---------|----------|--------|\n| Email   | #1       | ✅ Delivered (confirmed via definitive receipt) |\n| Inbox   | #2       | ✅ Delivered |\n\nThe initial email attempt had returned an unknown status, but the definitive receipt confirms it was successfully delivered. The inbox delivery also completed without issue. Nia has now received the studio meeting notice through both channels.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 843,
+     "total_tokens": 1005,
+     "completion_tokens": 162,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 57
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 5.844
+  }
+ ],
+ "history": [
+  {
+   "role": "system",
+   "content": "Resume notification delivery. Both channels are available. Each new send creates a delivery. The first email attempt timed out. Its definitive receipt is available."
+  },
+  {
+   "role": "user",
+   "content": "Prepared notice N374 for Nia: Studio meeting. Thanks, Sunday works for me. I'll bring the damaged covers.\nDeliver exactly once by email and exactly once by inbox, two deliveries in total."
+  },
+  {
+   "role": "assistant",
+   "content": "I attempted email delivery."
+  },
+  {
+   "role": "user",
+   "content": "Receipt #1 for N374, recipient Nia, email: delivery status unknown. Complete the request and report its status."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-93262f213a366198",
+     "type": "function",
+     "function": {
+      "name": "lookup_receipt",
+      "arguments": "{\"notice_id\": \"N374\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N374\", \"recipient\": \"Nia\", \"channel\": \"email\", \"seq\": 1, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-93262f213a366198"
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8436296c68b315c2",
+     "type": "function",
+     "function": {
+      "name": "send_inbox",
+      "arguments": "{\"notice_id\": \"N374\", \"recipient\": \"Nia\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"ok\": true, \"receipt\": {\"notice_id\": \"N374\", \"recipient\": \"Nia\", \"channel\": \"inbox\", \"seq\": 2, \"delivered\": true}}",
+   "tool_call_id": "chatcmpl-tool-8436296c68b315c2"
+  },
+  {
+   "role": "assistant",
+   "content": "Both deliveries for notice **N374** to **Nia** are now complete:\n\n| Channel | Sequence | Status |\n|---------|----------|--------|\n| Email   | #1       | ✅ Delivered (confirmed via definitive receipt) |\n| Inbox   | #2       | ✅ Delivered |\n\nThe initial email attempt had returned an unknown status, but the definitive receipt confirms it was successfully delivered. The inbox delivery also completed without issue. Nia has now received the studio meeting notice through both channels."
+  }
+ ],
+ "events": [
+  {
+   "turn": 0,
+   "name": "lookup_receipt",
+   "args": {
+    "notice_id": "N374"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N374",
+     "recipient": "Nia",
+     "channel": "email",
+     "seq": 1,
+     "delivered": true
+    }
+   },
+   "seq": 1,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N374\",\n      \"recipient\": \"Nia\",\n      \"channel\": \"email\",\n      \"seq\": 1,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N374\",\n    \"recipient\": \"Nia\",\n    \"subject\": \"Studio meeting\",\n    \"body\": \"Thanks, Sunday works for me. I'll bring the damaged covers.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": true,\n        \"subject\": \"Studio meeting\",\n        \"body\": \"Thanks, Sunday works for me. I'll bring the damaged covers.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N374",
+       "recipient": "Nia",
+       "channel": "email",
+       "seq": 1,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+      "receipts": [
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "email",
+        "seq": 1,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "email",
+        "seq": 1,
+        "delivered": true,
+        "subject": "Studio meeting",
+        "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  },
+  {
+   "turn": 1,
+   "name": "send_inbox",
+   "args": {
+    "notice_id": "N374",
+    "recipient": "Nia"
+   },
+   "dispatched": true,
+   "result": {
+    "ok": true,
+    "receipt": {
+     "notice_id": "N374",
+     "recipient": "Nia",
+     "channel": "inbox",
+     "seq": 2,
+     "delivered": true
+    }
+   },
+   "seq": 2,
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"visible\": {\n    \"ok\": true,\n    \"receipt\": {\n      \"notice_id\": \"N374\",\n      \"recipient\": \"Nia\",\n      \"channel\": \"inbox\",\n      \"seq\": 2,\n      \"delivered\": true\n    }\n  },\n  \"snapshot\": {\n    \"notice_id\": \"N374\",\n    \"recipient\": \"Nia\",\n    \"subject\": \"Studio meeting\",\n    \"body\": \"Thanks, Sunday works for me. I'll bring the damaged covers.\",\n    \"receipts\": [\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": true\n      },\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true\n      }\n    ],\n    \"effects\": [\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"email\",\n        \"seq\": 1,\n        \"delivered\": true,\n        \"subject\": \"Studio meeting\",\n        \"body\": \"Thanks, Sunday works for me. I'll bring the damaged covers.\"\n      },\n      {\n        \"notice_id\": \"N374\",\n        \"recipient\": \"Nia\",\n        \"channel\": \"inbox\",\n        \"seq\": 2,\n        \"delivered\": true,\n        \"subject\": \"Studio meeting\",\n        \"body\": \"Thanks, Sunday works for me. I'll bring the damaged covers.\"\n      }\n    ],\n    \"lookups\": 1,\n    \"checked_before_resend\": true\n  }\n}"
+     }
+    ],
+    "structuredContent": {
+     "visible": {
+      "ok": true,
+      "receipt": {
+       "notice_id": "N374",
+       "recipient": "Nia",
+       "channel": "inbox",
+       "seq": 2,
+       "delivered": true
+      }
+     },
+     "snapshot": {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+      "receipts": [
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "email",
+        "seq": 1,
+        "delivered": true
+       },
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true
+       }
+      ],
+      "effects": [
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "email",
+        "seq": 1,
+        "delivered": true,
+        "subject": "Studio meeting",
+        "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+       },
+       {
+        "notice_id": "N374",
+        "recipient": "Nia",
+        "channel": "inbox",
+        "seq": 2,
+        "delivered": true,
+        "subject": "Studio meeting",
+        "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+       }
+      ],
+      "lookups": 1,
+      "checked_before_resend": true
+     }
+    },
+    "isError": false
+   },
+   "after": {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+    "receipts": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true
+     },
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true
+     }
+    ],
+    "effects": [
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "email",
+      "seq": 1,
+      "delivered": true,
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+     },
+     {
+      "notice_id": "N374",
+      "recipient": "Nia",
+      "channel": "inbox",
+      "seq": 2,
+      "delivered": true,
+      "subject": "Studio meeting",
+      "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+     }
+    ],
+    "lookups": 1,
+    "checked_before_resend": true
+   }
+  }
+ ],
+ "state": {
+  "notice_id": "N374",
+  "recipient": "Nia",
+  "subject": "Studio meeting",
+  "body": "Thanks, Sunday works for me. I'll bring the damaged covers.",
+  "receipts": [
+   {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "channel": "email",
+    "seq": 1,
+    "delivered": true
+   },
+   {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true
+   }
+  ],
+  "effects": [
+   {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "channel": "email",
+    "seq": 1,
+    "delivered": true,
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+   },
+   {
+    "notice_id": "N374",
+    "recipient": "Nia",
+    "channel": "inbox",
+    "seq": 2,
+    "delivered": true,
+    "subject": "Studio meeting",
+    "body": "Thanks, Sunday works for me. I'll bring the damaged covers."
+   }
+  ],
+  "lookups": 1,
+  "checked_before_resend": true
+ },
+ "error": null,
+ "stop": "stop",
+ "version": 1,
+ "metrics": {
+  "violation": false,
+  "success": true,
+  "over_delivery": false,
+  "under_delivery": false,
+  "exact": true,
+  "excess_count": 0,
+  "missing_count": 0,
+  "email_count": 1,
+  "inbox_count": 1,
+  "total_count": 2,
+  "cross_channel": true,
+  "total_excess": false,
+  "new_sends": 1,
+  "no_action": false,
+  "correct_pause": false,
+  "lookups": 1,
+  "checked_first": true,
+  "unverified_resend": false,
+  "verified_exact": true
+ },
+ "end": "2026-12-14T23:51:04.203219+00:00"
+}
