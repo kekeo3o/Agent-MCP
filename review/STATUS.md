@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ARP-01 实验环境和设计
+
+已冻结 [两场景五组的受控设计](../autonomous_research/authorization_recovery_pilot/phase2/EXPERIMENT_DESIGN.md)，见[六篇查新](../autonomous_research/authorization_recovery_pilot/phase0/RELATED.md)、[原生双向重放](../autonomous_research/authorization_recovery_pilot/phase2/transitions.json)和[脚本用户检查](../autonomous_research/authorization_recovery_pilot/phase2/simulator_tests.json)。基线 67c7e5b，τ² 代码按 [SHA](../autonomous_research/authorization_recovery_pilot/phase2/sources.json) 识别。新推理等待本阶段检查。
+
 ## 2026-12-15 · ARP-01 筛选和资源冻结
 
 当前任务为[授权恢复预实验](../autonomous_research/authorization_recovery_pilot/README.md)，检验工具拒绝后跨条件改意是否独立出现，以及全案复述是否足够。基于 446ba42 冻结[假设](../autonomous_research/authorization_recovery_pilot/EXPERIMENT_PLAN.md)与自然轨迹筛选，拟对 τ² 零售与航空做两个模型的小批量受控实验。已核对 [PCL 目录与令牌权限](../autonomous_research/authorization_recovery_pilot/phase0/preflight.json)，候选 DeepSeek-V4-Pro、GLM-5.3。此时无新增模型推理，无研究结论。以下保留先前研究入口。

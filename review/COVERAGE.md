@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ARP-01 实验环境和设计
+
+[控制快照](../autonomous_research/authorization_recovery_pilot/phase2/snapshots.json)取自 MIT 许可的模拟订单与航空预订。未复制缓存和私有配置。依赖见[复用环境](../autonomous_research/information_fidelity/exp1_inspect/requirements-lock.txt)。
+
 ## 2026-12-15 · ARP-01 筛选和资源冻结
 
 [预登记与资源核查](../autonomous_research/authorization_recovery_pilot/PROGRESS.md)不保存凭据、账户余额或账户标识。令牌本身未限额不表示账户有无限余额。
