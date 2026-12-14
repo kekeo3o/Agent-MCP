@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ASP-01 公开数据
+
+[审计](../authorization_scope_pilot/DATASET_AUDIT.md)保存原 ID、摘录、来源版本与文件哈希。外部原包、含联系方式的完整对话、动态网页及附件调研材料不随库分发。本机的缓存和获取脚本用于复查，动态网页可能变更。未取得官方 AppWorld-UL 516 题包，未把第三方改编当成官方数据。
+
 ## 2026-12-15 · ARP-01 双模型预实验完成
 
 [原始模型证据](../autonomous_research/authorization_recovery_pilot/phase3/RAW_TRAJECTORIES/)只含正文、模拟状态和结果，不含请求头或账户配置。受控只覆盖两个业务族、固定用户协议，每格一次。写前证据与终态分开。[G5 在线标签更正及控制器边界](../autonomous_research/authorization_recovery_pilot/phase2/ERRATA.md)保留原始判定。新推理未复现论文全套加强版或自由文本模拟用户。
