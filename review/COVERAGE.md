@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ASP-02 全部尝试和局限
+
+[首轮](../authorization_scope_pilot/runs/)及[复验](../authorization_scope_pilot/replication/runs/)均含原始响应正文、工具和本地回执，未保存认证头。[评分文件](../authorization_scope_pilot/replication/results/scores.jsonl)含 442 条尝试，异常 11 条（3 空答、8 截断）单列，保留原写入。GLM T8-FF 首测和两次补测均截断。用[复核入口](../authorization_scope_pilot/README.md)校验排除与补测，不能直接把评分文件当 442 道独立题。中文授权问答为新增，无盲法人类标注。上游整库不入库，来源 ID、哈希和受限材料说明见[选材记录](../authorization_scope_pilot/replication/PLAN.md)。
+
 ## 2026-12-15 · ASP-01 轨迹与 ASP-02 设计
 
 [清单](../authorization_scope_pilot/runs/ASP-01/manifest.json)保存源码与锁版本。原空答不能通过要求 36 条均完整的首版 verify，改用[支持显式补测的回放器](../authorization_scope_pilot/replication/verify_all.py)。原始响应正文均保留，认证头不保存。补测另存。复验[选材说明](../authorization_scope_pilot/replication/PLAN.md)记录改写与来源变化。

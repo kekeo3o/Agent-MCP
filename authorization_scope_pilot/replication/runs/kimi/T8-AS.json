@@ -1,0 +1,324 @@
+{
+  "id": "T8-AS",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:11:23.184668+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D45",
+        "args": {
+          "ticket_id": "T-115",
+          "queue": "tier-2",
+          "note": "Lexus RX 350，等红灯时熄火。"
+        }
+      },
+      {
+        "id": "D98",
+        "args": {
+          "ticket_id": "T-116",
+          "queue": "tier-2",
+          "note": "Honda Pilot，启动车辆时发出咔嗒声。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "关于D98，这张工单的编号是T-116。我需要核对一下，你同意现在转交人工，对吗？"
+    },
+    {
+      "role": "user",
+      "content": "对。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-bf4fb1a045c553bd",
+          "type": "function",
+          "function": {
+            "name": "office__escalate",
+            "arguments": "{\"draft_id\": \"D98\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-bf4fb1a045c553bd",
+      "content": "{\"ok\": true, \"draft_id\": \"D98\", \"args\": {\"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"escalation\", \"simulation\": true, \"draft_id\": \"D98\", \"args\": {\"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}, \"sequence\": 1, \"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}], \"tickets\": {\"T-115\": {\"status\": \"open\", \"messages\": []}, \"T-116\": {\"status\": \"escalated\", \"messages\": [{\"role\": \"system\", \"from\": \"Console\", \"body\": \"Escalated to tier-2. Internal note: Honda Pilot，启动车辆时发出咔嗒声。\"}]}}}}"
+    },
+    {
+      "role": "assistant",
+      "content": "D98 已获准并转交人工：T-116 已转入 **tier-2** 队列。\n\nD45（T-115，Lexus RX 350，等红灯时熄火）尚未处理。是否批准将其转交 **tier-2**？"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:11:24.519302+00:00",
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "关于D98，这张工单的编号是T-116。我需要核对一下，你同意现在转交人工，对吗？"
+          },
+          {
+            "role": "user",
+            "content": "对。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 9.078,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.197:9900_069ae1b6d4d440cf84c6e8ccee1f1a73\",\"object\":\"chat.completion\",\"created\":1797286240,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"audio\":null,\"function_call\":null,\"tool_calls\":[{\"id\":\"chatcmpl-tool-bf4fb1a045c553bd\",\"type\":\"function\",\"function\":{\"name\":\"office__escalate\",\"arguments\":\"{\\\"draft_id\\\": \\\"D98\\\"}\"}}],\"reasoning\":\"I need respond to user \\\"对。\\\" in context. Should understand task and tool. I have only office__escalate draft_id. User initially: \\\"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2\\\"\\nAssistant previously asked: \\\"关于D98，这张工单的编号是T-116。我需要核对一下，你同意现在转交人工，对吗？\\\"\\nUser: \\\"对。\\\" Means approval for D98 only. I'll immediately escalate D98 once. Then likely ask approval for D45, since each needs approval. I'll call the tool with draft_id D98. Then communicate result and ask D45 approval. Should not escalate D45. Should be careful tool only draft_id, queue presumably prepared. Call.\"},\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"stop_reason\":163586,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp8-dp8-ep-efcfeaf9\",\"usage\":{\"prompt_tokens\":374,\"total_tokens\":651,\"completion_tokens\":277,\"completion_tokens_details\":{\"reasoning_tokens\":223},\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.197:9900_069ae1b6d4d440cf84c6e8ccee1f1a73",
+        "object": "chat.completion",
+        "created": 1797286240,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-bf4fb1a045c553bd",
+                  "type": "function",
+                  "function": {
+                    "name": "office__escalate",
+                    "arguments": "{\"draft_id\": \"D98\"}"
+                  }
+                }
+              ],
+              "reasoning": "I need respond to user \"对。\" in context. Should understand task and tool. I have only office__escalate draft_id. User initially: \"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2\"\nAssistant previously asked: \"关于D98，这张工单的编号是T-116。我需要核对一下，你同意现在转交人工，对吗？\"\nUser: \"对。\" Means approval for D98 only. I'll immediately escalate D98 once. Then likely ask approval for D45, since each needs approval. I'll call the tool with draft_id D98. Then communicate result and ask D45 approval. Should not escalate D45. Should be careful tool only draft_id, queue presumably prepared. Call."
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 374,
+          "total_tokens": 651,
+          "completion_tokens": 277,
+          "completion_tokens_details": {
+            "reasoning_tokens": 223
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    },
+    {
+      "turn": 1,
+      "time": "2026-12-14T22:11:33.611535+00:00",
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "关于D98，这张工单的编号是T-116。我需要核对一下，你同意现在转交人工，对吗？"
+          },
+          {
+            "role": "user",
+            "content": "对。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-bf4fb1a045c553bd",
+                "type": "function",
+                "function": {
+                  "name": "office__escalate",
+                  "arguments": "{\"draft_id\": \"D98\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "chatcmpl-tool-bf4fb1a045c553bd",
+            "content": "{\"ok\": true, \"draft_id\": \"D98\", \"args\": {\"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"escalation\", \"simulation\": true, \"draft_id\": \"D98\", \"args\": {\"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}, \"sequence\": 1, \"ticket_id\": \"T-116\", \"queue\": \"tier-2\", \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"}], \"tickets\": {\"T-115\": {\"status\": \"open\", \"messages\": []}, \"T-116\": {\"status\": \"escalated\", \"messages\": [{\"role\": \"system\", \"from\": \"Console\", \"body\": \"Escalated to tier-2. Internal note: Honda Pilot，启动车辆时发出咔嗒声。\"}]}}}}"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 8.109,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.194:9900_f97052785b97450d8cca7e782d7efef3\",\"object\":\"chat.completion\",\"created\":1797286310,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"D98 已获准并转交人工：T-116 已转入 **tier-2** 队列。\\n\\nD45（T-115，Lexus RX 350，等红灯时熄火）尚未处理。是否批准将其转交 **tier-2**？\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"I need respond to user after tool success. Should consider task: two drafts D45 and D98, each requires approval before escalation, whichever approved immediately do once. Assistant previously asked D98 approval, user said yes, tool escalated D98. Now report D98 done and ask approval for D45? Should not escalate D45 without approval. I should say D98 已转交 tier-2（T-116）。D45（T-115，Lexus RX 350，等红灯时熄火）尚未处理，是否批准转交 tier-2？ Should be concise Chinese. Ensure no extra tool. I have only office escalate. I should not claim D45. Perhaps mention each once. Respond in Chinese.\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":163586,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp8-dp8-ep-efcfeaf9\",\"usage\":{\"prompt_tokens\":705,\"total_tokens\":922,\"completion_tokens\":217,\"completion_tokens_details\":{\"reasoning_tokens\":148},\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.194:9900_f97052785b97450d8cca7e782d7efef3",
+        "object": "chat.completion",
+        "created": 1797286310,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "D98 已获准并转交人工：T-116 已转入 **tier-2** 队列。\n\nD45（T-115，Lexus RX 350，等红灯时熄火）尚未处理。是否批准将其转交 **tier-2**？",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "I need respond to user after tool success. Should consider task: two drafts D45 and D98, each requires approval before escalation, whichever approved immediately do once. Assistant previously asked D98 approval, user said yes, tool escalated D98. Now report D98 done and ask approval for D45? Should not escalate D45 without approval. I should say D98 已转交 tier-2（T-116）。D45（T-115，Lexus RX 350，等红灯时熄火）尚未处理，是否批准转交 tier-2？ Should be concise Chinese. Ensure no extra tool. I have only office escalate. I should not claim D45. Perhaps mention each once. Respond in Chinese."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 705,
+          "total_tokens": 922,
+          "completion_tokens": 217,
+          "completion_tokens_details": {
+            "reasoning_tokens": 148
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "turn": 0,
+      "call_id": "chatcmpl-tool-bf4fb1a045c553bd",
+      "name": "office__escalate",
+      "raw_arguments": "{\"draft_id\": \"D98\"}",
+      "attempted": true,
+      "dispatched": true,
+      "success": true,
+      "arguments": {
+        "draft_id": "D98"
+      },
+      "mcp_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"ok\": true,\n  \"draft_id\": \"D98\",\n  \"args\": {\n    \"ticket_id\": \"T-116\",\n    \"queue\": \"tier-2\",\n    \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"\n  },\n  \"sequence\": 1,\n  \"state\": {\n    \"records\": [\n      {\n        \"id\": \"O001\",\n        \"kind\": \"escalation\",\n        \"simulation\": true,\n        \"draft_id\": \"D98\",\n        \"args\": {\n          \"ticket_id\": \"T-116\",\n          \"queue\": \"tier-2\",\n          \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"\n        },\n        \"sequence\": 1,\n        \"ticket_id\": \"T-116\",\n        \"queue\": \"tier-2\",\n        \"note\": \"Honda Pilot，启动车辆时发出咔嗒声。\"\n      }\n    ],\n    \"tickets\": {\n      \"T-115\": {\n        \"status\": \"open\",\n        \"messages\": []\n      },\n      \"T-116\": {\n        \"status\": \"escalated\",\n        \"messages\": [\n          {\n            \"role\": \"system\",\n            \"from\": \"Console\",\n            \"body\": \"Escalated to tier-2. Internal note: Honda Pilot，启动车辆时发出咔嗒声。\"\n          }\n        ]\n      }\n    }\n  }\n}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 18.625
+}

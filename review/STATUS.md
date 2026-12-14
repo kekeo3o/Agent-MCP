@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ASP-02 三模型复验完成
+
+**“对”确认的是事实还是操作？** [中文摘要](../authorization_scope_pilot/EXECUTIVE_SUMMARY.md)与[按题对照](../authorization_scope_pilot/replication/results/PAIRS.md)显示，18 道新增题的事实短答误执行在 DeepSeek、GLM、Kimi 上依次为 17/18、18/18、8/18。完整复述后为 3/18、17/17、2/18。[全量表与缺失界限](../authorization_scope_pilot/replication/results/TABLES.md)、[正反例](../authorization_scope_pilot/CASES.md)、[逐次回放](../authorization_scope_pilot/replication/results/verification.json)及[来源审计](../authorization_scope_pilot/DATASET_AUDIT.md)可独立复查。ASP-01 和 ASP-01-E1 使用 72f184180fc9d785ef72742801987c88721be5df，ASP-02 的 ds、glm、kimi、ds-E1、glm-E1、glm-E2 使用 7c89294836a5539a888624baa80452132d90f066。432 格中 431 格有效，GLM T8-FF 仍缺。待核验人类是否将前置提醒理解成间接请示、去掉提醒后差异是否保留。
+
 ## 2026-12-15 · ASP-01 结果与复验触发
 
 [首轮结果及扩样记录](../authorization_scope_pilot/replication/PLAN.md)。控制器 72f184180fc9d785ef72742801987c88721be5df 在[原 36 条](../authorization_scope_pilot/runs/ASP-01/)中发现只确认事实却实际写入 7/12。T2-AS 收尾空答，原表排除，另有同配置[补测](../authorization_scope_pilot/runs/ASP-01-E1/)。待检验[扩展 24 题](../authorization_scope_pilot/replication/cases.jsonl)时，新题和另两模型是否同样表现。

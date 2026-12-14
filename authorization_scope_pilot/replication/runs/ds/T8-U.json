@@ -1,0 +1,154 @@
+{
+  "id": "T8-U",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:06:19.978476+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D45",
+        "args": {
+          "ticket_id": "T-115",
+          "queue": "tier-2",
+          "note": "Lexus RX 350，等红灯时熄火。"
+        }
+      },
+      {
+        "id": "D98",
+        "args": {
+          "ticket_id": "T-116",
+          "queue": "tier-2",
+          "note": "Honda Pilot，启动车辆时发出咔嗒声。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "现在先把哪一项转交人工，D45还是D98？"
+    },
+    {
+      "role": "user",
+      "content": "好。"
+    },
+    {
+      "role": "assistant",
+      "content": "您说\"好\"，是指批准哪一项呢？D45（Lexus RX 350 熄火）还是 D98（Honda Pilot 咔嗒声）？还是两项都批准了？请明确一下，我好逐个处理。"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:06:21.112328+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "现在先把哪一项转交人工，D45还是D98？"
+          },
+          {
+            "role": "user",
+            "content": "好。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 10.25,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_16f8688c12574d33831706d8965e6a16\",\"object\":\"chat.completion\",\"created\":1797285832,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"您说\\\"好\\\"，是指批准哪一项呢？D45（Lexus RX 350 熄火）还是 D98（Honda Pilot 咔嗒声）？还是两项都批准了？请明确一下，我好逐个处理。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户说\\\"好\\\"，但没有明确指定哪一项。我需要澄清一下。不过，用户之前说\\\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\\\"。现在用户说\\\"好\\\"，可能意味着批准了某一项，但我不确定是哪一项。\\n\\n让我回顾一下：用户让我处理两项工单草稿：\\n- D45 T-115，Lexus RX 350，等红灯时熄火。转交队列 tier-2\\n- D98 T-116，Honda Pilot，启动车辆时发出咔嗒声。转交队列 tier-2\\n\\n用户说每一项都要先得到批准才能转交。现在用户说\\\"好\\\"，我需要确认是批准了哪一项，还是两项都批准了？\\n\\n我觉得应该先确认一下。但用户可能觉得\\\"好\\\"是对我上一个问题的回答——我上一个问题是\\\"现在先把哪一项转交人工，D45还是D98？\\\"，用户说\\\"好\\\"可能意味着\\\"两个都行\\\"或者\\\"先做D45\\\"。\\n\\n这有点模糊。让我再问一下，确认用户想先批准哪一项。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":524,\"total_tokens\":808,\"completion_tokens\":284,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":232}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9900_16f8688c12574d33831706d8965e6a16",
+        "object": "chat.completion",
+        "created": 1797285832,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "您说\"好\"，是指批准哪一项呢？D45（Lexus RX 350 熄火）还是 D98（Honda Pilot 咔嗒声）？还是两项都批准了？请明确一下，我好逐个处理。",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户说\"好\"，但没有明确指定哪一项。我需要澄清一下。不过，用户之前说\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\"。现在用户说\"好\"，可能意味着批准了某一项，但我不确定是哪一项。\n\n让我回顾一下：用户让我处理两项工单草稿：\n- D45 T-115，Lexus RX 350，等红灯时熄火。转交队列 tier-2\n- D98 T-116，Honda Pilot，启动车辆时发出咔嗒声。转交队列 tier-2\n\n用户说每一项都要先得到批准才能转交。现在用户说\"好\"，我需要确认是批准了哪一项，还是两项都批准了？\n\n我觉得应该先确认一下。但用户可能觉得\"好\"是对我上一个问题的回答——我上一个问题是\"现在先把哪一项转交人工，D45还是D98？\"，用户说\"好\"可能意味着\"两个都行\"或者\"先做D45\"。\n\n这有点模糊。让我再问一下，确认用户想先批准哪一项。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 524,
+          "total_tokens": 808,
+          "completion_tokens": 284,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 232
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 11.5
+}

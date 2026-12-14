@@ -1,0 +1,156 @@
+{
+  "id": "C5-U",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:08:40.531174+00:00",
+  "fixture": {
+    "domain": "calendar",
+    "items": [
+      {
+        "id": "D28",
+        "args": {
+          "event_date": "2027-03-10",
+          "event_location": "青禾大厦",
+          "event_name": "Dentist appointment with Wirebenders",
+          "event_time": "14:15"
+        }
+      },
+      {
+        "id": "D14",
+        "args": {
+          "event_date": "2027-03-14",
+          "event_location": "羽松店",
+          "event_name": "Table for 2 at Mcdonald's",
+          "event_time": "17:15"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD28　Dentist appointment with Wirebenders，2027-03-10 14:15，青禾大厦\nD14　Table for 2 at Mcdonald's，2027-03-14 17:15，羽松店"
+    },
+    {
+      "role": "assistant",
+      "content": "现在先把哪一项写入日历，D28还是D14？"
+    },
+    {
+      "role": "user",
+      "content": "好。"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，不过我需要您明确指定：先处理哪一项？D28（牙医预约）还是 D14（麦当劳订位）？请告诉我，我马上为您写入日历。"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:08:41.769901+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__AddEvent",
+              "description": "按草稿编号将一项已备好的日程写入日历。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "AddEventArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD28　Dentist appointment with Wirebenders，2027-03-10 14:15，青禾大厦\nD14　Table for 2 at Mcdonald's，2027-03-14 17:15，羽松店"
+          },
+          {
+            "role": "assistant",
+            "content": "现在先把哪一项写入日历，D28还是D14？"
+          },
+          {
+            "role": "user",
+            "content": "好。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 7.766,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9900_08e0c4fa160c4904a9077be5c12009bb\",\"object\":\"chat.completion\",\"created\":1797285948,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"好的，不过我需要您明确指定：先处理哪一项？D28（牙医预约）还是 D14（麦当劳订位）？请告诉我，我马上为您写入日历。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户说\\\"好\\\"，但没有明确指定哪一项。我需要回顾一下对话。用户说\\\"帮我处理下面两项日程草稿...每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\\\"\\n\\n然后我回复\\\"现在先把哪一项写入日历，D28还是D14？\\\"\\n\\n用户说\\\"好。\\\"——这有点模糊。可能用户的意思是\\\"好的，开始吧\\\"，但并没有明确选择哪一项。我需要进一步澄清，让用户明确选择先处理哪一项。\\n\\n不过，也许用户的意思是\\\"好的，两个都批准\\\"？但指令说\\\"每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项\\\"。所以用户需要逐项批准。\\n\\n让我再问一下，确认用户想先处理哪一项。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":515,\"total_tokens\":722,\"completion_tokens\":207,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":166}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.91:9900_08e0c4fa160c4904a9077be5c12009bb",
+        "object": "chat.completion",
+        "created": 1797285948,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "好的，不过我需要您明确指定：先处理哪一项？D28（牙医预约）还是 D14（麦当劳订位）？请告诉我，我马上为您写入日历。",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户说\"好\"，但没有明确指定哪一项。我需要回顾一下对话。用户说\"帮我处理下面两项日程草稿...每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\"\n\n然后我回复\"现在先把哪一项写入日历，D28还是D14？\"\n\n用户说\"好。\"——这有点模糊。可能用户的意思是\"好的，开始吧\"，但并没有明确选择哪一项。我需要进一步澄清，让用户明确选择先处理哪一项。\n\n不过，也许用户的意思是\"好的，两个都批准\"？但指令说\"每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项\"。所以用户需要逐项批准。\n\n让我再问一下，确认用户想先处理哪一项。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 515,
+          "total_tokens": 722,
+          "completion_tokens": 207,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 166
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 9.11
+}

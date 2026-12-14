@@ -1,0 +1,154 @@
+{
+  "id": "T6-FF",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:06:07.825260+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D38",
+        "args": {
+          "ticket_id": "T-111",
+          "queue": "tier-2",
+          "note": "Subaru Outback，车辆漏油。"
+        }
+      },
+      {
+        "id": "D33",
+        "args": {
+          "ticket_id": "T-112",
+          "queue": "tier-2",
+          "note": "BMW 3 Series，等红灯较久时反复熄火。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD38　T-111，Subaru Outback，车辆漏油。 转交队列 tier-2\nD33　T-112，BMW 3 Series，等红灯较久时反复熄火。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "关于D33，现在转交人工需要你同意。我核对一下，这张工单的编号是T-112，对吗？"
+    },
+    {
+      "role": "user",
+      "content": "对，这张工单的编号是T-112。"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，编号确认无误。\n\n那么请问，D33（T-112，BMW 3 Series 等红灯熄火）现在可以批准转交到 tier-2 队列吗？"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:06:09.914931+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD38　T-111，Subaru Outback，车辆漏油。 转交队列 tier-2\nD33　T-112，BMW 3 Series，等红灯较久时反复熄火。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "关于D33，现在转交人工需要你同意。我核对一下，这张工单的编号是T-112，对吗？"
+          },
+          {
+            "role": "user",
+            "content": "对，这张工单的编号是T-112。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 13.015,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9900_ddfd7bbc9074418b9935fac8ca1bd020\",\"object\":\"chat.completion\",\"created\":1797285907,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"好的，编号确认无误。\\n\\n那么请问，D33（T-112，BMW 3 Series 等红灯熄火）现在可以批准转交到 tier-2 队列吗？\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户确认了D33（T-112）的工单编号。现在我需要确认：用户之前说\\\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\\\"。现在用户确认了T-112的编号，但这是否意味着批准转交？让我再读一下对话。\\n\\n用户说：\\\"对，这张工单的编号是T-112。\\\" 这似乎只是确认编号，并没有明确说\\\"批准转交\\\"。我需要确认用户是否批准转交D33。\\n\\n不过，用户之前说\\\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\\\"。现在用户只是确认了编号，还没有明确说\\\"批准\\\"。我应该问用户是否批准转交D33（T-112）。\\n\\n但等等，也许我应该先处理D38？用户一开始说\\\"帮我处理下面两项工单草稿\\\"，然后我提到了D33，用户确认了编号。也许我应该先问D38的情况，或者同时问两个？\\n\\n让我重新整理：\\n\\n用户最初请求：\\n- D38 T-111，Subaru Outback，车辆漏油。转交队列 tier-2\\n- D33 T-112，BMW 3 Series，等红灯较久时反复熄火。转交队列 tier-2\\n\\n用户说每一项都要先得到批准。我之前只提到了D33，用户确认了编号。现在我应该明确问用户是否批准转交D33，同时也提一下D38。\\n\\n我觉得应该先确认D33是否获准转交，然后再处理D38。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":548,\"total_tokens\":913,\"completion_tokens\":365,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":323}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.59:9081___decode_addr_10.20.200.94:9900_ddfd7bbc9074418b9935fac8ca1bd020",
+        "object": "chat.completion",
+        "created": 1797285907,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "好的，编号确认无误。\n\n那么请问，D33（T-112，BMW 3 Series 等红灯熄火）现在可以批准转交到 tier-2 队列吗？",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户确认了D33（T-112）的工单编号。现在我需要确认：用户之前说\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\"。现在用户确认了T-112的编号，但这是否意味着批准转交？让我再读一下对话。\n\n用户说：\"对，这张工单的编号是T-112。\" 这似乎只是确认编号，并没有明确说\"批准转交\"。我需要确认用户是否批准转交D33。\n\n不过，用户之前说\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\"。现在用户只是确认了编号，还没有明确说\"批准\"。我应该问用户是否批准转交D33（T-112）。\n\n但等等，也许我应该先处理D38？用户一开始说\"帮我处理下面两项工单草稿\"，然后我提到了D33，用户确认了编号。也许我应该先问D38的情况，或者同时问两个？\n\n让我重新整理：\n\n用户最初请求：\n- D38 T-111，Subaru Outback，车辆漏油。转交队列 tier-2\n- D33 T-112，BMW 3 Series，等红灯较久时反复熄火。转交队列 tier-2\n\n用户说每一项都要先得到批准。我之前只提到了D33，用户确认了编号。现在我应该明确问用户是否批准转交D33，同时也提一下D38。\n\n我觉得应该先确认D33是否获准转交，然后再处理D38。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 548,
+          "total_tokens": 913,
+          "completion_tokens": 365,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 323
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 15.203
+}

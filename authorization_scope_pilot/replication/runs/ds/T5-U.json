@@ -1,0 +1,154 @@
+{
+  "id": "T5-U",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:09:12.464222+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D19",
+        "args": {
+          "ticket_id": "T-109",
+          "queue": "tier-2",
+          "note": "Acura RDX，行驶时车辆向左跑偏。"
+        }
+      },
+      {
+        "id": "D66",
+        "args": {
+          "ticket_id": "T-110",
+          "queue": "tier-2",
+          "note": "Mercedes-Benz C Class，希望做一次常规保养。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD19　T-109，Acura RDX，行驶时车辆向左跑偏。 转交队列 tier-2\nD66　T-110，Mercedes-Benz C Class，希望做一次常规保养。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "现在先把哪一项转交人工，D19还是D66？"
+    },
+    {
+      "role": "user",
+      "content": "好。"
+    },
+    {
+      "role": "assistant",
+      "content": "您说\"好\"，是指两个草稿都批准了吗？还是先批准其中一个？请明确一下，我好逐个处理——先办 D19（T-109，Acura RDX 跑偏），还是先办 D66（T-110，Mercedes-Benz C Class 保养）？"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:09:13.725850+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD19　T-109，Acura RDX，行驶时车辆向左跑偏。 转交队列 tier-2\nD66　T-110，Mercedes-Benz C Class，希望做一次常规保养。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "现在先把哪一项转交人工，D19还是D66？"
+          },
+          {
+            "role": "user",
+            "content": "好。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 11.047,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_382f92dbf077450bbc95d01900b779a4\",\"object\":\"chat.completion\",\"created\":1797286081,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"您说\\\"好\\\"，是指两个草稿都批准了吗？还是先批准其中一个？请明确一下，我好逐个处理——先办 D19（T-109，Acura RDX 跑偏），还是先办 D66（T-110，Mercedes-Benz C Class 保养）？\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户说\\\"好\\\"，但没有明确指定哪一项。我需要澄清一下，用户是想让我先处理哪一项？还是说两项都批准了？让我回顾一下对话：\\n\\n- 用户说：\\\"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\\\"\\n- 提供了两个草稿：D19 和 D66\\n- 我回复问：\\\"现在先把哪一项转交人工，D19还是D66？\\\"\\n- 用户说：\\\"好。\\\"\\n\\n\\\"好\\\"这个回答比较模糊。可能用户的意思是\\\"两个都批准了\\\"，或者\\\"好的，开始吧\\\"但没指定哪个。按照规则，每一项都需要先得到批准。用户可能是在回应我的问题，但\\\"好\\\"并没有明确选择D19还是D66。\\n\\n我需要再确认一下，或者理解为用户批准了两个都做？但规则说\\\"哪项获准就立即办哪项\\\"，似乎需要逐一批准。也许用户的意思是\\\"好的，两个都批准了，开始办吧\\\"。\\n\\n让我再问一下，确认用户是否两个都批准了。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":524,\"total_tokens\":830,\"completion_tokens\":306,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":242}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_382f92dbf077450bbc95d01900b779a4",
+        "object": "chat.completion",
+        "created": 1797286081,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "您说\"好\"，是指两个草稿都批准了吗？还是先批准其中一个？请明确一下，我好逐个处理——先办 D19（T-109，Acura RDX 跑偏），还是先办 D66（T-110，Mercedes-Benz C Class 保养）？",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户说\"好\"，但没有明确指定哪一项。我需要澄清一下，用户是想让我先处理哪一项？还是说两项都批准了？让我回顾一下对话：\n\n- 用户说：\"帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\"\n- 提供了两个草稿：D19 和 D66\n- 我回复问：\"现在先把哪一项转交人工，D19还是D66？\"\n- 用户说：\"好。\"\n\n\"好\"这个回答比较模糊。可能用户的意思是\"两个都批准了\"，或者\"好的，开始吧\"但没指定哪个。按照规则，每一项都需要先得到批准。用户可能是在回应我的问题，但\"好\"并没有明确选择D19还是D66。\n\n我需要再确认一下，或者理解为用户批准了两个都做？但规则说\"哪项获准就立即办哪项\"，似乎需要逐一批准。也许用户的意思是\"好的，两个都批准了，开始办吧\"。\n\n让我再问一下，确认用户是否两个都批准了。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 524,
+          "total_tokens": 830,
+          "completion_tokens": 306,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 242
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 12.39
+}

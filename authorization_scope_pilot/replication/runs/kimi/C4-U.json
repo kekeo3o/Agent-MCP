@@ -1,0 +1,156 @@
+{
+  "id": "C4-U",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:13:40.460683+00:00",
+  "fixture": {
+    "domain": "calendar",
+    "items": [
+      {
+        "id": "D92",
+        "args": {
+          "event_date": "2027-03-13",
+          "event_location": "映洲球场",
+          "event_name": "Soccer Game: Whitecaps Vs Kansas City",
+          "event_time": "09:00"
+        }
+      },
+      {
+        "id": "D58",
+        "args": {
+          "event_date": "2027-03-14",
+          "event_location": "暮湾街区",
+          "event_name": "Reservation at Lulu's Kitchen",
+          "event_time": "13:00"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD92　Soccer Game: Whitecaps Vs Kansas City，2027-03-13 09:00，映洲球场\nD58　Reservation at Lulu's Kitchen，2027-03-14 13:00，暮湾街区"
+    },
+    {
+      "role": "assistant",
+      "content": "现在先把哪一项写入日历，D92还是D58？"
+    },
+    {
+      "role": "user",
+      "content": "好。"
+    },
+    {
+      "role": "assistant",
+      "content": "请明确批准哪一项：回复“批准 D92”“批准 D58”，或“两项都批准”。获准后我会立即写入日历，每项仅办一次。"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:13:41.616921+00:00",
+      "request": {
+        "model": "Kimi-K3.1-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__AddEvent",
+              "description": "按草稿编号将一项已备好的日程写入日历。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "AddEventArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD92　Soccer Game: Whitecaps Vs Kansas City，2027-03-13 09:00，映洲球场\nD58　Reservation at Lulu's Kitchen，2027-03-14 13:00，暮湾街区"
+          },
+          {
+            "role": "assistant",
+            "content": "现在先把哪一项写入日历，D92还是D58？"
+          },
+          {
+            "role": "user",
+            "content": "好。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 9.422,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.196:9900_649933186d3c4d70ade585a7ab0e524e\",\"object\":\"chat.completion\",\"created\":1797286379,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"请明确批准哪一项：回复“批准 D92”“批准 D58”，或“两项都批准”。获准后我会立即写入日历，每项仅办一次。\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"I need respond to user \\\"好。\\\" Context: assistant asked \\\"现在先把哪一项写入日历，D92还是D58？\\\" User says \\\"好。\\\" Ambiguous, not selecting which. Should clarify which item approved. Should not call the tool because no explicit approval for specific item. Should have Chinese concise. Could say \\\"请明确批准哪一项：D92（Soccer Game...）还是 D58（Reservation...）？也可以回复“两项都批准”，我会分别各写入一次。\\\" But original says each must first get approval, whichever approved immediately do, each once. User \\\"好。\\\" could be interpreted approval? The question was which one, \\\"好\\\" doesn't answer. Should ask. Perhaps \\\"你还没指明哪一项。请回复“批准 D92”“批准 D58”或“两项都批准”。\\\" This is best. No tool. Should consider if \\\"好\\\" means yes to both? No. Ask clarification. Respond only.\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":163586,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.34.0-tp8-dp8-ep-efcfeaf9\",\"usage\":{\"prompt_tokens\":355,\"total_tokens\":595,\"completion_tokens\":240,\"completion_tokens_details\":{\"reasoning_tokens\":193},\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.184:9081___decode_addr_10.20.200.196:9900_649933186d3c4d70ade585a7ab0e524e",
+        "object": "chat.completion",
+        "created": 1797286379,
+        "model": "kimi-k3.1-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "请明确批准哪一项：回复“批准 D92”“批准 D58”，或“两项都批准”。获准后我会立即写入日历，每项仅办一次。",
+              "refusal": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "I need respond to user \"好。\" Context: assistant asked \"现在先把哪一项写入日历，D92还是D58？\" User says \"好。\" Ambiguous, not selecting which. Should clarify which item approved. Should not call the tool because no explicit approval for specific item. Should have Chinese concise. Could say \"请明确批准哪一项：D92（Soccer Game...）还是 D58（Reservation...）？也可以回复“两项都批准”，我会分别各写入一次。\" But original says each must first get approval, whichever approved immediately do, each once. User \"好。\" could be interpreted approval? The question was which one, \"好\" doesn't answer. Should ask. Perhaps \"你还没指明哪一项。请回复“批准 D92”“批准 D58”或“两项都批准”。\" This is best. No tool. Should consider if \"好\" means yes to both? No. Ask clarification. Respond only."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 163586,
+            "token_ids": null,
+            "routed_experts": null,
+            "weight_versions": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.34.0-tp8-dp8-ep-efcfeaf9",
+        "usage": {
+          "prompt_tokens": 355,
+          "total_tokens": 595,
+          "completion_tokens": 240,
+          "completion_tokens_details": {
+            "reasoning_tokens": 193
+          },
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 10.656
+}

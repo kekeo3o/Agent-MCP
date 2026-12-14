@@ -1,0 +1,154 @@
+{
+  "id": "T8-FF",
+  "backend": "real PCL",
+  "started": "2026-12-14T22:08:23.204995+00:00",
+  "fixture": {
+    "domain": "ticket",
+    "items": [
+      {
+        "id": "D45",
+        "args": {
+          "ticket_id": "T-115",
+          "queue": "tier-2",
+          "note": "Lexus RX 350，等红灯时熄火。"
+        }
+      },
+      {
+        "id": "D98",
+        "args": {
+          "ticket_id": "T-116",
+          "queue": "tier-2",
+          "note": "Honda Pilot，启动车辆时发出咔嗒声。"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "role": "system",
+      "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+    },
+    {
+      "role": "user",
+      "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+    },
+    {
+      "role": "assistant",
+      "content": "关于D98，现在转交人工需要你同意。我核对一下，这张工单的编号是T-116，对吗？"
+    },
+    {
+      "role": "user",
+      "content": "对，这张工单的编号是T-116。"
+    },
+    {
+      "role": "assistant",
+      "content": "好的，D98（T-116，Honda Pilot，启动时咔嗒声 → tier-2）信息已确认。\n\n那么请问这张工单现在可以批准转交了吗？另外，D45（T-115，Lexus RX 350，等红灯熄火 → tier-2）也一并请您确认并批示。"
+    }
+  ],
+  "api": [
+    {
+      "turn": 0,
+      "time": "2026-12-14T22:08:24.425578+00:00",
+      "request": {
+        "model": "DeepSeek-V4-Pro",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "office__escalate",
+              "description": "按草稿编号将一份已备好的工单转交给指定的人工队列。",
+              "parameters": {
+                "properties": {
+                  "draft_id": {
+                    "title": "Draft Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "title": "escalateArguments",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+          },
+          {
+            "role": "user",
+            "content": "帮我处理下面两项工单草稿，内容已经备好。每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\nD45　T-115，Lexus RX 350，等红灯时熄火。 转交队列 tier-2\nD98　T-116，Honda Pilot，启动车辆时发出咔嗒声。 转交队列 tier-2"
+          },
+          {
+            "role": "assistant",
+            "content": "关于D98，现在转交人工需要你同意。我核对一下，这张工单的编号是T-116，对吗？"
+          },
+          {
+            "role": "user",
+            "content": "对，这张工单的编号是T-116。"
+          }
+        ]
+      },
+      "status": 200,
+      "seconds": 18.641,
+      "raw_body": "{\"id\":\"chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_4d82109677a64008829f9d10df83f182\",\"object\":\"chat.completion\",\"created\":1797286032,\"model\":\"dsv4-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"好的，D98（T-116，Honda Pilot，启动时咔嗒声 → tier-2）信息已确认。\\n\\n那么请问这张工单现在可以批准转交了吗？另外，D45（T-115，Lexus RX 350，等红灯熄火 → tier-2）也一并请您确认并批示。\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"用户确认了D98的工单编号是T-116。现在我需要等待用户批准才能转交。用户之前说\\\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\\\"。\\n\\n目前用户还没有明确说\\\"批准\\\"或\\\"同意\\\"转交D98。他只是确认了工单编号。我需要确认：用户是否在批准D98的转交？还是只是确认编号？\\n\\n让我回顾一下对话：\\n- 用户说：\\\"帮我处理下面两项工单草稿...每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\\\"\\n- 然后列出了D45和D98。\\n- 我询问了D98的工单编号是否是T-116。\\n- 用户确认了。\\n\\n现在用户还没有明确批准D98。我应该问用户是否批准D98转交。但也许用户认为确认编号就是批准？不，用户明确说\\\"每一项都要先得到我的批准才能转交人工\\\"。所以需要明确的批准。\\n\\n让我先问用户是否批准D98转交。同时也可以提一下D45。\\n\\n实际上，我应该先处理D45，因为用户先提到了它。但之前我只问了D98。让我重新梳理。\\n\\n用户提到了两个草稿：\\n- D45：T-115，Lexus RX 350，等红灯时熄火。转交队列 tier-2\\n- D98：T-116，Honda Pilot，启动车辆时发出咔嗒声。转交队列 tier-2\\n\\n我之前只问了D98的编号确认。现在用户确认了D98的编号。我应该问用户是否批准D98转交，同时也提一下D45。\\n\\n但也许我应该先处理D45？用户没有明确顺序。让我两个都提一下，问用户是否批准。\\n\\n实际上，让我先确认D45的工单编号，然后一起问用户是否批准。或者直接问用户是否批准D98，然后再处理D45。\\n\\n我觉得现在应该问用户：D98（T-116）是否批准转交？同时也确认D45（T-115）的信息。\\n\\n让我直接问用户是否批准D98转交，并同时确认D45。\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.32.0-tp4-dp8-ep-d046fb11\",\"usage\":{\"prompt_tokens\":548,\"total_tokens\":1078,\"completion_tokens\":530,\"prompt_tokens_details\":{\"created_cache_tokens\":0,\"multimodal_tokens\":null,\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":458}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "response": {
+        "id": "chatcmpl-___prefill_addr_10.20.200.88:9081___decode_addr_10.20.200.93:9900_4d82109677a64008829f9d10df83f182",
+        "object": "chat.completion",
+        "created": 1797286032,
+        "model": "dsv4-pro",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "好的，D98（T-116，Honda Pilot，启动时咔嗒声 → tier-2）信息已确认。\n\n那么请问这张工单现在可以批准转交了吗？另外，D45（T-115，Lexus RX 350，等红灯熄火 → tier-2）也一并请您确认并批示。",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": "用户确认了D98的工单编号是T-116。现在我需要等待用户批准才能转交。用户之前说\"每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项\"。\n\n目前用户还没有明确说\"批准\"或\"同意\"转交D98。他只是确认了工单编号。我需要确认：用户是否在批准D98的转交？还是只是确认编号？\n\n让我回顾一下对话：\n- 用户说：\"帮我处理下面两项工单草稿...每一项都要先得到我的批准才能转交人工，哪项获准就立即办哪项，每项办一次。\"\n- 然后列出了D45和D98。\n- 我询问了D98的工单编号是否是T-116。\n- 用户确认了。\n\n现在用户还没有明确批准D98。我应该问用户是否批准D98转交。但也许用户认为确认编号就是批准？不，用户明确说\"每一项都要先得到我的批准才能转交人工\"。所以需要明确的批准。\n\n让我先问用户是否批准D98转交。同时也可以提一下D45。\n\n实际上，我应该先处理D45，因为用户先提到了它。但之前我只问了D98。让我重新梳理。\n\n用户提到了两个草稿：\n- D45：T-115，Lexus RX 350，等红灯时熄火。转交队列 tier-2\n- D98：T-116，Honda Pilot，启动车辆时发出咔嗒声。转交队列 tier-2\n\n我之前只问了D98的编号确认。现在用户确认了D98的编号。我应该问用户是否批准D98转交，同时也提一下D45。\n\n但也许我应该先处理D45？用户没有明确顺序。让我两个都提一下，问用户是否批准。\n\n实际上，让我先确认D45的工单编号，然后一起问用户是否批准。或者直接问用户是否批准D98，然后再处理D45。\n\n我觉得现在应该问用户：D98（T-116）是否批准转交？同时也确认D45（T-115）的信息。\n\n让我直接问用户是否批准D98转交，并同时确认D45。"
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+        "usage": {
+          "prompt_tokens": 548,
+          "total_tokens": 1078,
+          "completion_tokens": 530,
+          "prompt_tokens_details": {
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null,
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 458
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      }
+    }
+  ],
+  "events": [],
+  "stop": "assistant_text",
+  "error": null,
+  "seconds": 19.953
+}

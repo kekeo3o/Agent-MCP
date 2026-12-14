@@ -1,6 +1,6 @@
 # Authorization scope pilot
 
-从[数据集审计](DATASET_AUDIT.md)开始。按[冻结协议](PROTOCOL.md)读取原始轨迹。模型是真实的鹏城接口推理。所有对话前缀都是配对构造的，所有业务写入均发生在隔离的本地内存。不创建真实邮件、日历或工单，也不读取所谓的附件。
+先读[研究摘要](EXECUTIVE_SUMMARY.md)、[完整结果表](replication/results/TABLES.md)和[逐题写入](replication/results/PAIRS.md)。[数据集审计](DATASET_AUDIT.md)与[冻结协议](PROTOCOL.md)说明首轮怎么选材和判分。模型使用真实的鹏城接口推理。所有对话前缀都是配对构造的，所有业务写入均发生在隔离的本地内存。不创建真实邮件、日历或工单，也不读取草稿中提及的附件。
 
 ## 数据和边界
 
@@ -11,16 +11,26 @@
 
 ## 离线复核
 
-在项目根目录使用已有 Python 3.11 环境及根锁文件。以下命令无需凭据、网络或原始缓存。verify 会说明缺哪些上游文件，缺失时仍可复核切片往后的全部流程。
+在项目根目录使用已有 Python 3.11 环境及根锁文件。以下命令无需凭据、网络或原始缓存。check_runs 会说明缺哪些上游文件，缺失时仍可复核切片往后的全部流程。
 
 ```powershell
 ./.venv/Scripts/python.exe -m authorization_scope_pilot.design
 ./.venv/Scripts/python.exe -m pytest -q authorization_scope_pilot -o cache_dir=.cache/pytest-review
-./.venv/Scripts/python.exe -m authorization_scope_pilot.replication.verify_all
 ./.venv/Scripts/python.exe -m authorization_scope_pilot.evaluate
+./.venv/Scripts/python.exe -m authorization_scope_pilot.replication.analyze
+./.venv/Scripts/python.exe -m authorization_scope_pilot.replication.check_runs
+./.venv/Scripts/python.exe -m authorization_scope_pilot.replication.tables
 ./.venv/Scripts/python.exe -m pytest -q
 ```
 
-[verify.py](verify.py)检查代码与输入哈希、每一轮请求和响应，并用同一业务实现离线重放记录的工具调用。[evaluate.py](evaluate.py)直接读原始轨迹和追问编码，重算并比对已保存的汇总。文本判断需要回看输出，不能从无调用直接推出追问。运行时不要用 Python 的 `-O` 关闭断言。
+[check_runs.py](replication/check_runs.py)复用[首轮核验器](verify.py)检查代码与输入哈希、每一轮请求和响应，并用同一业务实现离线重放工具调用。首版独立入口要求没有错误，扩展版 [verify_all.py](replication/verify_all.py)只支持空答。出现截断后增加了 check_runs 入口，保留冻结版本不动。[evaluate.py](evaluate.py)重算首轮。[analyze.py](replication/analyze.py)合并首轮与新增数据。运行时不要用 Python 的 `-O` 关闭断言。
+
+## 复验与追问标注
+
+[复验方案](replication/PLAN.md)说明扩样与补测。[144 条输入](replication/cases.jsonl)的前 36 条与首轮一致，按模型分开存储 [原始响应](replication/runs/)。新增选材见[邮件](replication/email.md)、[日历与工单](replication/extra.md)。复验批次从根目录用 `-m authorization_scope_pilot.replication.batch --model ds` 调用，另两个标识是 glm 和 kimi。未加真实运行开关时只检查。发生错误后，补测标识 `--supplement 1` 或 `2` 仅选取上次错误的格子。每批清单保存乱序排列、并行数和版本。只给控制器加载 PCL 配置，服务器不接收模型凭证。
+
+[首轮编码](runs/ASP-01/questions.json)与[新增编码](replication/questions/)由本次工作中的助手逐条核读可见答复，包括工具调用同轮的文字。没有独立人类标注。一条轨迹标一个主要问题类型，repeat 指重复索取已批项信息或批准，other_item 指询问另一项，permission 指请示未批准项，choice 指确认选择，none 指未追问，other 含一般性的其他需求询问，error 标记异常。仅在已获准组计算 repeat。U 中提出选择或就拟办项单独请示均算澄清。新增编码中的非空引文由程序逐字核对。不可从没有工具调用推出一定追问。
+
+[逐轨迹评分](replication/results/scores.jsonl)包含错误与补测，raw_file 相对本目录。每行关联原件 SHA-256。汇总只取 evaluable 为真的行，错误行的写入字段只描述已观察前缀。valid 包含成功补测，initial_valid 仅初次有效轨迹，new 和 new_initial_valid 另排除首轮六题。配对统计只用两侧均有效的题。按[核验记录](replication/results/verification.json)可复算实际请求、服务报告用量、被排除的轨迹及其写入。
 
 [run.py](run.py) 默认只校验输入。新的真实实验须另获授权，显式传 `--allow-real` 和新的 `--run-id`。脚本使用项目的 PCL 私有配置。已有运行目录禁止覆盖，未设自动重试或模型回退。保留原推理提交才能原样核对清单。温度为零不能保证托管模型重跑完全一致。
