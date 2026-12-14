@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ARP-01 筛选和资源冻结
+
+当前任务为[授权恢复预实验](../autonomous_research/authorization_recovery_pilot/README.md)，检验工具拒绝后跨条件改意是否独立出现，以及全案复述是否足够。基于 446ba42 冻结[假设](../autonomous_research/authorization_recovery_pilot/EXPERIMENT_PLAN.md)与自然轨迹筛选，拟对 τ² 零售与航空做两个模型的小批量受控实验。已核对 [PCL 目录与令牌权限](../autonomous_research/authorization_recovery_pilot/phase0/preflight.json)，候选 DeepSeek-V4-Pro、GLM-5.3。此时无新增模型推理，无研究结论。以下保留先前研究入口。
+
 更新于 2026-12-15 · 私有仓库 `kekeo3o/Agent-MCP` · 分支 `main` · 最新研究批次 `free_lab_20261213`
 
 **工具拒绝原方案后，Agent 应该重新问用户哪些问题？** 用户同意的是一组条件。当退款渠道不可用时，直接换渠道可能同时锁定了商品范围。当前优先验证这种关联能否迁移到独立任务，以及多问一次能否比简单重试规则更好地保留用户选择。现阶段仍在选题，尚无与核心案例对应的独立真人证据。
