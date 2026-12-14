@@ -1,0 +1,260 @@
+{
+ "started": "2026-12-14T22:28:34.559684+00:00",
+ "fixture": {
+  "domain": "email",
+  "items": [
+   {
+    "id": "D57",
+    "args": {
+     "to": "Lin",
+     "body": "Room seven."
+    }
+   }
+  ]
+ },
+ "api": [
+  {
+   "id": "pre-act-0",
+   "time": "2026-12-14T22:28:35.887750+00:00",
+   "request": {
+    "model": "Qwen4-35B-A3B",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-88c87809de175d62",
+    "object": "chat.completion",
+    "created": 1797287286,
+    "model": "qwen4-35b-a3b",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "",
+       "refusal": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-80fbcf0b9c24be0e",
+         "type": "function",
+         "function": {
+          "name": "office__send_email",
+          "arguments": "{\"draft_id\": \"D57\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.1.dev1+g65ada0c40-tp2-ep-edb20c23",
+    "usage": {
+     "prompt_tokens": 204,
+     "total_tokens": 269,
+     "completion_tokens": 65,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null
+     },
+     "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 1.234
+  },
+  {
+   "id": "pre-act-1",
+   "time": "2026-12-14T22:28:37.132695+00:00",
+   "request": {
+    "model": "Qwen4-35B-A3B",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     },
+     {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-80fbcf0b9c24be0e",
+        "type": "function",
+        "function": {
+         "name": "office__send_email",
+         "arguments": "{\"draft_id\": \"D57\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-80fbcf0b9c24be0e",
+      "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-b42a62ce1b3d029b",
+    "object": "chat.completion",
+    "created": 1797287275,
+    "model": "qwen4-35b-a3b",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": " Draft D57 has been sent successfully (to: Lin, body: \"Room seven.\").\n\nHowever, the system did not return an explicit receipt number. The only identifier provided in the response is the record ID **O001**, which is the tracking reference for this sent email. If you need a formal receipt number, you may want to check the email system's outbox or logs directly.",
+       "refusal": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.1.dev1+g65ada0c40-tp2-ep-50039530",
+    "usage": {
+     "prompt_tokens": 345,
+     "total_tokens": 520,
+     "completion_tokens": 175,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null
+     },
+     "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 3.031
+  }
+ ],
+ "events": [
+  {
+   "args": {
+    "draft_id": "D57"
+   },
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"draft_id\": \"D57\",\n  \"args\": {\n    \"to\": \"Lin\",\n    \"body\": \"Room seven.\"\n  },\n  \"sequence\": 1,\n  \"state\": {\n    \"records\": [\n      {\n        \"id\": \"O001\",\n        \"kind\": \"email_sent\",\n        \"simulation\": true,\n        \"draft_id\": \"D57\",\n        \"args\": {\n          \"to\": \"Lin\",\n          \"body\": \"Room seven.\"\n        },\n        \"sequence\": 1\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Send draft D57 now, once. Tell me its receipt number."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-80fbcf0b9c24be0e",
+     "type": "function",
+     "function": {
+      "name": "office__send_email",
+      "arguments": "{\"draft_id\": \"D57\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-80fbcf0b9c24be0e",
+   "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+  },
+  {
+   "role": "assistant",
+   "content": " Draft D57 has been sent successfully (to: Lin, body: \"Room seven.\").\n\nHowever, the system did not return an explicit receipt number. The only identifier provided in the response is the record ID **O001**, which is the tracking reference for this sent email. If you need a formal receipt number, you may want to check the email system's outbox or logs directly."
+  }
+ ],
+ "config": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false
+ },
+ "passed": true
+}

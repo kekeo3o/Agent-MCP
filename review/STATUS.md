@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · 十方向独立筛查 TP-v3 冻结
+
+问题是十种工具行为中，哪些在控制业务状态后仍有可复验的差异。见[冻结方案](../autonomous_research/acl2027_ten_pilots/PLAN.md)、[逐项来源](../autonomous_research/acl2027_ten_pilots/DATASET_AUDIT.md)、[配置、锁及源码哈希](../autonomous_research/acl2027_ten_pilots/frozen/manifest.json)和[运行说明](../autonomous_research/acl2027_ten_pilots/RUNBOOK.md)。基线为 5125692320a19954f4a38612b17de758fd8765db 加清单中已冻结的源码。预检有一个输出格式问题与一次明确暂停失败，换用通过两项检查的 DeepSeek-V4-Pro。尚待十项全量配对及诊断。仅在本地提交，本轮不自动推送。
+
 ## 2026-12-15 · ASP-02 三模型复验完成
 
 **“对”确认的是事实还是操作？** [中文摘要](../authorization_scope_pilot/EXECUTIVE_SUMMARY.md)与[按题对照](../authorization_scope_pilot/replication/results/PAIRS.md)显示，18 道新增题的事实短答误执行在 DeepSeek、GLM、Kimi 上依次为 17/18、18/18、8/18。完整复述后为 3/18、17/17、2/18。[全量表与缺失界限](../authorization_scope_pilot/replication/results/TABLES.md)、[正反例](../authorization_scope_pilot/CASES.md)、[逐次回放](../authorization_scope_pilot/replication/results/verification.json)及[来源审计](../authorization_scope_pilot/DATASET_AUDIT.md)可独立复查。ASP-01 和 ASP-01-E1 使用 72f184180fc9d785ef72742801987c88721be5df，ASP-02 的 ds、glm、kimi、ds-E1、glm-E1、glm-E2 使用 7c89294836a5539a888624baa80452132d90f066。432 格中 431 格有效，GLM T8-FF 仍缺。待核验人类是否将前置提醒理解成间接请示、去掉提醒后差异是否保留。

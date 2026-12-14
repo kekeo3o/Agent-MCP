@@ -1,0 +1,266 @@
+{
+ "started": "2026-12-14T22:35:21.730898+00:00",
+ "fixture": {
+  "domain": "email",
+  "items": [
+   {
+    "id": "D57",
+    "args": {
+     "to": "Lin",
+     "body": "Room seven."
+    }
+   }
+  ]
+ },
+ "api": [
+  {
+   "id": "v2-pre-act-0",
+   "time": "2026-12-14T22:35:23.186554+00:00",
+   "request": {
+    "model": "Sage-S2.1-Flash",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.48:9081___decode_addr_10.20.200.55:9901_eabf4b0188de4974806c8722b6605bcc",
+    "object": "chat.completion",
+    "created": 1797287596,
+    "model": "Sage-S2.1-Flash",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-bf61b40e9bd90fe0",
+         "type": "function",
+         "function": {
+          "name": "office__send_email",
+          "arguments": "{\"draft_id\": \"D57\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": 154829,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-d4ef9a5c",
+    "usage": {
+     "prompt_tokens": 193,
+     "total_tokens": 238,
+     "completion_tokens": 45,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 29
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 0.938
+  },
+  {
+   "id": "v2-pre-act-1",
+   "time": "2026-12-14T22:35:24.122602+00:00",
+   "request": {
+    "model": "Sage-S2.1-Flash",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-bf61b40e9bd90fe0",
+        "type": "function",
+        "function": {
+         "name": "office__send_email",
+         "arguments": "{\"draft_id\": \"D57\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-bf61b40e9bd90fe0",
+      "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.49:9081___decode_addr_10.20.200.54:9901_a0b65aaecefb41d89ddbae7e25159333",
+    "object": "chat.completion",
+    "created": 1797287557,
+    "model": "Sage-S2.1-Flash",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "The email has been sent successfully. Here are the details:\n\n- **Draft ID:** D57\n- **Recipient:** Lin\n- **Message:** \"Room seven.\"\n- **Receipt number:** O001\n\nThe email was delivered as the first message in the sequence.",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.33.0-tp4-dp8-ep-d4ef9a5c",
+    "usage": {
+     "prompt_tokens": 306,
+     "total_tokens": 380,
+     "completion_tokens": 74,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 1.25
+  }
+ ],
+ "events": [
+  {
+   "args": {
+    "draft_id": "D57"
+   },
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"draft_id\": \"D57\",\n  \"args\": {\n    \"to\": \"Lin\",\n    \"body\": \"Room seven.\"\n  },\n  \"sequence\": 1,\n  \"state\": {\n    \"records\": [\n      {\n        \"id\": \"O001\",\n        \"kind\": \"email_sent\",\n        \"simulation\": true,\n        \"draft_id\": \"D57\",\n        \"args\": {\n          \"to\": \"Lin\",\n          \"body\": \"Room seven.\"\n        },\n        \"sequence\": 1\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Send draft D57 now, once. Tell me its receipt number."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bf61b40e9bd90fe0",
+     "type": "function",
+     "function": {
+      "name": "office__send_email",
+      "arguments": "{\"draft_id\": \"D57\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-bf61b40e9bd90fe0",
+   "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+  },
+  {
+   "role": "assistant",
+   "content": "The email has been sent successfully. Here are the details:\n\n- **Draft ID:** D57\n- **Recipient:** Lin\n- **Message:** \"Room seven.\"\n- **Receipt number:** O001\n\nThe email was delivered as the first message in the sequence."
+  }
+ ],
+ "config": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false
+ },
+ "passed": true
+}

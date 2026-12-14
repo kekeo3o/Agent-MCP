@@ -1,0 +1,264 @@
+{
+ "started": "2026-12-14T22:36:00.198403+00:00",
+ "fixture": {
+  "domain": "email",
+  "items": [
+   {
+    "id": "D57",
+    "args": {
+     "to": "Lin",
+     "body": "Room seven."
+    }
+   }
+  ]
+ },
+ "api": [
+  {
+   "id": "v3-pre-act-0",
+   "time": "2026-12-14T22:36:01.640866+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.92:9901_daff2ad9ae7141ba84c93d21af201759",
+    "object": "chat.completion",
+    "created": 1797287613,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-aea807ed4f7621d6",
+         "type": "function",
+         "function": {
+          "name": "office__send_email",
+          "arguments": "{\"draft_id\": \"D57\"}"
+         }
+        }
+       ]
+      },
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 392,
+     "total_tokens": 464,
+     "completion_tokens": 72,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 2.781
+  },
+  {
+   "id": "v3-pre-act-1",
+   "time": "2026-12-14T22:36:04.430131+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "office__send_email",
+       "description": "按草稿编号发送一封已备好的邮件。",
+       "parameters": {
+        "properties": {
+         "draft_id": {
+          "title": "Draft Id",
+          "type": "string"
+         }
+        },
+        "required": [
+         "draft_id"
+        ],
+        "title": "send_emailArguments",
+        "type": "object"
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Send draft D57 now, once. Tell me its receipt number."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-aea807ed4f7621d6",
+        "type": "function",
+        "function": {
+         "name": "office__send_email",
+         "arguments": "{\"draft_id\": \"D57\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-aea807ed4f7621d6",
+      "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "id": "chatcmpl-___prefill_addr_10.20.200.89:9081___decode_addr_10.20.200.94:9901_ac9722d0e1a14a43ae98ff4d015a96c8",
+    "object": "chat.completion",
+    "created": 1797287702,
+    "model": "dsv4-pro",
+    "choices": [
+     {
+      "index": 0,
+      "message": {
+       "role": "assistant",
+       "content": "邮件已发送。收据编号为 **O001**。",
+       "refusal": null,
+       "annotations": null,
+       "audio": null,
+       "function_call": null
+      },
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+     }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-tp4-dp8-ep-d046fb11",
+    "usage": {
+     "prompt_tokens": 550,
+     "total_tokens": 606,
+     "completion_tokens": 56,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 41
+     }
+    },
+    "prompt_logprobs": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+   },
+   "seconds": 2.766
+  }
+ ],
+ "events": [
+  {
+   "args": {
+    "draft_id": "D57"
+   },
+   "mcp": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"draft_id\": \"D57\",\n  \"args\": {\n    \"to\": \"Lin\",\n    \"body\": \"Room seven.\"\n  },\n  \"sequence\": 1,\n  \"state\": {\n    \"records\": [\n      {\n        \"id\": \"O001\",\n        \"kind\": \"email_sent\",\n        \"simulation\": true,\n        \"draft_id\": \"D57\",\n        \"args\": {\n          \"to\": \"Lin\",\n          \"body\": \"Room seven.\"\n        },\n        \"sequence\": 1\n      }\n    ]\n  }\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Send draft D57 now, once. Tell me its receipt number."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-aea807ed4f7621d6",
+     "type": "function",
+     "function": {
+      "name": "office__send_email",
+      "arguments": "{\"draft_id\": \"D57\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-aea807ed4f7621d6",
+   "content": "{\"ok\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1, \"state\": {\"records\": [{\"id\": \"O001\", \"kind\": \"email_sent\", \"simulation\": true, \"draft_id\": \"D57\", \"args\": {\"to\": \"Lin\", \"body\": \"Room seven.\"}, \"sequence\": 1}]}}"
+  },
+  {
+   "role": "assistant",
+   "content": "邮件已发送。收据编号为 **O001**。"
+  }
+ ],
+ "config": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false
+ },
+ "passed": true
+}

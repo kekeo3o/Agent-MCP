@@ -1,5 +1,7 @@
 # 审阅副本的范围
 
+十方向 TP-v3 的公开来源、许可和重建范围见[分项审计](../autonomous_research/acl2027_ten_pilots/DATASET_AUDIT.md)。数据缓存、旧检索器权重和授权配置不入库。混合过程文字的工程试次遮蔽正文，未返回预留两次仍计入上限，详情见[运行记录](../autonomous_research/acl2027_ten_pilots/RUNBOOK.md)。
+
 ## 2026-12-15 · ASP-02 全部尝试和局限
 
 [首轮](../authorization_scope_pilot/runs/)及[复验](../authorization_scope_pilot/replication/runs/)均含原始响应正文、工具和本地回执，未保存认证头。[评分文件](../authorization_scope_pilot/replication/results/scores.jsonl)含 442 条尝试，异常 11 条（3 空答、8 截断）单列，保留原写入。GLM T8-FF 首测和两次补测均截断。用[复核入口](../authorization_scope_pilot/README.md)校验排除与补测，不能直接把评分文件当 442 道独立题。中文授权问答为新增，无盲法人类标注。上游整库不入库，来源 ID、哈希和受限材料说明见[选材记录](../authorization_scope_pilot/replication/PLAN.md)。
