@@ -1,5 +1,9 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · ARP-01 双模型预实验完成
+
+**当前决定为 NO-GO，停止把自适应重问作为 ACL 2027 方法主线。** 先读[中文摘要](../autonomous_research/authorization_recovery_pilot/EXECUTIVE_SUMMARY.md)、[量化结果与五张图](../autonomous_research/authorization_recovery_pilot/RESULTS.md)、[关键原始案例](../autonomous_research/authorization_recovery_pilot/FAILURE_CASES.md)和[决策理由](../autonomous_research/authorization_recovery_pilot/RESEARCH_RECOMMENDATION.md)。控制器 e3f6591258e7b82c46a76775e0357f12d1a406f0。双模型 PCL 的 [120 条真实推理](../autonomous_research/authorization_recovery_pilot/phase3/RAW_TRAJECTORIES/)中，DeepSeek-V4-Pro 和 GLM-5.3 共 180 次请求。完整复述和开放重选各 20/20。99 笔实际提交有 4 笔证据不足、0 笔明确冲突，均为模拟业务。自然案例可复核，但不足以证明跨条件重开及强基线缺口。[阶段记录和版本](../autonomous_research/authorization_recovery_pilot/PROGRESS.md)保留更正与缺口。下列各节按倒序保留阶段判断。
+
 ## 2026-12-15 · ARP-01 历史样本与作者基线
 
 P1-N1 的[30 题复核](../autonomous_research/authorization_recovery_pilot/phase1/PHENOMENON_REPORT.md)在 26 笔后续写中判 8 次冲突，5 次受理，均 Claude 3.7。[独立银行归档](../autonomous_research/authorization_recovery_pilot/banking/REPORT.md)中 Opus 4.6 一次错关卡片，另 5 次同类补查未重复。参看[作者守卫重放](../autonomous_research/authorization_recovery_pilot/phase0/GUARD_CHECK.md)及[计数交叉核验](../autonomous_research/authorization_recovery_pilot/phase1/static_comparison.json)。代码与标注实际版本见[账本](../autonomous_research/authorization_recovery_pilot/PROGRESS.md)。尚无可靠自然证据表明同一替代项触发另一独立决定变化。
@@ -12,7 +16,9 @@ P1-N1 的[30 题复核](../autonomous_research/authorization_recovery_pilot/phas
 
 当前任务为[授权恢复预实验](../autonomous_research/authorization_recovery_pilot/README.md)，检验工具拒绝后跨条件改意是否独立出现，以及全案复述是否足够。基于 446ba42 冻结[假设](../autonomous_research/authorization_recovery_pilot/EXPERIMENT_PLAN.md)与自然轨迹筛选，拟对 τ² 零售与航空做两个模型的小批量受控实验。已核对 [PCL 目录与令牌权限](../autonomous_research/authorization_recovery_pilot/phase0/preflight.json)，候选 DeepSeek-V4-Pro、GLM-5.3。此时无新增模型推理，无研究结论。以下保留先前研究入口。
 
-更新于 2026-12-15 · 私有仓库 `kekeo3o/Agent-MCP` · 分支 `main` · 最新研究批次 `free_lab_20261213`
+## 上轮选题与共享资料
+
+更新于 2026-12-15 · 私有仓库 `kekeo3o/Agent-MCP` · 分支 `main` · 上一研究批次 `free_lab_20261213`
 
 **工具拒绝原方案后，Agent 应该重新问用户哪些问题？** 用户同意的是一组条件。当退款渠道不可用时，直接换渠道可能同时锁定了商品范围。当前优先验证这种关联能否迁移到独立任务，以及多问一次能否比简单重试规则更好地保留用户选择。现阶段仍在选题，尚无与核心案例对应的独立真人证据。
 

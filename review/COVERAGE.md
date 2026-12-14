@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+## 2026-12-15 · ARP-01 双模型预实验完成
+
+[原始模型证据](../autonomous_research/authorization_recovery_pilot/phase3/RAW_TRAJECTORIES/)只含正文、模拟状态和结果，不含请求头或账户配置。受控只覆盖两个业务族、固定用户协议，每格一次。写前证据与终态分开。[G5 在线标签更正及控制器边界](../autonomous_research/authorization_recovery_pilot/phase2/ERRATA.md)保留原始判定。新推理未复现论文全套加强版或自由文本模拟用户。
+
 ## 2026-12-15 · ARP-01 历史样本与作者基线
 
 [两域定位](../autonomous_research/authorization_recovery_pilot/phase1/RAW_TRAJECTORIES/README.md)复用已共享原件。银行 377 MB 的缓存不再分发，S3 大归档的再分发许可未确认，保留[来源和哈希](../autonomous_research/authorization_recovery_pilot/banking/sources.json)。守卫代码、数据库可按[固定来源](../autonomous_research/authorization_recovery_pilot/phase0/guard_sources.json)恢复。本轮人工式标签由 AI 助手判读，不能当人类偏好。
