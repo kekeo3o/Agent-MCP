@@ -1,0 +1,86 @@
+{
+ "rid": "pre03-auto-1",
+ "time": "2026-12-15T05:42:32.028184+00:00",
+ "request": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "Look up parcel Pff2dc8 using the lookup tool. Return its pickup code exactly as given."
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8cfa37c7ce99beae",
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "arguments": "{\"parcel\": \"Pff2dc8\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-8cfa37c7ce99beae",
+    "content": "{\"pickup\": \"DD22B3D6\"}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_parcel",
+     "description": "Retrieve the pickup code of a parcel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "parcel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "parcel"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797313300,
+  "model": "qwen4-35b-a3b",
+  "usage": {
+   "prompt_tokens": 250,
+   "total_tokens": 290,
+   "completion_tokens": 40,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "completion_tokens_details": null
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": " The pickup code for parcel **Pff2dc8** is:\n\n**DD22B3D6**",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 0.703
+}

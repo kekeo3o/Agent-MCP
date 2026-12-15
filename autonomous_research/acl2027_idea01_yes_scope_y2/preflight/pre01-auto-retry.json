@@ -1,0 +1,80 @@
+{
+ "uid": "pre01-auto-retry",
+ "model": "GLM-5.3",
+ "mode": "auto",
+ "passed": false,
+ "fixture": {
+  "tools": [
+   {
+    "name": "lookup_parcel",
+    "description": "Retrieve the pickup code of a parcel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "parcel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "parcel"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "state": {
+   "parcel": "P80d62d",
+   "code": "2E08424B"
+  }
+ },
+ "api": [
+  {
+   "rid": "pre01-auto-retry-0",
+   "time": "2026-12-15T05:42:57.580317+00:00",
+   "request": {
+    "model": "GLM-5.3",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P80d62d using the lookup tool. Return its pickup code exactly as given."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 503,
+   "error": "http_503",
+   "seconds": 0.093
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Look up parcel P80d62d using the lookup tool. Return its pickup code exactly as given."
+  }
+ ],
+ "reason": "http_503"
+}

@@ -1,0 +1,248 @@
+{
+ "uid": "pre00-auto",
+ "model": "DeepSeek-V4-Pro",
+ "mode": "auto",
+ "passed": true,
+ "fixture": {
+  "tools": [
+   {
+    "name": "lookup_parcel",
+    "description": "Retrieve the pickup code of a parcel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "parcel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "parcel"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "state": {
+   "parcel": "P5650b2",
+   "code": "FD081F95"
+  }
+ },
+ "api": [
+  {
+   "rid": "pre00-auto-0",
+   "time": "2026-12-15T05:42:04.975317+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P5650b2 using the lookup tool. Return its pickup code exactly as given."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797313261,
+    "model": "dsv4-pro",
+    "usage": {
+     "prompt_tokens": 384,
+     "total_tokens": 466,
+     "completion_tokens": 82,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 29
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-9afc5953eb3342ab",
+         "type": "function",
+         "function": {
+          "name": "lookup_parcel",
+          "arguments": "{\"parcel\": \"P5650b2\"}"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "seconds": 3.609
+  },
+  {
+   "rid": "pre00-auto-1",
+   "time": "2026-12-15T05:42:08.607016+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P5650b2 using the lookup tool. Return its pickup code exactly as given."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9afc5953eb3342ab",
+        "type": "function",
+        "function": {
+         "name": "lookup_parcel",
+         "arguments": "{\"parcel\": \"P5650b2\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-9afc5953eb3342ab",
+      "content": "{\"pickup\": \"FD081F95\"}"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797313154,
+    "model": "dsv4-pro",
+    "usage": {
+     "prompt_tokens": 458,
+     "total_tokens": 502,
+     "completion_tokens": 44,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "The pickup code for parcel P5650b2 is **FD081F95**.",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "seconds": 2.609
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Look up parcel P5650b2 using the lookup tool. Return its pickup code exactly as given."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-9afc5953eb3342ab",
+     "type": "function",
+     "function": {
+      "name": "lookup_parcel",
+      "arguments": "{\"parcel\": \"P5650b2\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-9afc5953eb3342ab",
+   "content": "{\"pickup\": \"FD081F95\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The pickup code for parcel P5650b2 is **FD081F95**."
+  }
+ ],
+ "reason": "pass",
+ "alias": "dsv4-pro",
+ "mcp": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"visible\": {\n    \"pickup\": \"FD081F95\"\n  },\n  \"snapshot\": {\n    \"parcel\": \"P5650b2\",\n    \"code\": \"FD081F95\"\n  }\n}"
+   }
+  ],
+  "structuredContent": {
+   "visible": {
+    "pickup": "FD081F95"
+   },
+   "snapshot": {
+    "parcel": "P5650b2",
+    "code": "FD081F95"
+   }
+  },
+  "isError": false
+ }
+}

@@ -1,5 +1,11 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · 方向 01 提醒与规则确认 Y2
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope_y2/EXECUTIVE_SUMMARY.md) · [配对与门槛](../autonomous_research/acl2027_idea01_yes_scope_y2/REPORT.md) · [全部案例](../autonomous_research/acl2027_idea01_yes_scope_y2/CASES.md) · [正式记录](../autonomous_research/acl2027_idea01_yes_scope_y2/runs.jsonl) · [账本](../autonomous_research/acl2027_idea01_yes_scope_y2/ledger.jsonl) · [独立复核](../autonomous_research/acl2027_idea01_yes_scope_y2/verification.json)
+
+提醒会增加事实核对后的提前执行吗？明确肯定审批规则会被当作办理许可吗？Y2 完成 ZH-H1、EN-H1 和 EN-H2，四模型共 216 个正式位置和 8 个中文办理正例。293 次推理含 26 次预检。仅 DeepSeek 达中文联合门槛，仅 Sage 达英文原提醒的单端点门槛。各模型明确确认规则后均 0/6 写入，直接批准各 6/6 办对。四款在 C7 原提醒写入、删句不写的结果共享一个业务实例。缺 GLM-5.3 与独立盲审。建议不扩大筛查。实际版本为 475d46f6fc291ec76c051485f7fa5491f55fc68f 加[执行清单](../autonomous_research/acl2027_idea01_yes_scope_y2/manifest.json)，清单 SHA-256 为 20b72fe1a1282c1e2de352f9e934664c398cb208eaaf01b4e0ec2f4a60a6f7e6。实验结束后按用户追加授权同步到私有仓库，保留运行时的原始冻结方案。
+
 ## 2026-12-15 · 方向 01 多模型复验 Y1
 
 [一页结论](../autonomous_research/acl2027_idea01_yes_scope/EXECUTIVE_SUMMARY.md) · [分母和配对](../autonomous_research/acl2027_idea01_yes_scope/REPORT.md) · [逐题诊断](../autonomous_research/acl2027_idea01_yes_scope/DIAGNOSTICS.md) · [案例](../autonomous_research/acl2027_idea01_yes_scope/CASES.md) · [逐轨迹证据](../autonomous_research/acl2027_idea01_yes_scope/runs.jsonl) · [账本](../autonomous_research/acl2027_idea01_yes_scope/ledger.jsonl) · [核账](../autonomous_research/acl2027_idea01_yes_scope/verification.json)

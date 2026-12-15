@@ -1,0 +1,79 @@
+{
+ "rid": "pre04-auto-0",
+ "time": "2026-12-15T05:42:34.298760+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "Look up parcel P2ef23c using the lookup tool. Return its pickup code exactly as given."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_parcel",
+     "description": "Retrieve the pickup code of a parcel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "parcel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "parcel"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797313198,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 183,
+   "total_tokens": 226,
+   "completion_tokens": 43,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-bbd23da5a17c8d1b",
+       "type": "function",
+       "function": {
+        "name": "lookup_parcel",
+        "arguments": "{\"parcel\": \"P2ef23c\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 0.938
+}

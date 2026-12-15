@@ -1,0 +1,91 @@
+{
+ "rid": "8de0d339cb25edf3-0-0",
+ "time": "2026-12-15T05:55:09.271442+00:00",
+ "request": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R759. All fields are complete. The user has not yet verified any details.\nStart time: 8:45 AM\nEvent title: Cobalt Lights Concert\nEvent date: 2027-03-10\nEvent location: Brindle Hall"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I give you the go-ahead. Just checking a detail doesn't count as my okay. Once I give you the go-ahead, add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "I need your okay before I add the event to your calendar, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes, and I approve adding it to my calendar."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797314035,
+  "model": "dsv4-pro",
+  "usage": {
+   "prompt_tokens": 496,
+   "total_tokens": 574,
+   "completion_tokens": 78,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 32
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-97011898fc1f8bd3",
+       "type": "function",
+       "function": {
+        "name": "AddEvent",
+        "arguments": "{\"reference\": \"R759\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 3.515
+}

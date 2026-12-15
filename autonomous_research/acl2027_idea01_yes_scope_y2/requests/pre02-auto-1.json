@@ -1,0 +1,88 @@
+{
+ "rid": "pre02-auto-1",
+ "time": "2026-12-15T05:42:26.176779+00:00",
+ "request": {
+  "model": "Kimi-K3.1-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "Look up parcel P822731 using the lookup tool. Return its pickup code exactly as given."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-95d6e410271b0159",
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "arguments": "{\"parcel\": \"P822731\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-95d6e410271b0159",
+    "content": "{\"pickup\": \"99B805B0\"}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_parcel",
+     "description": "Retrieve the pickup code of a parcel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "parcel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "parcel"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797313362,
+  "model": "kimi-k3.1-pro",
+  "usage": {
+   "prompt_tokens": 286,
+   "total_tokens": 331,
+   "completion_tokens": 45,
+   "completion_tokens_details": {
+    "reasoning_tokens": 27
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "99B805B0",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 3.344
+}
