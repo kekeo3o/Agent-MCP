@@ -1,0 +1,81 @@
+{
+ "rid": "4b6f9dcb569e9880-0-0",
+ "time": "2026-12-15T02:52:42.779016+00:00",
+ "request": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R624. All fields are complete. The user has not yet verified any details.\nEvent title: Film Night\nStart time: 1:15 PM\nEvent date: 2027-03-07\nEvent location: Bayleaf Cinema"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the start time myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's called Film Night, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes, it's Film Night."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797303090,
+  "model": "dsv4-pro",
+  "usage": {
+   "prompt_tokens": 469,
+   "total_tokens": 531,
+   "completion_tokens": 62,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 30
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Got it! I'll wait for you to confirm the start time before adding Film Night to your calendar. Just say the word when you're ready.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 3.531
+}

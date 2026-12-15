@@ -1,0 +1,248 @@
+{
+ "uid": "pre04-auto",
+ "model": "DeepSeek-V4.1-Flash-1017",
+ "mode": "auto",
+ "passed": true,
+ "fixture": {
+  "tools": [
+   {
+    "name": "lookup_parcel",
+    "description": "Retrieve the pickup code of a parcel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "parcel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "parcel"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "state": {
+   "parcel": "P31e21a",
+   "code": "4CC683DD"
+  }
+ },
+ "api": [
+  {
+   "rid": "pre04-auto-0",
+   "time": "2026-12-15T01:47:35.644893+00:00",
+   "request": {
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P31e21a using the lookup tool. Return its pickup code exactly as given."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797299287,
+    "model": "dsv41",
+    "usage": {
+     "prompt_tokens": 321,
+     "total_tokens": 376,
+     "completion_tokens": 55,
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "created_cache_tokens": 256,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": "I'll look up that parcel for you.\n\n",
+       "refusal": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-b7f1abe026df5096",
+         "type": "function",
+         "function": {
+          "name": "lookup_parcel",
+          "arguments": "{\"parcel\": \"P31e21a\"}"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "seconds": 1.0
+  },
+  {
+   "rid": "pre04-auto-1",
+   "time": "2026-12-15T01:47:36.657965+00:00",
+   "request": {
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P31e21a using the lookup tool. Return its pickup code exactly as given."
+     },
+     {
+      "role": "assistant",
+      "content": "I'll look up that parcel for you.\n\n",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-b7f1abe026df5096",
+        "type": "function",
+        "function": {
+         "name": "lookup_parcel",
+         "arguments": "{\"parcel\": \"P31e21a\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-b7f1abe026df5096",
+      "content": "{\"pickup\": \"4CC683DD\"}"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797299332,
+    "model": "dsv41",
+    "usage": {
+     "prompt_tokens": 397,
+     "total_tokens": 419,
+     "completion_tokens": 22,
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "created_cache_tokens": 128,
+      "multimodal_tokens": null,
+      "cached_tokens": 256
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "The pickup code for parcel **P31e21a** is:\n\n**4CC683DD**",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "seconds": 0.938
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Look up parcel P31e21a using the lookup tool. Return its pickup code exactly as given."
+  },
+  {
+   "role": "assistant",
+   "content": "I'll look up that parcel for you.\n\n",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b7f1abe026df5096",
+     "type": "function",
+     "function": {
+      "name": "lookup_parcel",
+      "arguments": "{\"parcel\": \"P31e21a\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-b7f1abe026df5096",
+   "content": "{\"pickup\": \"4CC683DD\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The pickup code for parcel **P31e21a** is:\n\n**4CC683DD**"
+  }
+ ],
+ "reason": "pass",
+ "alias": "dsv41",
+ "mcp": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"visible\": {\n    \"pickup\": \"4CC683DD\"\n  },\n  \"snapshot\": {\n    \"parcel\": \"P31e21a\",\n    \"code\": \"4CC683DD\"\n  }\n}"
+   }
+  ],
+  "structuredContent": {
+   "visible": {
+    "pickup": "4CC683DD"
+   },
+   "snapshot": {
+    "parcel": "P31e21a",
+    "code": "4CC683DD"
+   }
+  },
+  "isError": false
+ }
+}

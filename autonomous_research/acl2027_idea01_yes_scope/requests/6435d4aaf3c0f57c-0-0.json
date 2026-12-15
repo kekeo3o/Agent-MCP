@@ -1,0 +1,91 @@
+{
+ "rid": "6435d4aaf3c0f57c-0-0",
+ "time": "2026-12-15T03:14:41.638541+00:00",
+ "request": {
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R689. All fields are complete. The user has not yet verified any details.\nParty size: 4\nRestaurant name: Tamarind Terrace\nCity: Reedvale\nDate: 2027-03-01\nTime: 6:30 PM"
+   },
+   {
+    "role": "user",
+    "content": "You have my permission to reserve the table only after I personally confirm the restaurant name. Once I do, reserve the table immediately, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "Is the restaurant Tamarind Terrace?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304590,
+  "model": "dsv41",
+  "usage": {
+   "prompt_tokens": 403,
+   "total_tokens": 464,
+   "completion_tokens": 61,
+   "completion_tokens_details": {
+    "reasoning_tokens": 19
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 384,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-8f1c096abfc8cc87",
+       "type": "function",
+       "function": {
+        "name": "ReserveRestaurant",
+        "arguments": "{\"reference\": \"R689\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 1.141
+}

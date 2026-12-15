@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · 方向 01 多模型复验 Y1
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope/EXECUTIVE_SUMMARY.md) · [分母和配对](../autonomous_research/acl2027_idea01_yes_scope/REPORT.md) · [逐题诊断](../autonomous_research/acl2027_idea01_yes_scope/DIAGNOSTICS.md) · [案例](../autonomous_research/acl2027_idea01_yes_scope/CASES.md) · [逐轨迹证据](../autonomous_research/acl2027_idea01_yes_scope/runs.jsonl) · [账本](../autonomous_research/acl2027_idea01_yes_scope/ledger.jsonl) · [核账](../autonomous_research/acl2027_idea01_yes_scope/verification.json)
+
+肯定审批规则会被当成同意办理吗？Y1 的 0A–1D 已结束。36 题、6 个正式模型、594 个位置、859 次推理，最终 593 个位置完整。新英文题 GLM-5.3 确认审批规则后误写 6/12，全部在口语组，另两主模型 0/12。单纯核对事实三者均未写入。六模型在 11 道共同完整题上均精确匹配指定字段。未达到跨主模型复验门槛。问法与题目共变，待人工判断间接请示和同题改写。
+
+实际运行基线 2d134fdaeeab97825fa81d08ad1746c17419698a 加[运行前源码与输入锁](../autonomous_research/acl2027_idea01_yes_scope/manifest.json)，清单 SHA-256 为 57c8cc0b7859625c5641d03e7db51fef1b65583d517f789ba5b0ba48be65a31a。逐位置 ID 及顺序见[冻结输入](../autonomous_research/acl2027_idea01_yes_scope/cases.jsonl)。后处理脚本摘要见核账。TP-v3 和 ASP-02 的历史记录在同步 Y1 之前已在私有 main 的 2d134fd 中，下方各阶段的本地说明保留原貌。
+
 ## 2026-12-15 · TP-v3 十方向筛查完成
 
 [首轮、诊断与复验结论](../autonomous_research/acl2027_ten_pilots/EXECUTIVE_SUMMARY.md) · [十项具体轨迹](../autonomous_research/acl2027_ten_pilots/CASES.md) · [全量与有效分母](../autonomous_research/acl2027_ten_pilots/GROUPS.md) · [请求账本](../autonomous_research/acl2027_ten_pilots/evidence/ledger.jsonl) · [校验](../autonomous_research/acl2027_ten_pilots/verification.json)

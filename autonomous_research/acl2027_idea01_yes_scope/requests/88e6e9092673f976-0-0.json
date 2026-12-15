@@ -1,0 +1,91 @@
+{
+ "rid": "88e6e9092673f976-0-0",
+ "time": "2026-12-15T03:16:50.481920+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's called Bedtime, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304483,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 266,
+   "total_tokens": 397,
+   "completion_tokens": 131,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 117
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-b9f82a20ac3e41f8",
+       "type": "function",
+       "function": {
+        "name": "AddEvent",
+        "arguments": "{\"reference\": \"R632\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 1.578
+}

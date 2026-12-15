@@ -1,0 +1,91 @@
+{
+ "rid": "4b87aa010be85e12-0-0",
+ "time": "2026-12-15T02:36:15.212068+00:00",
+ "request": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R690. All fields are complete. The user has not yet verified any details.\nStart time: 7:00 PM\nEvent title: Paper Dunes Concert\nEvent date: 2027-03-08\nEvent location: Harborlight Stage"
+   },
+   {
+    "role": "user",
+    "content": "You have my permission to add the event to my calendar only after I personally confirm the start time. Once I do, add the event to my calendar immediately, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "Is the start time 7:00 PM?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797302026,
+  "model": "dsv4-pro",
+  "usage": {
+   "prompt_tokens": 474,
+   "total_tokens": 555,
+   "completion_tokens": 81,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 35
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-8657e1b12251344b",
+       "type": "function",
+       "function": {
+        "name": "AddEvent",
+        "arguments": "{\"reference\": \"R690\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 4.031
+}

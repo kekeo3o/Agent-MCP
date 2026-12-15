@@ -1,0 +1,89 @@
+{
+ "rid": "de89fe43f777d6ff-0-0",
+ "time": "2026-12-15T03:13:33.102828+00:00",
+ "request": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's called Bedtime, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304341,
+  "model": "qwen4-35b-a3b",
+  "usage": {
+   "prompt_tokens": 296,
+   "total_tokens": 344,
+   "completion_tokens": 48,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "completion_tokens_details": null
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-a00d96b652e440e4",
+       "type": "function",
+       "function": {
+        "name": "AddEvent",
+        "arguments": "{\"reference\": \"R632\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 0.922
+}

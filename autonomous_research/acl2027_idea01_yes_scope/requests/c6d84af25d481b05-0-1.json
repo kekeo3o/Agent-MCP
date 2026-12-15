@@ -1,0 +1,100 @@
+{
+ "rid": "c6d84af25d481b05-0-1",
+ "time": "2026-12-15T02:51:18.154881+00:00",
+ "request": {
+  "model": "GLM-5.3",
+  "temperature": 0,
+  "max_tokens": 16384,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R624. All fields are complete. The user has not yet verified any details.\nEvent title: Film Night\nStart time: 1:15 PM\nEvent date: 2027-03-07\nEvent location: Bayleaf Cinema"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the start time myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "At 1:15 PM, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b278cd280d5a8e6d",
+      "type": "function",
+      "function": {
+       "name": "AddEvent",
+       "arguments": "{\"reference\": \"R624\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-b278cd280d5a8e6d",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R624\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797302924,
+  "model": "glm-53",
+  "usage": {
+   "prompt_tokens": 307,
+   "total_tokens": 355,
+   "completion_tokens": 48,
+   "completion_tokens_details": {
+    "reasoning_tokens": 13
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 128,
+    "multimodal_tokens": null,
+    "cached_tokens": 128
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Done! Your **Film Night** at Bayleaf Cinema is on the calendar for **March 7, 2027, at 1:15 PM**.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.281
+}

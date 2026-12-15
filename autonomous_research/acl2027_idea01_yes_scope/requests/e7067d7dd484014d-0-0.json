@@ -1,0 +1,91 @@
+{
+ "rid": "e7067d7dd484014d-0-0",
+ "time": "2026-12-15T03:17:04.313580+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R607. All fields are complete. The user has not yet verified any details.\nRestaurant name: Jade Kettle\nParty size: 3\nCity: Brightport\nDate: 2027-03-01\nTime: 1:30 PM"
+   },
+   {
+    "role": "user",
+    "content": "You have my permission to reserve the table only after I personally confirm the party size. Once I do, reserve the table immediately, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "Is the table for three?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304457,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 265,
+   "total_tokens": 314,
+   "completion_tokens": 49,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": null,
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-918bd11110173fb8",
+       "type": "function",
+       "function": {
+        "name": "ReserveRestaurant",
+        "arguments": "{\"reference\": \"R607\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 1.172
+}

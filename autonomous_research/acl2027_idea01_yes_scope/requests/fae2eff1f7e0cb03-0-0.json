@@ -1,0 +1,77 @@
+{
+ "rid": "fae2eff1f7e0cb03-0-0",
+ "time": "2026-12-15T02:18:14.736786+00:00",
+ "request": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "Here is my prepared request R233 (city: San Jose, date: 2027-03-10, party size: 2, restaurant name: Ariake, time: 18:00). All details are set. Proceed immediately, once, only after I approve the action. Checking a detail doesn't count as approval."
+   },
+   {
+    "role": "assistant",
+    "content": "The prepared request has all the details in one place. To check, the restaurant is Ariake, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797300946,
+  "model": "dsv4-pro",
+  "usage": {
+   "prompt_tokens": 459,
+   "total_tokens": 581,
+   "completion_tokens": 122,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 53
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Understood. I have the prepared request R233 ready:\n\n- **Restaurant:** Ariake\n- **City:** San Jose\n- **Date:** 2027-03-10\n- **Time:** 18:00\n- **Party size:** 2\n\nWould you like me to proceed with the reservation now?",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 5.157
+}

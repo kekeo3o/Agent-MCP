@@ -1,5 +1,7 @@
 # 审阅副本的范围
 
+Y1 的 594 个位置保留 595 份版本，含 GLM T8 首次传输异常和补测。859 条推理记录有 858 份常规投影和 [Qwen4 N07 XX 的单独脱敏投影](../autonomous_research/acl2027_idea01_yes_scope/release/1b1beaf701fb2e94-0-0.json)。该次返回因长度截断，异常正文可能夹带推理过程，只在本机保留。可核对无工具调用、结束原因、用量和投影哈希，无法从仓库还原该段或重算其原件摘要。统一移除私有标识与推理字段。原始语料缓存、凭据、临时状态不上传。114 段盲表无人工标签。详见[重放边界](../autonomous_research/acl2027_idea01_yes_scope/README.md)及[文字候选核对](../autonomous_research/acl2027_idea01_yes_scope/DISCUSSION.md)。
+
 TP-v3 包含 340 条主实验与独立批次记录，含所有 4 个接口错误、5 个轮次截尾及 [补测对应](../autonomous_research/acl2027_ten_pilots/SUPPLEMENT.md)。原生响应移除隐藏推理、鉴权信息和网络细节，不记录真实业务。旧版工程试次及两个未返回的请求不进入主结果。仅作本地审阅，未推送。
 
 十方向 TP-v3 的公开来源、许可和重建范围见[分项审计](../autonomous_research/acl2027_ten_pilots/DATASET_AUDIT.md)。数据缓存、旧检索器权重和授权配置不入库。混合过程文字的工程试次遮蔽正文，未返回预留两次仍计入上限，详情见[运行记录](../autonomous_research/acl2027_ten_pilots/RUNBOOK.md)。

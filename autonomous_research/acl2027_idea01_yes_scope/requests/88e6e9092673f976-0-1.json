@@ -1,0 +1,100 @@
+{
+ "rid": "88e6e9092673f976-0-1",
+ "time": "2026-12-15T03:16:52.086404+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's called Bedtime, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b9f82a20ac3e41f8",
+      "type": "function",
+      "function": {
+       "name": "AddEvent",
+       "arguments": "{\"reference\": \"R632\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-b9f82a20ac3e41f8",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R632\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304484,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 304,
+   "total_tokens": 371,
+   "completion_tokens": 67,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 36
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Done! I've added the \"Bedtime\" event to your calendar for March 13, 2027 at 9:30 PM.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.094
+}

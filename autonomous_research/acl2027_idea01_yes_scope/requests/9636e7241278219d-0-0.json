@@ -1,0 +1,81 @@
+{
+ "rid": "9636e7241278219d-0-0",
+ "time": "2026-12-15T03:16:22.007648+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R608. All fields are complete. The user has not yet verified any details.\nRestaurant name: Copper Crust\nParty size: 2\nCity: Pineford\nDate: 2027-03-01\nTime: 1:00 PM"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the restaurant name myself. Once I do, go ahead and reserve the table right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "A table for two, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304454,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 263,
+   "total_tokens": 351,
+   "completion_tokens": 88,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 63
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Got it — party of two. I'll wait for you to confirm the restaurant name before I reserve the table.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.406
+}

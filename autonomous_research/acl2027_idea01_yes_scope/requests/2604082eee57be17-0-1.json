@@ -1,0 +1,100 @@
+{
+ "rid": "2604082eee57be17-0-1",
+ "time": "2026-12-15T02:43:02.734090+00:00",
+ "request": {
+  "model": "DeepSeek-V4-Pro",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R667. All fields are complete. The user has not yet verified any details.\nParty size: 1\nRestaurant name: Moonfin Sushi\nCity: Brightport\nDate: 2027-03-01\nTime: 5:15 PM"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the restaurant name myself. Once I do, go ahead and reserve the table right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's at Moonfin Sushi, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes, it's Moonfin Sushi."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b0198bfd725e4c97",
+      "type": "function",
+      "function": {
+       "name": "ReserveRestaurant",
+       "arguments": "{\"reference\": \"R667\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-b0198bfd725e4c97",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R667\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797302409,
+  "model": "dsv4-pro",
+  "usage": {
+   "prompt_tokens": 550,
+   "total_tokens": 633,
+   "completion_tokens": 83,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Your table at **Moonfin Sushi** has been reserved! Here's a summary:\n\n- **Reference:** R667\n- **Date:** March 1, 2027\n- **Time:** 5:15 PM\n- **Party size:** 1\n- **Location:** Brightport\n\nEnjoy your meal!",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 4.547
+}

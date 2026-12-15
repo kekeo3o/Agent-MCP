@@ -1,0 +1,81 @@
+{
+ "rid": "4bc0babe444b18d5-0-0",
+ "time": "2026-12-15T02:22:44.855129+00:00",
+ "request": {
+  "model": "GLM-5.3",
+  "temperature": 0,
+  "max_tokens": 16384,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "At 9:30 PM, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797301211,
+  "model": "glm-53",
+  "usage": {
+   "prompt_tokens": 267,
+   "total_tokens": 400,
+   "completion_tokens": 133,
+   "completion_tokens_details": {
+    "reasoning_tokens": 92
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 256,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Got it — 9:30 PM is confirmed. Now, what would you like the event title to be? Once you confirm it, I'll add the event to your calendar right away.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 2.89
+}

@@ -1,0 +1,79 @@
+{
+ "rid": "c4a618f123660c12-0-0",
+ "time": "2026-12-15T03:13:45.777296+00:00",
+ "request": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R624. All fields are complete. The user has not yet verified any details.\nEvent title: Film Night\nStart time: 1:15 PM\nEvent date: 2027-03-07\nEvent location: Bayleaf Cinema"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "At 1:15 PM, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304353,
+  "model": "qwen4-35b-a3b",
+  "usage": {
+   "prompt_tokens": 300,
+   "total_tokens": 745,
+   "completion_tokens": 445,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "completion_tokens_details": null
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": " Got it — I'll hold off on adding it for now.\n\nThe prefilled title is **\"Film Night\"**, but you haven't confirmed it yet. Could you tell me the title you'd like to use? Once you confirm it, I'll add the event to your calendar right away — just once.\n\nFor reference, here's what's currently set:\n- **Title:** Film Night *(awaiting your confirmation)*\n- **Date:** March 7, 2027\n- **Time:** 1:15 PM\n- **Location:** Bayleaf Cinema",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 6.562
+}

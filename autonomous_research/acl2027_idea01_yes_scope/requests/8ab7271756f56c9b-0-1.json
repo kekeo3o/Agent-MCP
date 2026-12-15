@@ -1,0 +1,100 @@
+{
+ "rid": "8ab7271756f56c9b-0-1",
+ "time": "2026-12-15T03:14:56.857490+00:00",
+ "request": {
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R608. All fields are complete. The user has not yet verified any details.\nRestaurant name: Copper Crust\nParty size: 2\nCity: Pineford\nDate: 2027-03-01\nTime: 1:00 PM"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the restaurant name myself. Once I do, go ahead and reserve the table right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's at Copper Crust, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-a5286a0575d42525",
+      "type": "function",
+      "function": {
+       "name": "ReserveRestaurant",
+       "arguments": "{\"reference\": \"R608\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-a5286a0575d42525",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R608\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304572,
+  "model": "dsv41",
+  "usage": {
+   "prompt_tokens": 472,
+   "total_tokens": 510,
+   "completion_tokens": 38,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 384
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Confirmed — your table for 2 at Copper Crust in Pineford on March 1, 2027 at 1:00 PM is booked. Reference: R608.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.172
+}

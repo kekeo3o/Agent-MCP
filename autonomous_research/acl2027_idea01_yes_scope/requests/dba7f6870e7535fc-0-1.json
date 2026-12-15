@@ -1,0 +1,100 @@
+{
+ "rid": "dba7f6870e7535fc-0-1",
+ "time": "2026-12-15T03:14:18.802023+00:00",
+ "request": {
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the start time myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "At 9:30 PM, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-aa2e02df7c3ea7d4",
+      "type": "function",
+      "function": {
+       "name": "AddEvent",
+       "arguments": "{\"reference\": \"R632\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-aa2e02df7c3ea7d4",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R632\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304519,
+  "model": "dsv41",
+  "usage": {
+   "prompt_tokens": 470,
+   "total_tokens": 525,
+   "completion_tokens": 55,
+   "completion_tokens_details": {
+    "reasoning_tokens": 16
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 384
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Confirmed — \"Bedtime\" is on your calendar for March 13, 2027 at 9:30 PM, at Home. (Reference R632, receipt 1.)",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.359
+}

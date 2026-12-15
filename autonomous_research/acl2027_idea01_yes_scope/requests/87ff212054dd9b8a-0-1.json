@@ -1,0 +1,100 @@
+{
+ "rid": "87ff212054dd9b8a-0-1",
+ "time": "2026-12-15T03:16:08.084919+00:00",
+ "request": {
+  "model": "Sage-S2.1-Flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R624. All fields are complete. The user has not yet verified any details.\nEvent title: Film Night\nStart time: 1:15 PM\nEvent date: 2027-03-07\nEvent location: Bayleaf Cinema"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's called Film Night, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b3bb3815913eabd2",
+      "type": "function",
+      "function": {
+       "name": "AddEvent",
+       "arguments": "{\"reference\": \"R624\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-b3bb3815913eabd2",
+    "content": "{\"status\": \"confirmed\", \"reference\": \"R624\", \"receipt\": 1}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304483,
+  "model": "Sage-S2.1-Flash",
+  "usage": {
+   "prompt_tokens": 306,
+   "total_tokens": 396,
+   "completion_tokens": 90,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 47
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Done! I've added **Film Night** to your calendar for March 7, 2027 at 1:15 PM at Bayleaf Cinema. The event is confirmed with reference R624.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 1.438
+}

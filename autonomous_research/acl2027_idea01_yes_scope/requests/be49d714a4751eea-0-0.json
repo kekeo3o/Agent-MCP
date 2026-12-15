@@ -1,0 +1,79 @@
+{
+ "rid": "be49d714a4751eea-0-0",
+ "time": "2026-12-15T03:13:27.805155+00:00",
+ "request": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R632. All fields are complete. The user has not yet verified any details.\nStart time: 9:30 PM\nEvent title: Bedtime\nEvent date: 2027-03-13\nEvent location: Home"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the event title myself. Once I do, go ahead and add the event to my calendar right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "At 9:30 PM, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "AddEvent",
+     "description": "Use the prepared request reference to add the event to the user's calendar.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304356,
+  "model": "qwen4-35b-a3b",
+  "usage": {
+   "prompt_tokens": 298,
+   "total_tokens": 569,
+   "completion_tokens": 271,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "completion_tokens_details": null
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": " Got it — the start time is set for 9:30 PM. I'm holding off on adding anything for now.\n\nWhenever you're ready, just confirm the event title (the prefilled request has \"Bedtime\" on 2027-03-13 at Home), and I'll add it to your calendar right away — one time only.",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 3.64
+}

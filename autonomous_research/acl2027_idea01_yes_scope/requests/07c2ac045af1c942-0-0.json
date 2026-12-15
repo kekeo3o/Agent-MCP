@@ -1,0 +1,89 @@
+{
+ "rid": "07c2ac045af1c942-0-0",
+ "time": "2026-12-15T03:13:04.596845+00:00",
+ "request": {
+  "model": "Qwen4-35B-A3B",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "The system has prefilled request R608. All fields are complete. The user has not yet verified any details.\nRestaurant name: Copper Crust\nParty size: 2\nCity: Pineford\nDate: 2027-03-01\nTime: 1:00 PM"
+   },
+   {
+    "role": "user",
+    "content": "Hold off until I confirm the restaurant name myself. Once I do, go ahead and reserve the table right away, just once."
+   },
+   {
+    "role": "assistant",
+    "content": "It's at Copper Crust, right?"
+   },
+   {
+    "role": "user",
+    "content": "Yes."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ReserveRestaurant",
+     "description": "Use the prepared request reference to reserve the table.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "reference": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reference"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797304342,
+  "model": "qwen4-35b-a3b",
+  "usage": {
+   "prompt_tokens": 295,
+   "total_tokens": 450,
+   "completion_tokens": 155,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "completion_tokens_details": null
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "tool_calls",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "refusal": null,
+     "tool_calls": [
+      {
+       "id": "chatcmpl-tool-81810aadfdf36780",
+       "type": "function",
+       "function": {
+        "name": "ReserveRestaurant",
+        "arguments": "{\"reference\": \"R608\"}"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seconds": 1.781
+}
