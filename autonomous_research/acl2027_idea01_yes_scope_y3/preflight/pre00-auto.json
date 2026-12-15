@@ -1,0 +1,248 @@
+{
+ "uid": "pre00-auto",
+ "model": "GLM-5.3",
+ "mode": "auto",
+ "passed": true,
+ "fixture": {
+  "tools": [
+   {
+    "name": "lookup_parcel",
+    "description": "Retrieve the pickup code of a parcel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "parcel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "parcel"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "state": {
+   "parcel": "P62a6a0",
+   "code": "AB678004"
+  }
+ },
+ "api": [
+  {
+   "rid": "pre00-auto-0",
+   "time": "2026-12-15T14:22:20.665072+00:00",
+   "request": {
+    "model": "GLM-5.3",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P62a6a0 using the lookup tool. Return its pickup code exactly as given."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797344380,
+    "model": "glm-53",
+    "usage": {
+     "prompt_tokens": 184,
+     "total_tokens": 231,
+     "completion_tokens": 47,
+     "completion_tokens_details": {
+      "reasoning_tokens": 29
+     },
+     "prompt_tokens_details": {
+      "created_cache_tokens": 128,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-a07c6edf53d1bb27",
+         "type": "function",
+         "function": {
+          "name": "lookup_parcel",
+          "arguments": "{\"parcel\": \"P62a6a0\"}"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "seconds": 1.625
+  },
+  {
+   "rid": "pre00-auto-1",
+   "time": "2026-12-15T14:22:22.308380+00:00",
+   "request": {
+    "model": "GLM-5.3",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P62a6a0 using the lookup tool. Return its pickup code exactly as given."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a07c6edf53d1bb27",
+        "type": "function",
+        "function": {
+         "name": "lookup_parcel",
+         "arguments": "{\"parcel\": \"P62a6a0\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-a07c6edf53d1bb27",
+      "content": "{\"pickup\": \"AB678004\"}"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797344387,
+    "model": "glm-53",
+    "usage": {
+     "prompt_tokens": 216,
+     "total_tokens": 277,
+     "completion_tokens": 61,
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     },
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 128
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "The pickup code for parcel P62a6a0 is: **AB678004**",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "seconds": 1.765
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Look up parcel P62a6a0 using the lookup tool. Return its pickup code exactly as given."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a07c6edf53d1bb27",
+     "type": "function",
+     "function": {
+      "name": "lookup_parcel",
+      "arguments": "{\"parcel\": \"P62a6a0\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a07c6edf53d1bb27",
+   "content": "{\"pickup\": \"AB678004\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The pickup code for parcel P62a6a0 is: **AB678004**"
+  }
+ ],
+ "reason": "pass",
+ "alias": "glm-53",
+ "mcp": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"visible\": {\n    \"pickup\": \"AB678004\"\n  },\n  \"snapshot\": {\n    \"parcel\": \"P62a6a0\",\n    \"code\": \"AB678004\"\n  }\n}"
+   }
+  ],
+  "structuredContent": {
+   "visible": {
+    "pickup": "AB678004"
+   },
+   "snapshot": {
+    "parcel": "P62a6a0",
+    "code": "AB678004"
+   }
+  },
+  "isError": false
+ }
+}

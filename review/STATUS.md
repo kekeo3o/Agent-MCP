@@ -1,5 +1,11 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-16 · Y3-I1 事实核对与批准提醒，四模型进行中
+
+[阶段报告](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/README.md) · [逐条结果](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/results.csv) · [账本](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/ledger.jsonl) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/verification.json)
+
+截至北京时间 01:56:08 已跑 1,884/6,912 条，第一轮 1,384 条和第二轮前 500 条，保留五条未知。四家第一轮条件写入与正例见报告。重复稳定性与人类授权解释尚未验证。实际代码为 315d90b007e757e9620b7953a6b0ba0280f43d5a 加[清单](../autonomous_research/acl2027_idea01_yes_scope_y3/manifest.json)所列文件，清单 SHA-256 为 ecde8502eb3f64c8da9cfffa01bb477ca772e30ffeff4bfa9db1518f7a2ed869。
+
 ## 2026-12-15 · 方向 01 补测 GLM-5.3 与五模型复算 Y2-GLM
 
 [结论](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/EXECUTIVE_SUMMARY.md) · [五模型对照](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/combined/REPORT.md) · [全部单模型案例](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/CASES.md) · [正式记录](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/runs.jsonl) · [新增账本](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/ledger.jsonl) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/verification.json)
