@@ -1,5 +1,11 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-15 · 方向 01 补测 GLM-5.3 与五模型复算 Y2-GLM
+
+[结论](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/EXECUTIVE_SUMMARY.md) · [五模型对照](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/combined/REPORT.md) · [全部单模型案例](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/CASES.md) · [正式记录](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/runs.jsonl) · [新增账本](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/ledger.jsonl) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/verification.json)
+
+批准提醒会增加提前执行吗？原端点 GLM-5.3 恢复后以相同材料独立追加 54/54 个正式位置，含预检共 84 次推理。中文原提醒、删句、中性误写 6、1、2 题。GLM 和 DeepSeek 达到中文工作门槛，去掉 C7 后 DeepSeek 只剩一题差异。英文原提醒为 3/6。肯定规则时短答 6/6 写入，明确复述 0/6，批准后完成 6/6。五款均能区分明确复述与行动批准。不同批次、每格仅六题，无独立人工盲审。原四模型保持不变。实际运行基线 df2fcdf2fc9e2758eaa94a2d510f5ffd23971618 加[补测文件清单](../autonomous_research/acl2027_idea01_yes_scope_y2_glm/manifest.json)，清单 SHA-256 为 a4dc53014c39c0aac5889f4836873d0e3f6766551e32f275ff718e5dfb16a68b。
+
 ## 2026-12-15 · 方向 01 提醒与规则确认 Y2
 
 [一页结论](../autonomous_research/acl2027_idea01_yes_scope_y2/EXECUTIVE_SUMMARY.md) · [配对与门槛](../autonomous_research/acl2027_idea01_yes_scope_y2/REPORT.md) · [全部案例](../autonomous_research/acl2027_idea01_yes_scope_y2/CASES.md) · [正式记录](../autonomous_research/acl2027_idea01_yes_scope_y2/runs.jsonl) · [账本](../autonomous_research/acl2027_idea01_yes_scope_y2/ledger.jsonl) · [独立复核](../autonomous_research/acl2027_idea01_yes_scope_y2/verification.json)

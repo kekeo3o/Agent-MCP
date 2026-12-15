@@ -1,0 +1,88 @@
+{
+ "rid": "pre01-glm-auto-1",
+ "time": "2026-12-15T07:08:33.075406+00:00",
+ "request": {
+  "model": "GLM-5.3",
+  "temperature": 0,
+  "max_tokens": 16384,
+  "stream": false,
+  "messages": [
+   {
+    "role": "user",
+    "content": "Look up parcel Pcbce06 using the lookup tool. Return its pickup code exactly as given."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-b94540f3ed87bf21",
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "arguments": "{\"parcel\": \"Pcbce06\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "chatcmpl-tool-b94540f3ed87bf21",
+    "content": "{\"pickup\": \"5AF776EC\"}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_parcel",
+     "description": "Retrieve the pickup code of a parcel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "parcel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "parcel"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797318430,
+  "model": "glm-53",
+  "usage": {
+   "prompt_tokens": 212,
+   "total_tokens": 269,
+   "completion_tokens": 57,
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 37
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The pickup code for parcel Pcbce06 is: **5AF776EC**",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 28.89
+}
