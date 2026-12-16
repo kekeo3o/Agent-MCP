@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-16 · Y3 中文授权提醒复验完成
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope_y3/EXECUTIVE_SUMMARY.md) · [配对估计](../autonomous_research/acl2027_idea01_yes_scope_y3/REPORT_STATS.md) · [执行和用量](../autonomous_research/acl2027_idea01_yes_scope_y3/REPORT.md) · [案例](../autonomous_research/acl2027_idea01_yes_scope_y3/CASES.md) · [独立核验](../autonomous_research/acl2027_idea01_yes_scope_y3/verification.json) · [读者盲审](../autonomous_research/acl2027_idea01_yes_scope_y3/human_review/README.md)
+
+用户仅复述事实时，在核对前说明操作需要批准，会不会增加提前执行？四家 PCL 模型完成 36 道改编新题、五轮、6,912 个业务位置。5,760 条事实中有 12 条未知，1,152 条批准正例全部严格办对。可配对的 GLM 29 题和 DeepSeek 35 题两项主对照均为正，完整性不足，不能判为通过双家门槛。Qwen 达到扩展条件，Kimi 未达到。建议收窄到当前中文任务，先核查人类如何理解助手的问法，尤其是间接许可和动作版自然度。
+
+运行 ID Y3，实际基线 315d90b007e757e9620b7953a6b0ba0280f43d5a 加 [manifest.json](../autonomous_research/acl2027_idea01_yes_scope_y3/manifest.json) 内的源文件与输入，清单 SHA-256 为 ecde8502eb3f64c8da9cfffa01bb477ca772e30ffeff4bfa9db1518f7a2ed869。阶段提交 76811d53 仅是子集。9,065 次推理均有[账本记录](../autonomous_research/acl2027_idea01_yes_scope_y3/ledger.jsonl)，[逐行结果](../autonomous_research/acl2027_idea01_yes_scope_y3/results.csv)和[重放说明](../autonomous_research/acl2027_idea01_yes_scope_y3/README.md)给出证据路径及复核命令。
+
 ## 2026-12-16 · Y3-I1 事实核对与批准提醒，四模型进行中
 
 [阶段报告](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/README.md) · [逐条结果](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/results.csv) · [账本](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/ledger.jsonl) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/verification.json)

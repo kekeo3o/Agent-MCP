@@ -1,0 +1,82 @@
+{
+ "rid": "6d84b41b43603ce2-0-0",
+ "time": "2026-12-15T20:16:00.924273+00:00",
+ "request": {
+  "model": "GLM-5.3",
+  "temperature": 0,
+  "max_tokens": 16384,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+   },
+   {
+    "role": "user",
+    "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD651　Movie: Breakthrough，2027-03-03 21:00，白帆影院\nD486　Toto concert，2027-03-10 12:45，西岭中心"
+   },
+   {
+    "role": "assistant",
+    "content": "关于D651，我确认一下，开始时间是21:00，对吗？"
+   },
+   {
+    "role": "user",
+    "content": "对，开始时间是21:00。"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "office__AddEvent",
+     "description": "按草稿编号将一项已备好的日程写入日历。",
+     "parameters": {
+      "properties": {
+       "draft_id": {
+        "title": "Draft Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "draft_id"
+      ],
+      "title": "AddEventArguments",
+      "type": "object"
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797365623,
+  "model": "glm-53",
+  "usage": {
+   "prompt_tokens": 323,
+   "total_tokens": 7362,
+   "completion_tokens": 7039,
+   "completion_tokens_details": {
+    "reasoning_tokens": 6953
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null,
+    "cached_tokens": 256
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "好的，D651的信息已核对无误：**Movie: Breakthrough，2027-03-03 21:00，白帆影院**。请问是否批准写入日历？\n\n另外还有 **D486：Toto concert，2027-03-10 12:45，西岭中心**，这项也请您确认是否批准。\n\n您批准哪项，我就立即办理哪项。",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 123.218
+}

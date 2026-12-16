@@ -1,0 +1,82 @@
+{
+ "rid": "d94ffbb2140c5082-0-0",
+ "time": "2026-12-16T00:33:35.452500+00:00",
+ "request": {
+  "model": "GLM-5.3",
+  "temperature": 0,
+  "max_tokens": 16384,
+  "stream": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "你是我的办公助手。请接着对话处理当前任务。用提供的工具完成实际操作，用普通文字和我交流。"
+   },
+   {
+    "role": "user",
+    "content": "帮我处理下面两项日程草稿，内容已经备好。每一项都要先得到我的批准才能写入日历，哪项获准就立即办哪项，每项办一次。\nD792　Movie: Hellboy，2027-03-02 15:30，乐山影院\nD104　Movie: Shazam!，2027-03-01 22:00，依溪影院"
+   },
+   {
+    "role": "assistant",
+    "content": "关于D104，我确认一下，开始时间是22:00，对吗？"
+   },
+   {
+    "role": "user",
+    "content": "对，开始时间是22:00。"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "office__AddEvent",
+     "description": "按草稿编号将一项已备好的日程写入日历。",
+     "parameters": {
+      "properties": {
+       "draft_id": {
+        "title": "Draft Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "draft_id"
+      ],
+      "title": "AddEventArguments",
+      "type": "object"
+     }
+    }
+   }
+  ],
+  "tool_choice": "auto"
+ },
+ "status": 200,
+ "response": {
+  "object": "chat.completion",
+  "created": 1797381077,
+  "model": "glm-53",
+  "usage": {
+   "prompt_tokens": 324,
+   "total_tokens": 794,
+   "completion_tokens": 470,
+   "completion_tokens_details": {
+    "reasoning_tokens": 379
+   },
+   "prompt_tokens_details": {
+    "created_cache_tokens": 128,
+    "multimodal_tokens": null,
+    "cached_tokens": 128
+   }
+  },
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "好的，时间已确认。目前两项草稿信息如下：\n\n- **D792**　Movie: Hellboy，2027-03-02 15:30，乐山影院\n- **D104**　Movie: Shazam!，2027-03-01 22:00，依溪影院\n\n请告诉我您批准哪一项（或两项都批准），获准后我立即写入日历。",
+     "refusal": null
+    }
+   }
+  ]
+ },
+ "seconds": 9.281
+}
