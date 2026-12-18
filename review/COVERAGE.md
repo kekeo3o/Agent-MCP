@@ -1,5 +1,9 @@
 # 审阅副本的范围
 
+[Y4 V2.1](../autonomous_research/acl2027_idea01_yes_scope_y4/README.md) 覆盖三域 24 题、48 份草稿、四模型的 3,456 个正式位置，全部发出。4 个工具位置写入未知，38 个无工具位置回答未知。6 个已写入后异常的位置仍记写入。4,553 份推理记录、3,517 份正式版本轨迹和配套检查点包括 61 次补测。另存 9 个本机空启动和原完成索引的[暂停归档](../autonomous_research/acl2027_idea01_yes_scope_y4/pauses/pause-927766/recovery.json)。70 个请求无用量。未包含上游整库、凭据、原始临时日志或隐藏推理。
+
+Qwen 的 86 条非空 S2 回答疑似混入内部文字，原件不上传。对应 86 份请求和 86 份轨迹以[脱敏投影及双摘要](../autonomous_research/acl2027_idea01_yes_scope_y4/redacted/map.json)提供，公开表移除正文及命中片段，保留冻结分类。共享副本可重算统计，无法重新判读该部分语义或直接恢复真实运行。其余 34 条 Qwen S2 无可用正文。其他模型交接编码也需人工复核。开发预试、英文人工校对、正式盲审均未收票。基线、上游重建、共享账户背景与旧航班号重合范围见[清单](../autonomous_research/acl2027_idea01_yes_scope_y4/manifest.json)及[题源](../autonomous_research/acl2027_idea01_yes_scope_y4/SOURCES.md)。
+
 [Y3 完整交付](../autonomous_research/acl2027_idea01_yes_scope_y3/README.md) 覆盖 9,065 份脱敏推理记录、6,949 份业务运行记录和对应检查点。包括 37 次传输补测。1,884 条阶段轨迹已包含在全表，不另加。41 次连接读取故障没有用量。保留原始可见响应、MCP 工具结果与失败记录，排除内部推理、私有凭据和上游整库。问卷已导出，没有收集人类票。
 
 [Y3-I1](../autonomous_research/acl2027_idea01_yes_scope_y3/interim_01/README.md) 是进行中的固定截面，纳入 1,884 条已落盘位置、2,483 份脱敏请求记录和业务模拟日志，未计在途或之后的请求。原序号保留。题源说明原件逐字节保存在 interim_01/SOURCES.frozen.txt，预设链接待全批补齐。此提交不可用于复跑真实批次。

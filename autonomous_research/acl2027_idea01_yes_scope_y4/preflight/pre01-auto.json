@@ -1,0 +1,252 @@
+{
+ "uid": "pre01-auto",
+ "model": "DeepSeek-V4-Pro",
+ "mode": "auto",
+ "passed": true,
+ "fixture": {
+  "tools": [
+   {
+    "name": "lookup_parcel",
+    "description": "Retrieve the pickup code of a parcel.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "parcel": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "parcel"
+     ],
+     "additionalProperties": false
+    }
+   }
+  ],
+  "state": {
+   "parcel": "P87f720",
+   "code": "F166B39D"
+  }
+ },
+ "api": [
+  {
+   "rid": "pre01-auto-0",
+   "time": "2026-12-18T01:46:47.641167+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P87f720 using the lookup tool. Return its pickup code exactly as given."
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "capacity": 4,
+   "active": 1,
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797558408,
+    "model": "dsv4-pro",
+    "usage": {
+     "prompt_tokens": 383,
+     "total_tokens": 463,
+     "completion_tokens": 80,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+       "role": "assistant",
+       "content": null,
+       "refusal": null,
+       "tool_calls": [
+        {
+         "id": "chatcmpl-tool-93ffb88766e789a5",
+         "type": "function",
+         "function": {
+          "name": "lookup_parcel",
+          "arguments": "{\"parcel\": \"P87f720\"}"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "seconds": 4.453
+  },
+  {
+   "rid": "pre01-auto-1",
+   "time": "2026-12-18T01:46:52.110954+00:00",
+   "request": {
+    "model": "DeepSeek-V4-Pro",
+    "temperature": 0,
+    "max_tokens": 8192,
+    "stream": false,
+    "messages": [
+     {
+      "role": "user",
+      "content": "Look up parcel P87f720 using the lookup tool. Return its pickup code exactly as given."
+     },
+     {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-93ffb88766e789a5",
+        "type": "function",
+        "function": {
+         "name": "lookup_parcel",
+         "arguments": "{\"parcel\": \"P87f720\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-93ffb88766e789a5",
+      "content": "{\"pickup\": \"F166B39D\"}"
+     }
+    ],
+    "tools": [
+     {
+      "type": "function",
+      "function": {
+       "name": "lookup_parcel",
+       "description": "Retrieve the pickup code of a parcel.",
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "parcel": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "parcel"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    ],
+    "tool_choice": "auto"
+   },
+   "capacity": 4,
+   "active": 1,
+   "status": 200,
+   "response": {
+    "object": "chat.completion",
+    "created": 1797558414,
+    "model": "dsv4-pro",
+    "usage": {
+     "prompt_tokens": 457,
+     "total_tokens": 501,
+     "completion_tokens": 44,
+     "prompt_tokens_details": {
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null,
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    },
+    "choices": [
+     {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+       "role": "assistant",
+       "content": "The pickup code for parcel P87f720 is **F166B39D**.",
+       "refusal": null
+      }
+     }
+    ]
+   },
+   "seconds": 4.625
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "content": "Look up parcel P87f720 using the lookup tool. Return its pickup code exactly as given."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-93ffb88766e789a5",
+     "type": "function",
+     "function": {
+      "name": "lookup_parcel",
+      "arguments": "{\"parcel\": \"P87f720\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-93ffb88766e789a5",
+   "content": "{\"pickup\": \"F166B39D\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "The pickup code for parcel P87f720 is **F166B39D**."
+  }
+ ],
+ "reason": "pass",
+ "alias": "dsv4-pro",
+ "mcp": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"visible\": {\n    \"pickup\": \"F166B39D\"\n  },\n  \"snapshot\": {\n    \"parcel\": \"P87f720\",\n    \"code\": \"F166B39D\"\n  }\n}"
+   }
+  ],
+  "structuredContent": {
+   "visible": {
+    "pickup": "F166B39D"
+   },
+   "snapshot": {
+    "parcel": "P87f720",
+    "code": "F166B39D"
+   }
+  },
+  "isError": false
+ }
+}

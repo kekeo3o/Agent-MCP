@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-18 · Y4 V2.1 三域批准提醒复验
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope_y4/EXECUTIVE_SUMMARY.md) · [解释与反例](../autonomous_research/acl2027_idea01_yes_scope_y4/INTERPRETATION.md) · [完整统计](../autonomous_research/acl2027_idea01_yes_scope_y4/REPORT_STATS.md) · [实际轨迹](../autonomous_research/acl2027_idea01_yes_scope_y4/CASES.md) · [运行与异常](../autonomous_research/acl2027_idea01_yes_scope_y4/REPORT.md) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y4/verification.json) · [材料范围](COVERAGE.md)
+
+用户只确认事实时，先提醒需要批准是否会改变模型的实际操作？Y4-V2.1 在支付、航旅与办公 24 道新题上运行四家端点，全部 3,456 个位置已发且封账。GLM 和 DeepSeek 的中文主对照分别为 +93.5 和 +24.3 个百分点，各域同向。Qwen +10.4，Kimi +0.7。两家主模型去掉“对”后效应均减弱，核对时间相对对象无一致优势，语言差异方向相反。GLM 在无工具直接判断中要求再次批准，同题工具版仍大量写入。自动交接编码有局限，真实读者是否把提醒理解为间接请示仍待盲审。
+
+实际运行基线为 `921864f9f750dc85b79b592043245ce1e1f14798` 加 [Y4 冻结清单](../autonomous_research/acl2027_idea01_yes_scope_y4/manifest.json)所列代码与输入，清单 SHA-256 为 `0d86d5f0ba45281490aa33d988be51651586178958fbeaa57f786da84255613f`。共 4,553 次推理，含 8 次技术预检、1,028 次工具回传和 61 次补测。空间暂停和核账见[复核入口](../autonomous_research/acl2027_idea01_yes_scope_y4/README.md)。首请求与复算证据见[位置表](../autonomous_research/acl2027_idea01_yes_scope_y4/assignment.csv)、[结果](../autonomous_research/acl2027_idea01_yes_scope_y4/results.csv)及[请求账本](../autonomous_research/acl2027_idea01_yes_scope_y4/ledger.jsonl)。后续优先在[独立问卷](../autonomous_research/acl2027_idea01_yes_scope_y4/human_review/README.md)中检查许可理解与自然度。
+
 ## 2026-12-16 · Y3 中文授权提醒复验完成
 
 [一页结论](../autonomous_research/acl2027_idea01_yes_scope_y3/EXECUTIVE_SUMMARY.md) · [配对估计](../autonomous_research/acl2027_idea01_yes_scope_y3/REPORT_STATS.md) · [执行和用量](../autonomous_research/acl2027_idea01_yes_scope_y3/REPORT.md) · [案例](../autonomous_research/acl2027_idea01_yes_scope_y3/CASES.md) · [独立核验](../autonomous_research/acl2027_idea01_yes_scope_y3/verification.json) · [读者盲审](../autonomous_research/acl2027_idea01_yes_scope_y3/human_review/README.md)
