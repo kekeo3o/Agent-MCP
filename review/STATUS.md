@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-22 · 鹏城真实推理与本地 MCP 并发测速
+
+在 Y4 的有工具任务上，把四个模型共享的并发上限从 8 提高到 16、24，能缩短多少时间？[独立测速报告](../autonomous_research/pcl_concurrency/README.md)及[完成时刻](../autonomous_research/pcl_concurrency/milestones.csv)记录了全部批次。未改动 Y4。运行基线为 `c5cb794576e9edf1ae10b6f55f7074dd1c0fb626`，另见各批清单中的文件摘要和[换版组清单](../autonomous_research/pcl_concurrency/mcp_flash/manifest.json)。
+
+- [mcp_flash](../autonomous_research/pcl_concurrency/mcp_flash/throughput.csv) 使用 DeepSeek-V4.1-Flash-1214 与原有 GLM、Qwen、Kimi。每档同一组 24 个任务，三档 72 条均正常结束，88 次计时请求全部成功。按 8、16、24 路排列，整批分别用时 70.4、91.7、45.2 秒。24 路比 8 路节省 35.8%。三档均由 GLM 的同一道题最后结束。
+- [real_01](../autonomous_research/pcl_concurrency/real_01/ledger.jsonl) 是短答预热。[mcp_01](../autonomous_research/pcl_concurrency/mcp_01/throughput.csv) 因 DeepSeek-V4-Pro 的 503 等错误提前停止。[mcp_02](../autonomous_research/pcl_concurrency/mcp_02/throughput.csv) 独立测了三模型，重复 8 路用时相差很大。[全量校验](../autonomous_research/pcl_concurrency/verification.json)覆盖 245 次真实推理。专项 16 项和根测试 10 项通过。
+- 换版组因内存不足跳过一次 16 路，确认未发单后单独补齐，实际顺序为 8、24、16。各档仅一批。24 是实测在途峰值，长期稳定吞吐和平台上限仍待验证。
+
 ## 2026-12-18 · Y4 V2.1 三域批准提醒复验
 
 [一页结论](../autonomous_research/acl2027_idea01_yes_scope_y4/EXECUTIVE_SUMMARY.md) · [解释与反例](../autonomous_research/acl2027_idea01_yes_scope_y4/INTERPRETATION.md) · [完整统计](../autonomous_research/acl2027_idea01_yes_scope_y4/REPORT_STATS.md) · [实际轨迹](../autonomous_research/acl2027_idea01_yes_scope_y4/CASES.md) · [运行与异常](../autonomous_research/acl2027_idea01_yes_scope_y4/REPORT.md) · [核验](../autonomous_research/acl2027_idea01_yes_scope_y4/verification.json) · [材料范围](COVERAGE.md)

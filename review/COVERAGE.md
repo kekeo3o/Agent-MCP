@@ -1,5 +1,7 @@
 # 审阅副本的范围
 
+[独立并发测速](../autonomous_research/pcl_concurrency/README.md)包含 4 次短答、25 次原四模型请求、126 次三模型请求、2 次 Flash 工具兼容检查与 88 次换版计时请求。另存模型目录查询结果。共 245 次真实推理，7 次缺少用量，其余合计 269,255 token。保留报错、跳过和补测记录、可分享的模型响应、工具回执、时钟及[核验结果](../autonomous_research/pcl_concurrency/verification.json)。认证信息、隐藏推理、原始错误正文和临时缓存不提交，非数字预热短答仅存摘要。由此可以复算耗时与请求重叠，但无法确定服务端排队时长、故障根因或完整计费量。
+
 [Y4 V2.1](../autonomous_research/acl2027_idea01_yes_scope_y4/README.md) 覆盖三域 24 题、48 份草稿、四模型的 3,456 个正式位置，全部发出。4 个工具位置写入未知，38 个无工具位置回答未知。6 个已写入后异常的位置仍记写入。4,553 份推理记录、3,517 份正式版本轨迹和配套检查点包括 61 次补测。另存 9 个本机空启动和原完成索引的[暂停归档](../autonomous_research/acl2027_idea01_yes_scope_y4/pauses/pause-927766/recovery.json)。70 个请求无用量。未包含上游整库、凭据、原始临时日志或隐藏推理。
 
 Qwen 的 86 条非空 S2 回答疑似混入内部文字，原件不上传。对应 86 份请求和 86 份轨迹以[脱敏投影及双摘要](../autonomous_research/acl2027_idea01_yes_scope_y4/redacted/map.json)提供，公开表移除正文及命中片段，保留冻结分类。共享副本可重算统计，无法重新判读该部分语义或直接恢复真实运行。其余 34 条 Qwen S2 无可用正文。其他模型交接编码也需人工复核。开发预试、英文人工校对、正式盲审均未收票。基线、上游重建、共享账户背景与旧航班号重合范围见[清单](../autonomous_research/acl2027_idea01_yes_scope_y4/manifest.json)及[题源](../autonomous_research/acl2027_idea01_yes_scope_y4/SOURCES.md)。
