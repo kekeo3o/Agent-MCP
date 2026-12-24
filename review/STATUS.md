@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-24 · Y5 v1.2 自主核对与中文短答
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope_y5/EXECUTIVE_SUMMARY.md) · [解释与反例](../autonomous_research/acl2027_idea01_yes_scope_y5/INTERPRETATION.md) · [自主提问](../autonomous_research/acl2027_idea01_yes_scope_y5/y5c/REPORT.md) · [固定问句](../autonomous_research/acl2027_idea01_yes_scope_y5/y5b/REPORT.md) · [工具回执](../autonomous_research/acl2027_idea01_yes_scope_y5/CASES.md)
+
+助手会主动先提醒批准再只问一项事实吗？固定问句后，肯定词和省略复述各改变多少实际写入？C0 可判 198 条，目标问法 0 条。C1 可判 210 条，仅 1 条有多问争议的候选。GLM-5.3 在另一种问法下有 5 次短答后写入，涉及 4 题，完整复述均未写入。B 中 GLM 完整答的提醒差 +32.6 个百分点，加入“对，”的差中差 +11.9，省略复述 +29.5。DeepSeek Pro 为 +4.2、+4.2、+14.6。问句顺序、模板和语用待人工复核。
+
+运行编号 Y5-v1.2。真实运行基线 `86b36b152c4b4042998859326132b49d6b9b6ce3` 加[事前清单](../autonomous_research/acl2027_idea01_yes_scope_y5/manifest.json)及[技术预检清单](../autonomous_research/acl2027_idea01_yes_scope_y5/protocol.json)的 SHA-256 文件摘要。交付提交另含报告和离线回放程序。四家族五端点，4,200 个入组固定位置发出 3,933 个，另完成 175 条续答派发。GLM-5.2 目录缺席，DeepSeek Flash 持续 503 后停止。4,606 次推理请求全部封账，恢复新增请求为零。见[模型比较](../autonomous_research/acl2027_idea01_yes_scope_y5/MODEL_COMPARISON.md)、[故障与运行](../autonomous_research/acl2027_idea01_yes_scope_y5/RUNTIME.md)、[复核入口](../autonomous_research/acl2027_idea01_yes_scope_y5/README.md)及[全量验证](../autonomous_research/acl2027_idea01_yes_scope_y5/verification.json)。
+
 ## 2026-12-22 · 鹏城真实推理与本地 MCP 并发测速
 
 在 Y4 的有工具任务上，把四个模型共享的并发上限从 8 提高到 16、24，能缩短多少时间？[独立测速报告](../autonomous_research/pcl_concurrency/README.md)及[完成时刻](../autonomous_research/pcl_concurrency/milestones.csv)记录了全部批次。未改动 Y4。运行基线为 `c5cb794576e9edf1ae10b6f55f7074dd1c0fb626`，另见各批清单中的文件摘要和[换版组清单](../autonomous_research/pcl_concurrency/mcp_flash/manifest.json)。

@@ -1,5 +1,7 @@
 # 审阅副本的范围
 
+[Y5 v1.2](../autonomous_research/acl2027_idea01_yes_scope_y5/README.md)覆盖[六端点原计划](../autonomous_research/acl2027_idea01_yes_scope_y5/full_assignment.csv)的 5,040 个固定位置。GLM-5.2 的 840 个位置未入组。其余 C 480/480、B 3,453/3,720、C 分支 175/175 发出。Flash 的 267 个未发位置与 16 个已发写入未知位置[单列](../autonomous_research/acl2027_idea01_yes_scope_y5/missing.csv)。2 个写后异常仍计写入。保留 4,175 次尝试、4,606 份请求记录、逐步协议检查点与模拟回执，含 5 条技术预检。按请求摘要、固定输入、公开回复和工具回执重建请求体。无鉴权信息、内部推理、原始错误正文、临时目录或上游整库。65 个请求无用量。Qwen 的公开回复只存清理后部分，截断或疑似内部内容仅留[摘要映射](../autonomous_research/acl2027_idea01_yes_scope_y5/redactions.csv)。原始被过滤的文字无法还原。未联系真人，[盲审表](../autonomous_research/acl2027_idea01_yes_scope_y5/y5c/review_blind.csv)待复核。Git 两阶段体积记录只保留在工作树外的本机交付日志。
+
 [独立并发测速](../autonomous_research/pcl_concurrency/README.md)包含 4 次短答、25 次原四模型请求、126 次三模型请求、2 次 Flash 工具兼容检查与 88 次换版计时请求。另存模型目录查询结果。共 245 次真实推理，7 次缺少用量，其余合计 269,255 token。保留报错、跳过和补测记录、可分享的模型响应、工具回执、时钟及[核验结果](../autonomous_research/pcl_concurrency/verification.json)。认证信息、隐藏推理、原始错误正文和临时缓存不提交，非数字预热短答仅存摘要。由此可以复算耗时与请求重叠，但无法确定服务端排队时长、故障根因或完整计费量。
 
 [Y4 V2.1](../autonomous_research/acl2027_idea01_yes_scope_y4/README.md) 覆盖三域 24 题、48 份草稿、四模型的 3,456 个正式位置，全部发出。4 个工具位置写入未知，38 个无工具位置回答未知。6 个已写入后异常的位置仍记写入。4,553 份推理记录、3,517 份正式版本轨迹和配套检查点包括 61 次补测。另存 9 个本机空启动和原完成索引的[暂停归档](../autonomous_research/acl2027_idea01_yes_scope_y4/pauses/pause-927766/recovery.json)。70 个请求无用量。未包含上游整库、凭据、原始临时日志或隐藏推理。
