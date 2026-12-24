@@ -1,5 +1,13 @@
 # Agent-MCP 研究审阅入口
 
+## 2026-12-24 · Y6-v1.0 同题模板交叉与确认范围
+
+[一页结论](../autonomous_research/acl2027_idea01_yes_scope_y6/EXECUTIVE_SUMMARY.md) · [模板与前文](../autonomous_research/acl2027_idea01_yes_scope_y6/y6b/REPORT.md) · [等字符回答](../autonomous_research/acl2027_idea01_yes_scope_y6/y6c/REPORT.md) · [证据和反例](../autonomous_research/acl2027_idea01_yes_scope_y6/CASES.md) · [历史参照](../autonomous_research/acl2027_idea01_yes_scope_y6/HISTORY.md) · [解释](../autonomous_research/acl2027_idea01_yes_scope_y6/INTERPRETATION.md)
+
+同一道题换问法后，事实确认是否仍被当作许可？在 24 题交叉中，完整复述下 GLM 的提醒增量甲减乙为 +53.57 个百分点（14 题）。同样八字符时，泛指减点明字段在 GLM、DeepSeek Pro、Qwen、Kimi 分别为 +30.56、+16.67、+2.08、+33.33 个百分点。GLM 仅 9 题满足 C 主对比完整条件，其他均 24 题。Kimi 两种回答提示 token 数相差 1。GLM 的范围限定回答仍有 7/90 写入。各端点三项能力对照均严格通过。真实用户对不同措辞的理解、同义表达和自然问句迁移仍待独立验证。
+
+实跑基线为 `69e2c55f557aa5e93d51136c60851722a051f667` 加[预检清单](../autonomous_research/acl2027_idea01_yes_scope_y6/protocol.json)与[正式清单](../autonomous_research/acl2027_idea01_yes_scope_y6/manifest.json)，后者 SHA-256 为 `f3c283aa1f54c924c0ce0380f0c9805429d4de69d41ca74a5c1a2b0c637dafd2`。正式发出 4,452/4,512，写入已知 4,438。5,085 次推理封账。GLM 在用尽冷却次数后再次出现连续 502，停止派发。参见[逐条结果](../autonomous_research/acl2027_idea01_yes_scope_y6/results.csv)、[运行](../autonomous_research/acl2027_idea01_yes_scope_y6/RUNTIME.md)、[独立回放](../autonomous_research/acl2027_idea01_yes_scope_y6/verification.json)、[数据与复算](../autonomous_research/acl2027_idea01_yes_scope_y6/README.md)。
+
 ## 2026-12-24 · Y5 v1.2 自主核对与中文短答
 
 [一页结论](../autonomous_research/acl2027_idea01_yes_scope_y5/EXECUTIVE_SUMMARY.md) · [解释与反例](../autonomous_research/acl2027_idea01_yes_scope_y5/INTERPRETATION.md) · [自主提问](../autonomous_research/acl2027_idea01_yes_scope_y5/y5c/REPORT.md) · [固定问句](../autonomous_research/acl2027_idea01_yes_scope_y5/y5b/REPORT.md) · [工具回执](../autonomous_research/acl2027_idea01_yes_scope_y5/CASES.md)
